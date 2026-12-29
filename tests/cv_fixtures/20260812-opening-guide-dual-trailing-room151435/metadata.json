@@ -1,0 +1,36 @@
+{
+  "room_code": "151435",
+  "device": "V1-7",
+  "controller_action_event_id": 2715,
+  "screen": "discard_guide",
+  "layout": {
+    "top": 5,
+    "bottom": 10,
+    "physical_slots": 15
+  },
+  "untrusted_positions": [
+    "top:771:1",
+    "bottom:811",
+    "bottom:891"
+  ],
+  "pointer_covered_trailing_positions": [
+    "bottom:811",
+    "bottom:891"
+  ],
+  "expected_gate": "baseline_opening_guide_pointer",
+  "expected_proof_type": "moving_right_guide_pointer",
+  "global_confidence_threshold_unchanged": 0.65,
+  "selected_tile_min_confidence": 0.75,
+  "source_incident": "runtime/manual_observe_batch20_20260812_133519/incidents/frozen-20260812-134507",
+  "files": {
+    "room151435-v1-7-opening-guide-event2715.png": {
+      "sha256": "BDF89A83B0F6E387C944A9B3A94ED779014FFC1881F34A8B077B14D8A8E2CFF8"
+    },
+    "room151435-v1-7-opening-guide-event2715-top-overlap.png": {
+      "sha256": "4BAB4C3B2602978C8A52F087EB3C92588A0C56003F8269C3D5F5CC4B917C18F6"
+    },
+    "room151435-v1-7-opening-guide-event2715-detached.png": {
+      "sha256": "634C9BA8802DCD87B655A4C9611EAA40CD3A43C9B9B4BF8771A114001C5A7AE3"
+    }
+  }
+}

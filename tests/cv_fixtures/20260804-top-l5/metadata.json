@@ -1,0 +1,20 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-04T00:09:00+08:00",
+  "source": "manual stage 7 room-start evidence",
+  "fixtures": {
+    "room834977-v1-5-opening.png": {
+      "sha256": "FE4755A4D05F65065D200EDDBDE7B476B2BE6C4F5F8D2E47F2EDF0E871ECCAF6",
+      "room_code": "834977",
+      "device": "V1-5",
+      "account": "MAX",
+      "ground_truth": {
+        "position_key": "top:411:1",
+        "code": "L5",
+        "glyph": "small five",
+        "negative_code": "U5"
+      },
+      "purpose": "Prevent a small-five top-stack tile from matching mislabeled upper-five templates."
+    }
+  }
+}

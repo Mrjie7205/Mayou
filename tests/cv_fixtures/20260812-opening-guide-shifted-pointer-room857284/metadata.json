@@ -1,0 +1,26 @@
+{
+  "room_code": "857284",
+  "device": "V1-5",
+  "controller_event_id": 6313,
+  "controller_action_event_id": 1973,
+  "screen": "discard_guide",
+  "layout": {
+    "top": 5,
+    "bottom": 10,
+    "physical_slots": 15
+  },
+  "untrusted_positions": {
+    "top:771:1": {
+      "confidence": 0.6453,
+      "ambiguous": true
+    },
+    "bottom:811": {
+      "confidence": 0.4053,
+      "pointer_shifted_left": true
+    }
+  },
+  "expected_gate": "opening_guide_partial_visible_baseline",
+  "global_confidence_threshold_unchanged": 0.65,
+  "selected_tile_min_confidence": 0.75,
+  "source_incident": "runtime/manual_observe_batch20_20260812_091203/incidents/frozen-20260812-102205"
+}

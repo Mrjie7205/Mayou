@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from functools import lru_cache
 
 from src.engine.components import (
     can_take_pair_at,
@@ -27,7 +28,11 @@ from src.engine.components import (
     subtract,
 )
 from src.engine.hand import Hand
-from src.engine.tiles import Tile
+from src.engine.tiles import ALL_KINDS, Tile
+
+
+_TILE_INDEX = {tile: index for index, tile in enumerate(ALL_KINDS)}
+_PARTITION_CACHE_SIZE = 65536
 
 
 def can_win(hand: Hand, win_tile: Tile | None = None) -> bool:
@@ -42,10 +47,6 @@ def can_win(hand: Hand, win_tile: Tile | None = None) -> bool:
 
 def standard_can_win(hand: Hand, win_tile: Tile | None = None) -> bool:
     """5 门子 + 15 张 + k=m 约束。"""
-    full = Counter(hand.closed)
-    if win_tile is not None:
-        full[win_tile] += 1
-
     meld_count = len(hand.melds)
     meld_tile_count = sum(m.size for m in hand.melds)
 
@@ -54,8 +55,15 @@ def standard_can_win(hand: Hand, win_tile: Tile | None = None) -> bool:
 
     if n_menzi_needed < 0:
         return False
-    if sum(full.values()) != target_tiles:
+    if hand.closed_size() + (1 if win_tile is not None else 0) != target_tiles:
         return False
+
+    counts = [0] * len(ALL_KINDS)
+    for tile, count in hand.closed.items():
+        counts[_TILE_INDEX[tile]] = int(count)
+    if win_tile is not None:
+        counts[_TILE_INDEX[win_tile]] += 1
+    count_key = tuple(counts)
 
     # 副露已含的提数（提=4张组件）
     meld_ti = sum(1 for m in hand.melds if m.type in ("ti", "an_ti"))
@@ -72,12 +80,12 @@ def standard_can_win(hand: Hand, win_tile: Tile | None = None) -> bool:
         # 张数验证：2*k + 4*m + 3*j == target_tiles
         if 2 * k_an + 4 * m_an + 3 * j_an != target_tiles:
             continue
-        if _partition_into(full, k_an, m_an, j_an):
+        if _partition_counts(count_key, k_an, m_an, j_an):
             return True
     return False
 
 
-def _partition_into(
+def _partition_into_reference(
     tiles: Counter,
     n_pair: int,
     n_ti: int,
@@ -96,26 +104,154 @@ def _partition_into(
 
     if n_pair > 0 and can_take_pair_at(anchor, tiles):
         new_tiles = subtract(tiles, (anchor, anchor))
-        if _partition_into(new_tiles, n_pair - 1, n_ti, n_three):
+        if _partition_into_reference(
+            new_tiles, n_pair - 1, n_ti, n_three,
+        ):
             return True
 
     if n_ti > 0 and can_take_ti_at(anchor, tiles):
         new_tiles = subtract(tiles, (anchor,) * 4)
-        if _partition_into(new_tiles, n_pair, n_ti - 1, n_three):
+        if _partition_into_reference(
+            new_tiles, n_pair, n_ti - 1, n_three,
+        ):
             return True
 
     if n_three > 0:
         for comp in possible_3_components_at(anchor, tiles):
             new_tiles = subtract(tiles, comp)
-            if _partition_into(new_tiles, n_pair, n_ti, n_three - 1):
+            if _partition_into_reference(
+                new_tiles, n_pair, n_ti, n_three - 1,
+            ):
                 return True
 
     return False
 
 
+def _take_counts(
+    counts: tuple[int, ...],
+    indices: tuple[int, ...],
+) -> tuple[int, ...]:
+    updated = list(counts)
+    for index in indices:
+        updated[index] -= 1
+    return tuple(updated)
+
+
+@lru_cache(maxsize=_PARTITION_CACHE_SIZE)
+def _partition_counts(
+    counts: tuple[int, ...],
+    n_pair: int,
+    n_ti: int,
+    n_three: int,
+) -> bool:
+    if n_pair == 0 and n_ti == 0 and n_three == 0:
+        return not any(counts)
+    try:
+        anchor = next(
+            index for index, count in enumerate(counts) if count
+        )
+    except StopIteration:
+        return False
+
+    if n_pair > 0 and counts[anchor] >= 2:
+        if _partition_counts(
+            _take_counts(counts, (anchor, anchor)),
+            n_pair - 1,
+            n_ti,
+            n_three,
+        ):
+            return True
+
+    if n_ti > 0 and counts[anchor] >= 4:
+        if _partition_counts(
+            _take_counts(counts, (anchor,) * 4),
+            n_pair,
+            n_ti - 1,
+            n_three,
+        ):
+            return True
+
+    if n_three <= 0:
+        return False
+    if counts[anchor] >= 3 and _partition_counts(
+        _take_counts(counts, (anchor,) * 3),
+        n_pair,
+        n_ti,
+        n_three - 1,
+    ):
+        return True
+
+    rank_index = anchor % 10
+    if (
+        rank_index <= 7
+        and counts[anchor + 1] >= 1
+        and counts[anchor + 2] >= 1
+        and _partition_counts(
+            _take_counts(counts, (anchor, anchor + 1, anchor + 2)),
+            n_pair,
+            n_ti,
+            n_three - 1,
+        )
+    ):
+        return True
+
+    if (
+        rank_index == 1
+        and counts[anchor + 5] >= 1
+        and counts[anchor + 8] >= 1
+        and _partition_counts(
+            _take_counts(counts, (anchor, anchor + 5, anchor + 8)),
+            n_pair,
+            n_ti,
+            n_three - 1,
+        )
+    ):
+        return True
+
+    if anchor < 10:
+        partner = anchor + 10
+        if (
+            counts[anchor] >= 2
+            and counts[partner] >= 1
+            and _partition_counts(
+                _take_counts(counts, (anchor, anchor, partner)),
+                n_pair,
+                n_ti,
+                n_three - 1,
+            )
+        ):
+            return True
+        if (
+            counts[anchor] >= 1
+            and counts[partner] >= 2
+            and _partition_counts(
+                _take_counts(counts, (anchor, partner, partner)),
+                n_pair,
+                n_ti,
+                n_three - 1,
+            )
+        ):
+            return True
+    return False
+
+
+def _partition_into(
+    tiles: Counter,
+    n_pair: int,
+    n_ti: int,
+    n_three: int,
+) -> bool:
+    counts = [0] * len(ALL_KINDS)
+    for tile, count in tiles.items():
+        counts[_TILE_INDEX[tile]] = int(count)
+    return _partition_counts(tuple(counts), n_pair, n_ti, n_three)
+
+
 def check_xiao_qi_dui(hand: Hand, win_tile: Tile | None = None) -> bool:
     """小七对：起手 14 张恰好 7 对（无副露）。唯一 14 张胡型。"""
     if hand.melds:
+        return False
+    if hand.closed_size() + (1 if win_tile is not None else 0) != 14:
         return False
     full = Counter(hand.closed)
     if win_tile is not None:
@@ -132,10 +268,11 @@ def check_shuang_long(hand: Hand, win_tile: Tile | None = None) -> bool:
     """
     if hand.melds:
         return False
-    full = Counter(hand.closed)
-    if win_tile is not None:
-        full[win_tile] += 1
-    fours = sum(1 for c in full.values() if c == 4)
+    fours = sum(
+        1
+        for tile, count in hand.closed.items()
+        if count + (1 if tile == win_tile else 0) == 4
+    )
     return fours >= 2
 
 

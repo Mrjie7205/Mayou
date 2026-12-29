@@ -1,0 +1,25 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "phase5 five-room live run, V1-5, 2026-07-27",
+  "fixtures": {
+    "stacked-l10-hand.png": {
+      "source_frame_id": "1785162866897",
+      "ground_truth": {
+        "top:779:1": "L10",
+        "top:779:2": "L10"
+      },
+      "purpose": "Prevent stacked lower-ten tiles from regressing to lower-seven."
+    },
+    "self-u6-quad.png": {
+      "source_frame_id": "1785164464729",
+      "ground_truth": {
+        "seat": "self",
+        "x": 1004,
+        "shape": "one face plus three backs",
+        "identity": "U6",
+        "multiplicity": 4
+      },
+      "purpose": "Ensure a structurally proven four-of-a-kind contributes all four tiles to the persistent counter."
+    }
+  }
+}

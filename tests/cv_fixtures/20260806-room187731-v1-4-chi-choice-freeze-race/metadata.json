@@ -1,0 +1,24 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-06T02:37:58+08:00",
+  "source_run": "runtime/manual_drain_room187731_recovery_20260806_021924",
+  "source_frame": "runtime/frames/V1-4.1785955078377.png",
+  "room_code": "187731",
+  "device": "V1-4",
+  "purpose": "Preserve the real chi-choice frame reached after a fail-closed freeze raced the preceding chi response",
+  "fixtures": {
+    "room187731-v1-4-chi-choice-u8-event727.png": {
+      "sha256": "02542fb3f2cdbf81b081970c5ac9bdb279c33b61e9f484ecca00db1d9397b900",
+      "human_review_status": "visually_confirmed",
+      "expected": {
+        "action": "chi_choice",
+        "event_id": 727,
+        "offered_tile": "U8",
+        "support_tiles": ["U7", "U9"],
+        "selected_index": 0,
+        "point": [597, 410],
+        "post_claim_discard": "L1"
+      }
+    }
+  }
+}

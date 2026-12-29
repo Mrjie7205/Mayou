@@ -1,0 +1,14 @@
+﻿{
+    "schema":  "mayou.zone-regression.v1",
+    "captured_at":  "2026-07-24 00:15:02",
+    "sequence":  1784823282501,
+    "event_id":  148,
+    "room_code":  "569789",
+    "note":  "MAX discard turn; user reported situation/counter mismatch; follower paused",
+    "frames":  {
+                   "V1-4":  "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\data\\validation\\regression\\20260724-001314-zone-audit\\V1-4.png",
+                   "V1-5":  "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\data\\validation\\regression\\20260724-001314-zone-audit\\V1-5.png",
+                   "V1-6":  "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\data\\validation\\regression\\20260724-001314-zone-audit\\V1-6.png",
+                   "V1-7":  "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\data\\validation\\regression\\20260724-001314-zone-audit\\V1-7.png"
+               }
+}

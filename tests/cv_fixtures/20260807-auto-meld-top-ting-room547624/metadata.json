@@ -1,0 +1,38 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-07T06:55:05+08:00",
+  "source_run": "runtime/manual_drain_room547624_recovery_20260807_065201",
+  "source_incident": "runtime/manual_drain_room547624_recovery_20260807_065201/incidents/frozen-20260807-065504",
+  "room_code": "547624",
+  "device": "V1-5",
+  "purpose": "Transactionally reconcile one exact automatic concealed L10 meld when the sole remaining U9 identity is obscured by a tenpai badge beneath an aligned high-confidence L9; full strategy may click only an unambiguous visible bottom tile",
+  "fixtures": {
+    "room547624-v1-5-auto-meld-top-ting-event8672.png": {
+      "sha256": "3082A0441EE83D1003FBA8D277CAA2F5CDE651A7D136323FAF1CB705427FFFF4",
+      "expected": {
+        "controller_event_id": 8672,
+        "target_action_event_id": 2708,
+        "pre_meld_ledger_codes": ["L10", "L10", "L2", "L3", "L4", "L7", "L8", "L9", "U10", "U9", "U9"],
+        "auto_meld_code": "L10",
+        "post_meld_ledger_codes": ["L2", "L3", "L4", "L7", "L8", "L9", "U10", "U9", "U9"],
+        "unknown_position_key": "top:738:1",
+        "missing_code": "U9",
+        "missing_candidate_confidence": 0.6086,
+        "tenpai_badge_ratio": 0.3714,
+        "aligned_code": "L9",
+        "aligned_confidence": 0.8647,
+        "shared_rank": 9,
+        "unknown_tile_is_not_clickable": true
+      }
+    },
+    "validation-live-event8672.json": {
+      "sha256": "03A47FCF52BB787CB1A15069EF14ADD07BA95C991FDF56FD06A370EE6C994CC3",
+      "expected": {
+        "decision_status_before_recovery": "needs_review",
+        "unknown_count": 1,
+        "visible_total": 15,
+        "ledger_conservation_ok": true
+      }
+    }
+  }
+}

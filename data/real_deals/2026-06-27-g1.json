@@ -1,0 +1,41 @@
+{
+  "_comment": "首次实地观测的真实牌局起手数据(株洲碰胡四人亲友局)。tiles 用引擎编码 L=小写 U=大写,数字1-10。read_complete=false 表示人工读屏未读全(印证CV必要性)。",
+  "source": "live capture via computer-use zoom (read-only)",
+  "captured_at": "2026-06-27",
+  "game_no": "783220",
+  "round": "1/16",
+  "rule": {"variant": "zhuzhou_penghu", "players": 4, "deck_keep_bottom": 23},
+  "dealer_seat": "Jensen",
+  "deal": {
+    "Maxie": {
+      "role": "idle",
+      "window": "V1-4",
+      "expected_count": 14,
+      "read_complete": true,
+      "tiles": ["L1","L3","L3","L4","L4","L8","L10","L10","U1","U2","U3","U7","U7","U10"]
+    },
+    "ZOE": {
+      "role": "idle",
+      "window": "V1-7",
+      "expected_count": 14,
+      "read_complete": true,
+      "tiles": ["L1","L5","L6","L7","L8","L9","U3","U3","U4","U4","U5","U7","U8","U9"]
+    },
+    "MAX": {
+      "role": "idle",
+      "window": "V1-5",
+      "expected_count": 14,
+      "read_complete": false,
+      "note": "人工只读出约10张,缺约4张",
+      "tiles": ["L2","L5","U8","U2","L3","U5","L7","U8","L9","U10"]
+    },
+    "Jensen": {
+      "role": "dealer",
+      "window": "V1-6",
+      "expected_count": 15,
+      "read_complete": false,
+      "note": "庄家15张,人工多次放大仍只读出约12张主手牌+1分离张",
+      "tiles": ["L2","L2","L5","L8","U2","U5","U6","U6","U7","L8","L9","U10"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "runtime/manual_observe_batch5_20260805_225315/incidents/frozen-20260805-232027/screens/V1-5.png",
+  "captured_at": "2026-08-05T23:20:19+08:00",
+  "room_code": "213985",
+  "device": "V1-5",
+  "context": "discard_guide_far_left_tile_gesture_not_applied",
+  "root_cause": "a far-left hand tile was dragged diagonally to the fixed table center; ADB returned zero and a frame counter advanced, but the discard action window remained open and the tile stayed in the hand",
+  "fixtures": {
+    "room213985-v1-5-discard-stuck.png": {
+      "sha256": "FD143385C7E64298B12F17085E643C438332B16C13A558FF7A361CAC5D0E417C",
+      "attempted_command": "swipeactionfast V1-5 discard_guide 445 249 665 640 350 450",
+      "expected_command": "swipeactionfast V1-5 discard_guide 445 249 665 249 350 450",
+      "expected_runtime": {
+        "screen": "in_game",
+        "round": "1/8",
+        "actionable_discard_guide": true,
+        "action_window_closed": false,
+        "ledger_commit_allowed": false
+      },
+      "human_review_status": "visually_confirmed"
+    }
+  }
+}

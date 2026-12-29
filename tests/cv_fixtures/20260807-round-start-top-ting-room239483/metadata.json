@@ -1,0 +1,40 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-07T09:58:38+08:00",
+  "source_run": "runtime/manual_observe_batch5_20260807_081252",
+  "source_incident": "runtime/manual_observe_batch5_20260807_081252/incidents/frozen-20260807-093949",
+  "room_code": "239483",
+  "device": "V1-5",
+  "purpose": "Recover one new-round opening U9 identity hidden by a tenpai badge beneath an aligned high-confidence L9 only after five distinct same-action frames; confirm the exact 15-tile hand in the round ledger and restrict any discard to an unambiguous high-confidence bottom tile",
+  "fixtures": {
+    "room239483-v1-5-round-start-top-ting-event10301.png": {
+      "sha256": "1D3465C8F157C9D2FD9EB61857420F622EF6E4EF0DA52BEC16F7D7A5A7C51F40",
+      "expected": {
+        "controller_event_id": 10301,
+        "target_action_event_id": 3225,
+        "visible_total": 15,
+        "unknown_position_key": "top:738:1",
+        "inferred_code": "U9",
+        "inferred_candidate_confidence": 0.6086,
+        "ambiguous_margin": 0.0015,
+        "tenpai_badge_ratio": 0.3714,
+        "aligned_position_key": "top:738:2",
+        "aligned_code": "L9",
+        "aligned_confidence": 0.8647,
+        "confirmation_frames": 5,
+        "unknown_tile_is_not_clickable": true
+      }
+    },
+    "validation-live-event10301.json": {
+      "sha256": "64EE7088D2B01666E99392065F7BCF479F5EEB88F1BFECEA02B6BA8C2B1D7E52",
+      "expected": {
+        "decision_status_before_recovery": "needs_review",
+        "ledger_phase_before_recovery": "settled",
+        "recognized_count": 14,
+        "unknown_count": 1,
+        "self_meld_column_count": 0,
+        "global_strategy_threshold_unchanged": 0.65
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "2026-07-28 live recognition regressions",
+  "label_origin": "existing automated test contracts; requires human visual confirmation",
+  "fixtures": {
+    "chi-choice-u4-three-options.png": {
+      "context": "chi_choice_selector",
+      "expected_runtime": {
+        "offered_code": "U4",
+        "options": [["U4", "U5", "U6"], ["U4", "U3", "U5"], ["U4", "U2", "U3"]]
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "pointer-covered-stacked-l10-high-skin.png": {
+      "context": "hand_pointer_occlusion",
+      "expected_runtime": {
+        "top": ["U2", "L3", "L4", "U8", "L10"],
+        "position_key": "top:931:1",
+        "code": "L10",
+        "detected_count": 15
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "pointer-covered-stacked-l10.png": {
+      "context": "hand_pointer_occlusion",
+      "expected_runtime": {
+        "top": ["U2", "L3", "L4", "U8", "L10"],
+        "bottom": ["U1", "U2", "U3", "U4", "U5", "U6", "L7", "U8", "U9", "U10"],
+        "position_key": "top:931:1",
+        "code": "L10",
+        "negative_code": "L7"
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "response-l5-black-case-tie.png": {
+      "context": "response_tile_crop_rotated_in_test",
+      "expected_runtime": {
+        "code": "L5",
+        "negative_code": "U5"
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "response-u10-cyan-border.png": {
+      "context": "response_overlay",
+      "expected_runtime": {
+        "seat": "left",
+        "code": "U10",
+        "cyan_border_visible": true
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "round3-pointer-clear-hand.png": {
+      "context": "hand_round_start",
+      "expected_runtime": {
+        "top": ["L4", "L5", "U7", "L7", "L9"],
+        "bottom": ["U1", "L2", "U3", "U4", "U5", "L6", "U7", "L7", "L8", "U9"],
+        "detected_count": 15
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "round7-four-option-chi-l8.png": {
+      "context": "chi_choice_selector",
+      "expected_runtime": {
+        "offered_code": "L8",
+        "options": [["L8", "L9", "L10"], ["L8", "L7", "L9"], ["L8", "L8", "U8"], ["L8", "U8", "U8"]],
+        "response_overlay_visible": false
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "round7-tenpai-badges-pointer.png": {
+      "context": "hand_tenpai_badges_pointer",
+      "expected_runtime": {
+        "top": ["U2", "L2", "L6", "L7", "L7", "L8", "L10"],
+        "bottom": ["U2", "U4", "U5", "U6", "U7", "U8", "U9", "U10"],
+        "hand_hint_positions": ["top:289:1", "top:534:1"],
+        "pointer_position": "bottom:820"
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "round8-tenpai-badge-stuck.png": {
+      "context": "hand_tenpai_badge_suppression",
+      "expected_runtime": {
+        "top": ["U6", "U9", "L9"],
+        "bottom": ["L2", "U4", "U5", "U6", "L7", "U9"],
+        "position_key": "top:616:1",
+        "code": "U6"
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "v1-6-pointer-unknown-baseline.png": {
+      "context": "hand_pointer_baseline",
+      "expected_runtime": {
+        "complete_hand": true,
+        "unknown_count": 0,
+        "required_code": "L10",
+        "required_multiplicity": 2
+      },
+      "human_review_status": "pending_user_confirmation"
+    }
+  }
+}

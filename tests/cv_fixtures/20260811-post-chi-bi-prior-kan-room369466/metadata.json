@@ -1,0 +1,21 @@
+{
+  "schema": "mayou.cv-fixture-metadata.v1",
+  "context": "post_chi_mandatory_bi_after_prior_concealed_triplet",
+  "root_cause": "the baseline chi-plus-bi temporal recovery hard-coded a zero-prior-meld 2-group/6-tile layout and the bi receipt preferred a hand-side case inference over the event-bound clicked option, so a stable tenpai-badge-obscured upper U8 could never authorize its aligned lower U8 after an existing concealed triplet",
+  "source": "formal room 369466 incident frozen-20260811-100141",
+  "files": {
+    "room369466-v1-7-post-chi-bi-prior-kan-event2181.png": {
+      "sha256": "5560662BF4BC26B7EF8D96B96FBDABA2320DE822447D6EE1896B288CE7E0796F",
+      "device": "V1-7",
+      "room_code": "369466",
+      "action_event_id": 2181,
+      "prior_meld_tile_count": 3,
+      "expected_meld_tile_count": 9,
+      "expected_group_count": 3,
+      "expected_unknown_position": "top:494:1",
+      "expected_masked_identity": "U8",
+      "expected_selected_discard": "U8",
+      "required_distinct_frames": 3
+    }
+  }
+}

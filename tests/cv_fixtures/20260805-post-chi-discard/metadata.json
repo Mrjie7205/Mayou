@@ -1,0 +1,22 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "runtime/watchdog/incidents/20260805-191659/V1-7.png",
+  "captured_at": "2026-08-05T19:16:59+08:00",
+  "room_code": "114015",
+  "device": "V1-7",
+  "controller_epoch": "4756-1785928125370533000",
+  "action_event_id": 28,
+  "context": "post_chi_discard",
+  "root_cause": "live batch auto_player command omitted --allow-discard",
+  "fixtures": {
+    "room114015-v1-7-post-chi-discard-event28.png": {
+      "sha256": "499C4309542C140C018F0D1FB4D69926A9356A794C74C00142257A10D52C0CFB",
+      "expected_runtime": {
+        "claim_animation": false,
+        "actionable_discard_guide": true,
+        "screen": "in_game"
+      },
+      "human_review_status": "visually_confirmed"
+    }
+  }
+}

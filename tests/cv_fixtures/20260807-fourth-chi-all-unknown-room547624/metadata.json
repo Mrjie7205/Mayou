@@ -1,0 +1,34 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-07T07:50:00+08:00",
+  "source_run": "runtime/manual_drain_room547624_recovery_20260807_072802",
+  "source_incident": "runtime/manual_drain_room547624_recovery_20260807_072802/incidents/frozen-20260807-074641",
+  "room_code": "547624",
+  "device": "V1-6",
+  "purpose": "Recover only the planned bottom discard after a fourth chi when a SHA-backed exact five-tile claim receipt proves the ordered three-tile remainder and drag-guide segmentation makes all three current tiles ambiguous",
+  "fixtures": {
+    "room547624-v1-6-fourth-chi-l8-event2815.png": {
+      "sha256": "40177c8501ffcd7fe2b77477f8e1bf467a339faa700217cfbfe58ca56e34d1b5",
+      "expected": {
+        "controller_event_id": 2815,
+        "claim_code": "L8",
+        "support_tiles": ["L7", "L9"],
+        "pre_claim_codes": ["L7", "L7", "U8", "L9", "U10"],
+        "planned_post_claim_discard": "L7"
+      }
+    },
+    "room547624-v1-6-post-fourth-chi-all-unknown-event2816.png": {
+      "sha256": "fd8be4167f5f4cafd9ca10033568836b96445258482612188a712b76719ec213",
+      "expected": {
+        "controller_action_event_id": 2816,
+        "post_claim_codes": ["L7", "U8", "U10"],
+        "target_code": "L7",
+        "target_point": [507, 665],
+        "unknown_count": 3,
+        "visible_total": 15,
+        "temporal_confirmation_frames": 5,
+        "global_strategy_threshold_unchanged": 0.65
+      }
+    }
+  }
+}

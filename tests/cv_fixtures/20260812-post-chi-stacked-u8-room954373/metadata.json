@@ -1,0 +1,41 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T15:08:09+08:00",
+  "room_code": "954373",
+  "device": "V1-6",
+  "account": "Jensen",
+  "controller_epoch": "1916-1786467069606283000",
+  "claim_action_event_id": 2644,
+  "discard_action_event_id": 2645,
+  "action": "discard",
+  "expected_codes": ["U8", "U8"],
+  "expected_position_keys": ["top:657:1", "top:657:2"],
+  "source_bboxes_xyxy": [[621, 540, 693, 618], [621, 461, 693, 539]],
+  "ground_truth_basis": "SHA-backed exact pre-claim receipt minus the consumed U4/U4 support tiles",
+  "observed_before_fix": {
+    "top:657:1": {
+      "code": "?",
+      "best_code": "L1",
+      "confidence": 0.6118,
+      "runner_up_code": "U5",
+      "runner_up_confidence": 0.6084,
+      "margin": 0.0034
+    },
+    "top:657:2": {
+      "code": "L8",
+      "best_code": "L8",
+      "confidence": 0.9817,
+      "runner_up_code": "L3",
+      "runner_up_confidence": 0.8003,
+      "margin": 0.1814
+    }
+  },
+  "source_incident": "runtime/manual_observe_batch20_20260812_150422/incidents/frozen-20260812-150814",
+  "diagnostic_only": true,
+  "files": {
+    "room954373-v1-6-discard-event2645.png": {
+      "source": "incident screens/V1-6.png",
+      "sha256": "B58EF4558D3932E307F75C57D9F55EA1DD2CFDE92FF9FD98BF37DADB0B5C35BC"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "room_code": "248369",
+  "device": "V1-4",
+  "purpose": "Exact event-bound recovery for a compact post-fourth-chi hand where a stacked duplicate and two bottom tiles remain unknown under the tenpai decoration.",
+  "files": {
+    "room248369-v1-4-chi-l9-event49.png": {
+      "role": "strict pre-claim hand receipt",
+      "expected_hand": ["U2", "U2", "L7", "L8", "U10"],
+      "claim": "chi L9 with L7 L8"
+    },
+    "room248369-v1-4-post-chi-stacked-top-multi-ting-event51.png": {
+      "role": "post-claim discard guide",
+      "expected_remainder": {"top": ["U2"], "bottom": ["U2", "U10"]},
+      "expected_discard": "U10"
+    }
+  }
+}

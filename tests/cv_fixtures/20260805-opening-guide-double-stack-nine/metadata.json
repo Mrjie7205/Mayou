@@ -1,0 +1,31 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "runtime/watchdog/incidents/20260805-200326/V1-4.png",
+  "captured_at": "2026-08-05T20:03:26+08:00",
+  "room_code": "114015",
+  "device": "V1-4",
+  "controller_epoch": "4756-1785928125370533000",
+  "action_event_id": 109,
+  "context": "opening_guide_pointer_double_stacked_lower_nine",
+  "root_cause": "the opening guide pointer degraded two visible stacked L9 slots while fully occluding the rightmost bottom L10",
+  "fixtures": {
+    "room114015-v1-4-opening-guide-double-stack-nine-event109.png": {
+      "sha256": "1CD8B55D9E2ED6A5ADA140DB72CB392B6F3B854B86CB49C1D56C1BBFD48E23BB",
+      "expected_runtime": {
+        "screen": "in_game",
+        "round": "7/8",
+        "actionable_discard_guide": true,
+        "physical_hand_slots": 15,
+        "top_level_1_code_at_x851": "L9",
+        "top_level_2_code_at_x851": "L9",
+        "rightmost_bottom_pointer_occluded": true,
+        "expected_top_codes": ["L3", "L6", "L8", "L9", "L9"],
+        "expected_bottom_codes": [
+          "L1", "L2", "L3", "L4", "L5",
+          "U6", "U7", "L8", "U9", "?"
+        ]
+      },
+      "human_review_status": "visually_confirmed"
+    }
+  }
+}

@@ -6,7 +6,7 @@ if not exist "%ADB%" set "ADB=adb"
 set "OUT=%~dp0..\..\assets\adb"
 if not exist "%OUT%" mkdir "%OUT%"
 
-for %%P in (V1-4=32702 V1-5=32704 V1-6=32705 V1-7=32707) do (
+for %%P in (V1-4=65319 V1-5=65452 V1-6=65407 V1-7=65368) do (
   for /f "tokens=1,2 delims==" %%a in ("%%P") do (
     echo === %%a   127.0.0.1:%%b ===
     "%ADB%" connect 127.0.0.1:%%b

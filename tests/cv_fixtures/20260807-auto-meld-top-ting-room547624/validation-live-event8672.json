@@ -1,0 +1,2736 @@
+{
+  "schema": "mayou.validation-state.v1",
+  "created_at": "2026-08-07 06:55:03",
+  "target_device": "V1-5",
+  "provenance": {
+    "mode": "production_single_view",
+    "target_device": "V1-5",
+    "strategy_input_devices": [
+      "V1-5"
+    ],
+    "audit_only_devices": [
+      "V1-4",
+      "V1-6",
+      "V1-7"
+    ],
+    "strategy_eligible": true,
+    "controller_mode": "production_single_view"
+  },
+  "input": {
+    "frames": {
+      "V1-5": "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\runtime\\frames\\V1-5.1786056902406.png"
+    },
+    "frames_frozen": true,
+    "offered_code": null,
+    "source_mode": "production_single_view",
+    "controller_epoch": "5220-1785958457880622400",
+    "controller_sequence": 1786056903096,
+    "controller_event_id": 8672,
+    "target_action_event_id": 2708,
+    "target_frame_id": 1786056902406,
+    "offered_code_source": null,
+    "display_frame": "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\runtime\\manual_drain_room547624_recovery_20260807_065201\\display\\V1-5.1786056902406.png",
+    "display_frame_fresh": true,
+    "display_frame_revision": "1786056902406"
+  },
+  "perception": {
+    "screen": "in_game",
+    "actions": {
+      "action_bar": false,
+      "chi_button": false,
+      "peng_button": false,
+      "hu_button": false,
+      "pass_button": false,
+      "confirm_button": false,
+      "center_popup_confirm": false,
+      "submit_selected": false,
+      "ready": false,
+      "discard_guide": true,
+      "system_settings": false,
+      "permission_dialog": false,
+      "round_settlement": false,
+      "final_score": false,
+      "welfare_popup": false,
+      "invite_popup": false,
+      "player_info_popup": false,
+      "lobby": false,
+      "room_number_input": false,
+      "create_room_success": false,
+      "dealing": false,
+      "round_reveal_confirm": false,
+      "claim_animation": false,
+      "beans_popup": false,
+      "game_table": true,
+      "room_released": false,
+      "update_prompt": false,
+      "login_page": false,
+      "android_home": false,
+      "permission_guidance": false,
+      "announcement_popup": false,
+      "promotion_popup": false,
+      "friend_room_page": false,
+      "game_selector_page": false,
+      "room_settings_page": false,
+      "pregame_room": false,
+      "room_not_found_popup": false,
+      "chi_choice_popup": false,
+      "bi_choice_popup": false
+    },
+    "chi_choice": {
+      "visible": false,
+      "option_count": 0,
+      "offered_code": null,
+      "options": []
+    },
+    "bi_choice": {
+      "visible": false,
+      "option_count": 0,
+      "offered_code": null,
+      "options": []
+    },
+    "response_offered_tile": {
+      "visible": false,
+      "code": null,
+      "confidence": 0.0,
+      "border_pixels": 0
+    },
+    "hand": {
+      "tiles": [
+        {
+          "code": "L9",
+          "confidence": 0.8647,
+          "runner_up_code": "L1",
+          "runner_up_confidence": 0.7383,
+          "margin": 0.1265,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:738:2"
+        },
+        {
+          "code": "L2",
+          "confidence": 0.9817,
+          "runner_up_code": "U7",
+          "runner_up_confidence": 0.4443,
+          "margin": 0.5374,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:289"
+        },
+        {
+          "code": "L3",
+          "confidence": 0.8858,
+          "runner_up_code": "L2",
+          "runner_up_confidence": 0.5369,
+          "margin": 0.349,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:371"
+        },
+        {
+          "code": "L4",
+          "confidence": 0.9813,
+          "runner_up_code": "U9",
+          "runner_up_confidence": 0.4186,
+          "margin": 0.5628,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:452"
+        },
+        {
+          "code": "L7",
+          "confidence": 0.9821,
+          "runner_up_code": "L10",
+          "runner_up_confidence": 0.6897,
+          "margin": 0.2924,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:534"
+        },
+        {
+          "code": "L8",
+          "confidence": 0.9805,
+          "runner_up_code": "L3",
+          "runner_up_confidence": 0.4385,
+          "margin": 0.542,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:616"
+        },
+        {
+          "code": "U9",
+          "confidence": 0.838,
+          "runner_up_code": "U5",
+          "runner_up_confidence": 0.347,
+          "margin": 0.491,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:698"
+        },
+        {
+          "code": "U10",
+          "confidence": 0.7685,
+          "runner_up_code": "U7",
+          "runner_up_confidence": 0.3726,
+          "margin": 0.3959,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:779"
+        }
+      ],
+      "top": [
+        {
+          "code": "L9",
+          "confidence": 0.8647,
+          "runner_up_code": "L1",
+          "runner_up_confidence": 0.7383,
+          "margin": 0.1265,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:738:2"
+        }
+      ],
+      "bottom": [
+        {
+          "code": "L2",
+          "confidence": 0.9817,
+          "runner_up_code": "U7",
+          "runner_up_confidence": 0.4443,
+          "margin": 0.5374,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:289"
+        },
+        {
+          "code": "L3",
+          "confidence": 0.8858,
+          "runner_up_code": "L2",
+          "runner_up_confidence": 0.5369,
+          "margin": 0.349,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:371"
+        },
+        {
+          "code": "L4",
+          "confidence": 0.9813,
+          "runner_up_code": "U9",
+          "runner_up_confidence": 0.4186,
+          "margin": 0.5628,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:452"
+        },
+        {
+          "code": "L7",
+          "confidence": 0.9821,
+          "runner_up_code": "L10",
+          "runner_up_confidence": 0.6897,
+          "margin": 0.2924,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:534"
+        },
+        {
+          "code": "L8",
+          "confidence": 0.9805,
+          "runner_up_code": "L3",
+          "runner_up_confidence": 0.4385,
+          "margin": 0.542,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:616"
+        },
+        {
+          "code": "U9",
+          "confidence": 0.838,
+          "runner_up_code": "U5",
+          "runner_up_confidence": 0.347,
+          "margin": 0.491,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:698"
+        },
+        {
+          "code": "U10",
+          "confidence": 0.7685,
+          "runner_up_code": "U7",
+          "runner_up_confidence": 0.3726,
+          "margin": 0.3959,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:779"
+        }
+      ],
+      "count": 9,
+      "recognized_count": 8,
+      "unknown_count": 1,
+      "count_is_lower_bound": false,
+      "positions": {
+        "top": [
+          {
+            "x": 702,
+            "y": 540,
+            "w": 72,
+            "h": 78,
+            "level": 1,
+            "position_key": "top:738:1",
+            "recognition": {
+              "code": "?",
+              "best_code": "L9",
+              "confidence": 0.6101,
+              "runner_up_code": "U9",
+              "runner_up_confidence": 0.6086,
+              "margin": 0.0015,
+              "ambiguous": true,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L9",
+                  "confidence": 0.6101
+                },
+                {
+                  "code": "U9",
+                  "confidence": 0.6086
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.6064
+                }
+              ]
+            }
+          },
+          {
+            "x": 702,
+            "y": 461,
+            "w": 72,
+            "h": 78,
+            "level": 2,
+            "position_key": "top:738:2",
+            "recognition": {
+              "code": "L9",
+              "best_code": "L9",
+              "confidence": 0.8647,
+              "runner_up_code": "L1",
+              "runner_up_confidence": 0.7383,
+              "margin": 0.1265,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L9",
+                  "confidence": 0.8647
+                },
+                {
+                  "code": "L1",
+                  "confidence": 0.7383
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.7346
+                }
+              ]
+            }
+          }
+        ],
+        "bottom": [
+          {
+            "x": 289,
+            "y": 619,
+            "w": 82,
+            "h": 93,
+            "position_key": "bottom:289",
+            "recognition": {
+              "code": "L2",
+              "best_code": "L2",
+              "confidence": 0.9817,
+              "runner_up_code": "U7",
+              "runner_up_confidence": 0.4443,
+              "margin": 0.5374,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L2",
+                  "confidence": 0.9817
+                },
+                {
+                  "code": "U7",
+                  "confidence": 0.4443
+                },
+                {
+                  "code": "L6",
+                  "confidence": 0.4348
+                }
+              ]
+            }
+          },
+          {
+            "x": 371,
+            "y": 619,
+            "w": 81,
+            "h": 93,
+            "position_key": "bottom:371",
+            "recognition": {
+              "code": "L3",
+              "best_code": "L3",
+              "confidence": 0.8858,
+              "runner_up_code": "L2",
+              "runner_up_confidence": 0.5369,
+              "margin": 0.349,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L3",
+                  "confidence": 0.8858
+                },
+                {
+                  "code": "L2",
+                  "confidence": 0.5369
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.503
+                }
+              ]
+            }
+          },
+          {
+            "x": 452,
+            "y": 619,
+            "w": 82,
+            "h": 93,
+            "position_key": "bottom:452",
+            "recognition": {
+              "code": "L4",
+              "best_code": "L4",
+              "confidence": 0.9813,
+              "runner_up_code": "U9",
+              "runner_up_confidence": 0.4186,
+              "margin": 0.5628,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L4",
+                  "confidence": 0.9813
+                },
+                {
+                  "code": "U9",
+                  "confidence": 0.4186
+                },
+                {
+                  "code": "L1",
+                  "confidence": 0.4129
+                }
+              ]
+            }
+          },
+          {
+            "x": 534,
+            "y": 619,
+            "w": 82,
+            "h": 93,
+            "position_key": "bottom:534",
+            "recognition": {
+              "code": "L7",
+              "best_code": "L7",
+              "confidence": 0.9821,
+              "runner_up_code": "L10",
+              "runner_up_confidence": 0.6897,
+              "margin": 0.2924,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L7",
+                  "confidence": 0.9821
+                },
+                {
+                  "code": "L10",
+                  "confidence": 0.6897
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.4715
+                }
+              ]
+            }
+          },
+          {
+            "x": 616,
+            "y": 619,
+            "w": 82,
+            "h": 93,
+            "position_key": "bottom:616",
+            "recognition": {
+              "code": "L8",
+              "best_code": "L8",
+              "confidence": 0.9805,
+              "runner_up_code": "L3",
+              "runner_up_confidence": 0.4385,
+              "margin": 0.542,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L8",
+                  "confidence": 0.9805
+                },
+                {
+                  "code": "L3",
+                  "confidence": 0.4385
+                },
+                {
+                  "code": "U5",
+                  "confidence": 0.4354
+                }
+              ]
+            }
+          },
+          {
+            "x": 698,
+            "y": 619,
+            "w": 81,
+            "h": 93,
+            "position_key": "bottom:698",
+            "recognition": {
+              "code": "U9",
+              "best_code": "U9",
+              "confidence": 0.838,
+              "runner_up_code": "U5",
+              "runner_up_confidence": 0.347,
+              "margin": 0.491,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "U9",
+                  "confidence": 0.838
+                },
+                {
+                  "code": "U5",
+                  "confidence": 0.347
+                },
+                {
+                  "code": "U4",
+                  "confidence": 0.3401
+                }
+              ]
+            }
+          },
+          {
+            "x": 779,
+            "y": 619,
+            "w": 82,
+            "h": 93,
+            "position_key": "bottom:779",
+            "recognition": {
+              "code": "U10",
+              "best_code": "U10",
+              "confidence": 0.7685,
+              "runner_up_code": "U7",
+              "runner_up_confidence": 0.3726,
+              "margin": 0.3959,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "U10",
+                  "confidence": 0.7685
+                },
+                {
+                  "code": "U7",
+                  "confidence": 0.3726
+                },
+                {
+                  "code": "L4",
+                  "confidence": 0.3339
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "row": "top",
+          "position_key": "top:738:1",
+          "code": "?",
+          "confidence": 0.6101,
+          "best_code": "L9",
+          "runner_up_code": "U9",
+          "runner_up_confidence": 0.6086,
+          "margin": 0.0015,
+          "ambiguous": true,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L9",
+              "confidence": 0.6101
+            },
+            {
+              "code": "U9",
+              "confidence": 0.6086
+            },
+            {
+              "code": "L5",
+              "confidence": 0.6064
+            }
+          ]
+        },
+        {
+          "row": "top",
+          "position_key": "top:738:2",
+          "code": "L9",
+          "confidence": 0.8647,
+          "best_code": "L9",
+          "runner_up_code": "L1",
+          "runner_up_confidence": 0.7383,
+          "margin": 0.1265,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L9",
+              "confidence": 0.8647
+            },
+            {
+              "code": "L1",
+              "confidence": 0.7383
+            },
+            {
+              "code": "L8",
+              "confidence": 0.7346
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:289",
+          "code": "L2",
+          "confidence": 0.9817,
+          "best_code": "L2",
+          "runner_up_code": "U7",
+          "runner_up_confidence": 0.4443,
+          "margin": 0.5374,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L2",
+              "confidence": 0.9817
+            },
+            {
+              "code": "U7",
+              "confidence": 0.4443
+            },
+            {
+              "code": "L6",
+              "confidence": 0.4348
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:371",
+          "code": "L3",
+          "confidence": 0.8858,
+          "best_code": "L3",
+          "runner_up_code": "L2",
+          "runner_up_confidence": 0.5369,
+          "margin": 0.349,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L3",
+              "confidence": 0.8858
+            },
+            {
+              "code": "L2",
+              "confidence": 0.5369
+            },
+            {
+              "code": "L5",
+              "confidence": 0.503
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:452",
+          "code": "L4",
+          "confidence": 0.9813,
+          "best_code": "L4",
+          "runner_up_code": "U9",
+          "runner_up_confidence": 0.4186,
+          "margin": 0.5628,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L4",
+              "confidence": 0.9813
+            },
+            {
+              "code": "U9",
+              "confidence": 0.4186
+            },
+            {
+              "code": "L1",
+              "confidence": 0.4129
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:534",
+          "code": "L7",
+          "confidence": 0.9821,
+          "best_code": "L7",
+          "runner_up_code": "L10",
+          "runner_up_confidence": 0.6897,
+          "margin": 0.2924,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L7",
+              "confidence": 0.9821
+            },
+            {
+              "code": "L10",
+              "confidence": 0.6897
+            },
+            {
+              "code": "L5",
+              "confidence": 0.4715
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:616",
+          "code": "L8",
+          "confidence": 0.9805,
+          "best_code": "L8",
+          "runner_up_code": "L3",
+          "runner_up_confidence": 0.4385,
+          "margin": 0.542,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L8",
+              "confidence": 0.9805
+            },
+            {
+              "code": "L3",
+              "confidence": 0.4385
+            },
+            {
+              "code": "U5",
+              "confidence": 0.4354
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:698",
+          "code": "U9",
+          "confidence": 0.838,
+          "best_code": "U9",
+          "runner_up_code": "U5",
+          "runner_up_confidence": 0.347,
+          "margin": 0.491,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "U9",
+              "confidence": 0.838
+            },
+            {
+              "code": "U5",
+              "confidence": 0.347
+            },
+            {
+              "code": "U4",
+              "confidence": 0.3401
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:779",
+          "code": "U10",
+          "confidence": 0.7685,
+          "best_code": "U10",
+          "runner_up_code": "U7",
+          "runner_up_confidence": 0.3726,
+          "margin": 0.3959,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "U10",
+              "confidence": 0.7685
+            },
+            {
+              "code": "U7",
+              "confidence": 0.3726
+            },
+            {
+              "code": "L4",
+              "confidence": 0.3339
+            }
+          ]
+        }
+      ]
+    },
+    "meld_pile_layouts": {
+      "self": {
+        "bbox": {
+          "x": 980,
+          "y": 490,
+          "w": 145,
+          "h": 140
+        },
+        "column_count": 2,
+        "columns": [
+          {
+            "key": "1004",
+            "group_axis": "x",
+            "x": 1004,
+            "y": 558,
+            "visible_slots": 3,
+            "face_count": 1,
+            "back_count": 2,
+            "type_hint": "kan_or_wei",
+            "same_tile_group": true,
+            "group_size": 3,
+            "visible_tiles": [
+              {
+                "code": "U8",
+                "confidence": 0.6711,
+                "source": "temporal_carry"
+              }
+            ],
+            "identity_candidates": [
+              {
+                "code": "U8",
+                "confidence": 0.6689,
+                "runner_up_code": "L5",
+                "runner_up_confidence": 0.4768,
+                "margin": 0.1921,
+                "ambiguous": false,
+                "slot_x": 1004,
+                "slot_y": 540,
+                "candidates": [
+                  {
+                    "code": "U8",
+                    "confidence": 0.6689
+                  },
+                  {
+                    "code": "L5",
+                    "confidence": 0.4768
+                  },
+                  {
+                    "code": "L4",
+                    "confidence": 0.4761
+                  }
+                ]
+              }
+            ],
+            "identity_resolution": null,
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 1004,
+                "y": 505,
+                "state": "empty",
+                "light_ratio": 0.029,
+                "edge_ratio": 0.03
+              },
+              {
+                "x": 1004,
+                "y": 540,
+                "state": "face",
+                "light_ratio": 0.72,
+                "edge_ratio": 0.199
+              },
+              {
+                "x": 1004,
+                "y": 575,
+                "state": "back",
+                "light_ratio": 0.443,
+                "edge_ratio": 0.306
+              },
+              {
+                "x": 1004,
+                "y": 610,
+                "state": "back",
+                "light_ratio": 0.427,
+                "edge_ratio": 0.29
+              }
+            ],
+            "identity_source": "temporal_carry"
+          },
+          {
+            "key": "1039",
+            "group_axis": "x",
+            "x": 1039,
+            "y": 558,
+            "visible_slots": 3,
+            "face_count": 1,
+            "back_count": 2,
+            "type_hint": "kan_or_wei",
+            "same_tile_group": true,
+            "group_size": 3,
+            "visible_tiles": [
+              {
+                "code": "L10",
+                "confidence": 0.96,
+                "runner_up_code": "L7",
+                "runner_up_confidence": 0.7324,
+                "margin": 0.2253,
+                "ambiguous": false
+              }
+            ],
+            "identity_candidates": [
+              {
+                "code": "L10",
+                "confidence": 0.9578,
+                "runner_up_code": "L7",
+                "runner_up_confidence": 0.7324,
+                "margin": 0.2253,
+                "ambiguous": false,
+                "slot_x": 1039,
+                "slot_y": 540,
+                "candidates": [
+                  {
+                    "code": "L10",
+                    "confidence": 0.9578
+                  },
+                  {
+                    "code": "L7",
+                    "confidence": 0.7324
+                  },
+                  {
+                    "code": "U10",
+                    "confidence": 0.5786
+                  }
+                ]
+              }
+            ],
+            "identity_resolution": null,
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 1039,
+                "y": 505,
+                "state": "empty",
+                "light_ratio": 0.03,
+                "edge_ratio": 0.03
+              },
+              {
+                "x": 1039,
+                "y": 540,
+                "state": "face",
+                "light_ratio": 0.838,
+                "edge_ratio": 0.106
+              },
+              {
+                "x": 1039,
+                "y": 575,
+                "state": "back",
+                "light_ratio": 0.442,
+                "edge_ratio": 0.295
+              },
+              {
+                "x": 1039,
+                "y": 610,
+                "state": "back",
+                "light_ratio": 0.425,
+                "edge_ratio": 0.285
+              }
+            ]
+          }
+        ],
+        "tile_identity_pending": false
+      },
+      "left": {
+        "bbox": {
+          "x": 140,
+          "y": 300,
+          "w": 110,
+          "h": 145
+        },
+        "column_count": 1,
+        "columns": [
+          {
+            "key": "163",
+            "group_axis": "x",
+            "x": 163,
+            "y": 362,
+            "visible_slots": 3,
+            "face_count": 3,
+            "back_count": 0,
+            "type_hint": "chi",
+            "same_tile_group": false,
+            "group_size": 3,
+            "visible_tiles": [
+              {
+                "code": "U1",
+                "confidence": 0.96,
+                "ambiguous": false,
+                "resolution_source": "legal_candidate_beam"
+              },
+              {
+                "code": "L1",
+                "confidence": 0.88,
+                "ambiguous": false,
+                "resolution_source": "legal_candidate_beam"
+              },
+              {
+                "code": "L1",
+                "confidence": 1.0,
+                "ambiguous": false,
+                "resolution_source": "legal_candidate_beam"
+              }
+            ],
+            "identity_candidates": [
+              {
+                "code": "U1",
+                "confidence": 0.9561,
+                "runner_up_code": "L8",
+                "runner_up_confidence": 0.5879,
+                "margin": 0.3682,
+                "ambiguous": false,
+                "slot_x": 163,
+                "slot_y": 345,
+                "candidates": [
+                  {
+                    "code": "U1",
+                    "confidence": 0.9561
+                  },
+                  {
+                    "code": "L8",
+                    "confidence": 0.5879
+                  },
+                  {
+                    "code": "L1",
+                    "confidence": 0.5806
+                  }
+                ]
+              },
+              {
+                "code": "L1",
+                "confidence": 0.8848,
+                "runner_up_code": "L8",
+                "runner_up_confidence": 0.804,
+                "margin": 0.0808,
+                "ambiguous": false,
+                "slot_x": 163,
+                "slot_y": 380,
+                "candidates": [
+                  {
+                    "code": "L1",
+                    "confidence": 0.8848
+                  },
+                  {
+                    "code": "L8",
+                    "confidence": 0.804
+                  },
+                  {
+                    "code": "L6",
+                    "confidence": 0.7317
+                  }
+                ]
+              },
+              {
+                "code": "L1",
+                "confidence": 1.0,
+                "runner_up_code": "L8",
+                "runner_up_confidence": 0.8186,
+                "margin": 0.1814,
+                "ambiguous": false,
+                "slot_x": 163,
+                "slot_y": 415,
+                "candidates": [
+                  {
+                    "code": "L1",
+                    "confidence": 1.0
+                  },
+                  {
+                    "code": "L8",
+                    "confidence": 0.8186
+                  },
+                  {
+                    "code": "L6",
+                    "confidence": 0.7546
+                  }
+                ]
+              }
+            ],
+            "identity_resolution": {
+              "codes": [
+                "U1",
+                "L1",
+                "L1"
+              ],
+              "confidences": [
+                0.9561,
+                0.8848,
+                1.0
+              ],
+              "score": 0.947,
+              "runner_up_score": 0.8218,
+              "margin": 0.1252,
+              "legal_group_count": 3,
+              "top_match_count": 3,
+              "clear_top_choice": true,
+              "source": "legal_candidate_beam"
+            },
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 163,
+                "y": 310,
+                "state": "empty",
+                "light_ratio": 0.0,
+                "edge_ratio": 0.0
+              },
+              {
+                "x": 163,
+                "y": 345,
+                "state": "face",
+                "light_ratio": 0.813,
+                "edge_ratio": 0.187
+              },
+              {
+                "x": 163,
+                "y": 380,
+                "state": "face",
+                "light_ratio": 0.93,
+                "edge_ratio": 0.08
+              },
+              {
+                "x": 163,
+                "y": 415,
+                "state": "face",
+                "light_ratio": 0.934,
+                "edge_ratio": 0.054
+              }
+            ]
+          }
+        ],
+        "tile_identity_pending": false
+      },
+      "top": {
+        "bbox": {
+          "x": 790,
+          "y": 20,
+          "w": 145,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      },
+      "right": {
+        "bbox": {
+          "x": 1040,
+          "y": 180,
+          "w": 130,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      }
+    },
+    "discard_piles": {
+      "self": {
+        "bbox": {
+          "x": 970,
+          "y": 640,
+          "w": 280,
+          "h": 80
+        },
+        "detected_count": 1,
+        "recognized_count": 1,
+        "unknown_count": 0,
+        "tiles": [
+          {
+            "code": "U1",
+            "confidence": 0.87
+          }
+        ]
+      },
+      "left": {
+        "bbox": {
+          "x": 45,
+          "y": 285,
+          "w": 80,
+          "h": 185
+        },
+        "detected_count": 1,
+        "recognized_count": 1,
+        "unknown_count": 0,
+        "tiles": [
+          {
+            "code": "L8",
+            "confidence": 0.92
+          }
+        ]
+      },
+      "top": {
+        "bbox": {
+          "x": 260,
+          "y": 0,
+          "w": 490,
+          "h": 75
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      },
+      "right": {
+        "bbox": {
+          "x": 1225,
+          "y": 90,
+          "w": 45,
+          "h": 190
+        },
+        "detected_count": 1,
+        "recognized_count": 1,
+        "unknown_count": 0,
+        "tiles": [
+          {
+            "code": "L4",
+            "confidence": 0.99
+          }
+        ]
+      }
+    },
+    "strategy_signals": {
+      "opponent_group_counts": {
+        "left": 1,
+        "top": 0,
+        "right": 0
+      },
+      "max_opponent_group_count": 1,
+      "high_threat_seats": [],
+      "opponent_peng_counts": {
+        "left": 0,
+        "top": 0,
+        "right": 0
+      },
+      "baojing_watch_seats": [],
+      "pao_danger_tiles": [],
+      "visible_discard_counts": {
+        "L4": 1,
+        "L8": 1,
+        "U1": 1
+      },
+      "visible_meld_counts": {
+        "L1": 2,
+        "L10": 3,
+        "U1": 1,
+        "U8": 3
+      },
+      "visual_public_counts": {
+        "L1": 2,
+        "L10": 3,
+        "L4": 1,
+        "L8": 1,
+        "U1": 2,
+        "U8": 3
+      },
+      "physical_public_lower_bounds": {
+        "L1": 2,
+        "L10": 3,
+        "L4": 1,
+        "L8": 1,
+        "U1": 1,
+        "U8": 3
+      },
+      "visible_public_counts": {
+        "L1": 2,
+        "L10": 3,
+        "L4": 1,
+        "L8": 1,
+        "U1": 1,
+        "U8": 3
+      },
+      "overlap_ambiguities": [
+        {
+          "code": "U1",
+          "discard_count": 1,
+          "meld_count": 1,
+          "min_public_count": 1,
+          "max_public_count": 2
+        }
+      ],
+      "public_groups": [
+        {
+          "key": "self:1004",
+          "seat": "self",
+          "x": 1004,
+          "y": 558,
+          "size": 3,
+          "type_hint": "kan_or_wei",
+          "same_tile": true,
+          "identity": "U8",
+          "identity_source": "temporal_carry",
+          "identity_candidates": [
+            {
+              "code": "U8",
+              "confidence": 0.6689,
+              "runner_up_code": "L5",
+              "runner_up_confidence": 0.4768,
+              "margin": 0.1921,
+              "ambiguous": false,
+              "slot_x": 1004,
+              "slot_y": 540,
+              "candidates": [
+                {
+                  "code": "U8",
+                  "confidence": 0.6689
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.4768
+                },
+                {
+                  "code": "L4",
+                  "confidence": 0.4761
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "self:1039",
+          "seat": "self",
+          "x": 1039,
+          "y": 558,
+          "size": 3,
+          "type_hint": "kan_or_wei",
+          "same_tile": true,
+          "identity": "L10",
+          "identity_source": null,
+          "identity_candidates": [
+            {
+              "code": "L10",
+              "confidence": 0.9578,
+              "runner_up_code": "L7",
+              "runner_up_confidence": 0.7324,
+              "margin": 0.2253,
+              "ambiguous": false,
+              "slot_x": 1039,
+              "slot_y": 540,
+              "candidates": [
+                {
+                  "code": "L10",
+                  "confidence": 0.9578
+                },
+                {
+                  "code": "L7",
+                  "confidence": 0.7324
+                },
+                {
+                  "code": "U10",
+                  "confidence": 0.5786
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "left:163",
+          "seat": "left",
+          "x": 163,
+          "y": 362,
+          "size": 3,
+          "type_hint": "chi",
+          "same_tile": false,
+          "identity": null,
+          "identity_source": null,
+          "identity_candidates": [
+            {
+              "code": "U1",
+              "confidence": 0.9561,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.5879,
+              "margin": 0.3682,
+              "ambiguous": false,
+              "slot_x": 163,
+              "slot_y": 345,
+              "candidates": [
+                {
+                  "code": "U1",
+                  "confidence": 0.9561
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.5879
+                },
+                {
+                  "code": "L1",
+                  "confidence": 0.5806
+                }
+              ]
+            },
+            {
+              "code": "L1",
+              "confidence": 0.8848,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.804,
+              "margin": 0.0808,
+              "ambiguous": false,
+              "slot_x": 163,
+              "slot_y": 380,
+              "candidates": [
+                {
+                  "code": "L1",
+                  "confidence": 0.8848
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.804
+                },
+                {
+                  "code": "L6",
+                  "confidence": 0.7317
+                }
+              ]
+            },
+            {
+              "code": "L1",
+              "confidence": 1.0,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.8186,
+              "margin": 0.1814,
+              "ambiguous": false,
+              "slot_x": 163,
+              "slot_y": 415,
+              "candidates": [
+                {
+                  "code": "L1",
+                  "confidence": 1.0
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.8186
+                },
+                {
+                  "code": "L6",
+                  "confidence": 0.7546
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unknown_public_groups": [],
+      "recognized_discard_count": 3
+    },
+    "quality": {
+      "template_kinds": 20,
+      "hand_min_confidence": 0.7685,
+      "hand_avg_confidence": 0.9103,
+      "hand_low_confidence": false,
+      "hand_recognition_coverage": 0.8889,
+      "hand_top_occluded": false,
+      "pending_regions": [],
+      "temporal_meld_identities": 1
+    }
+  },
+  "multiview": {
+    "schema": "mayou.multiview.v1",
+    "device_order": [
+      "V1-4",
+      "V1-6",
+      "V1-7",
+      "V1-5"
+    ],
+    "players": {
+      "V1-5": {
+        "self_groups": [
+          {
+            "index": 0,
+            "type_hint": "kan_or_wei",
+            "visible_slots": 3,
+            "code": "U8",
+            "confidence": 0.67
+          },
+          {
+            "index": 1,
+            "type_hint": "kan_or_wei",
+            "visible_slots": 3,
+            "code": "L10",
+            "confidence": 0.96
+          }
+        ]
+      }
+    },
+    "viewers": {
+      "V1-5": {
+        "seat_devices": {
+          "self": "V1-5",
+          "left": "V1-4",
+          "top": "V1-6",
+          "right": "V1-7"
+        },
+        "opponents": {
+          "left": {
+            "device": "V1-4",
+            "group_count": 1,
+            "groups": [
+              {
+                "index": 0,
+                "type_hint": "chi",
+                "visible_slots": 3,
+                "code": "L1",
+                "confidence": 1.0,
+                "identity_source": "viewer_public_view"
+              }
+            ]
+          },
+          "top": {
+            "device": "V1-6",
+            "group_count": 0,
+            "groups": []
+          },
+          "right": {
+            "device": "V1-7",
+            "group_count": 0,
+            "groups": []
+          }
+        },
+        "pao_danger_tiles": [],
+        "high_threat_seats": []
+      }
+    }
+  },
+  "decision": {
+    "action": null,
+    "point": null,
+    "code": null,
+    "confidence": 0.0,
+    "strategy_ready": false,
+    "status": "needs_review",
+    "trusted_codes": [],
+    "ranked_options": [],
+    "reason": "1 hand tile(s) are unknown; minimum tile confidence 0.00 is below 0.65",
+    "hand_codes": [
+      "L9",
+      "?",
+      "L2",
+      "L3",
+      "L4",
+      "L7",
+      "L8",
+      "U9",
+      "U10"
+    ],
+    "detected_count": 9,
+    "unknown_count": 1,
+    "hand_quality": {
+      "strategy_ready": false,
+      "visible_total": 15,
+      "closed_tile_count": 9,
+      "meld_tile_count": 6,
+      "unknown_count": 1,
+      "min_confidence": 0.0,
+      "duplicate_supported_low_confidence_count": 0,
+      "threshold": 0.65,
+      "reasons": [
+        "1 hand tile(s) are unknown",
+        "minimum tile confidence 0.00 is below 0.65"
+      ],
+      "proven_visible_quad_count": 0,
+      "proven_quad_turn": false,
+      "ambiguous_quad_count": 0,
+      "inferred_occluded_quad_count": 0
+    },
+    "meld_pile_layouts": {
+      "self": {
+        "bbox": {
+          "x": 980,
+          "y": 490,
+          "w": 145,
+          "h": 140
+        },
+        "column_count": 2,
+        "columns": [
+          {
+            "key": "1004",
+            "group_axis": "x",
+            "x": 1004,
+            "y": 558,
+            "visible_slots": 3,
+            "face_count": 1,
+            "back_count": 2,
+            "type_hint": "kan_or_wei",
+            "same_tile_group": true,
+            "group_size": 3,
+            "visible_tiles": [
+              {
+                "code": "U8",
+                "confidence": 0.6711,
+                "source": "temporal_carry"
+              }
+            ],
+            "identity_candidates": [
+              {
+                "code": "U8",
+                "confidence": 0.6689,
+                "runner_up_code": "L5",
+                "runner_up_confidence": 0.4768,
+                "margin": 0.1921,
+                "ambiguous": false,
+                "slot_x": 1004,
+                "slot_y": 540,
+                "candidates": [
+                  {
+                    "code": "U8",
+                    "confidence": 0.6689
+                  },
+                  {
+                    "code": "L5",
+                    "confidence": 0.4768
+                  },
+                  {
+                    "code": "L4",
+                    "confidence": 0.4761
+                  }
+                ]
+              }
+            ],
+            "identity_resolution": null,
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 1004,
+                "y": 505,
+                "state": "empty",
+                "light_ratio": 0.029,
+                "edge_ratio": 0.03
+              },
+              {
+                "x": 1004,
+                "y": 540,
+                "state": "face",
+                "light_ratio": 0.72,
+                "edge_ratio": 0.199
+              },
+              {
+                "x": 1004,
+                "y": 575,
+                "state": "back",
+                "light_ratio": 0.443,
+                "edge_ratio": 0.306
+              },
+              {
+                "x": 1004,
+                "y": 610,
+                "state": "back",
+                "light_ratio": 0.427,
+                "edge_ratio": 0.29
+              }
+            ],
+            "identity_source": "temporal_carry"
+          },
+          {
+            "key": "1039",
+            "group_axis": "x",
+            "x": 1039,
+            "y": 558,
+            "visible_slots": 3,
+            "face_count": 1,
+            "back_count": 2,
+            "type_hint": "kan_or_wei",
+            "same_tile_group": true,
+            "group_size": 3,
+            "visible_tiles": [
+              {
+                "code": "L10",
+                "confidence": 0.96,
+                "runner_up_code": "L7",
+                "runner_up_confidence": 0.7324,
+                "margin": 0.2253,
+                "ambiguous": false
+              }
+            ],
+            "identity_candidates": [
+              {
+                "code": "L10",
+                "confidence": 0.9578,
+                "runner_up_code": "L7",
+                "runner_up_confidence": 0.7324,
+                "margin": 0.2253,
+                "ambiguous": false,
+                "slot_x": 1039,
+                "slot_y": 540,
+                "candidates": [
+                  {
+                    "code": "L10",
+                    "confidence": 0.9578
+                  },
+                  {
+                    "code": "L7",
+                    "confidence": 0.7324
+                  },
+                  {
+                    "code": "U10",
+                    "confidence": 0.5786
+                  }
+                ]
+              }
+            ],
+            "identity_resolution": null,
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 1039,
+                "y": 505,
+                "state": "empty",
+                "light_ratio": 0.03,
+                "edge_ratio": 0.03
+              },
+              {
+                "x": 1039,
+                "y": 540,
+                "state": "face",
+                "light_ratio": 0.838,
+                "edge_ratio": 0.106
+              },
+              {
+                "x": 1039,
+                "y": 575,
+                "state": "back",
+                "light_ratio": 0.442,
+                "edge_ratio": 0.295
+              },
+              {
+                "x": 1039,
+                "y": 610,
+                "state": "back",
+                "light_ratio": 0.425,
+                "edge_ratio": 0.285
+              }
+            ]
+          }
+        ],
+        "tile_identity_pending": false
+      },
+      "left": {
+        "bbox": {
+          "x": 140,
+          "y": 300,
+          "w": 110,
+          "h": 145
+        },
+        "column_count": 1,
+        "columns": [
+          {
+            "key": "163",
+            "group_axis": "x",
+            "x": 163,
+            "y": 362,
+            "visible_slots": 3,
+            "face_count": 3,
+            "back_count": 0,
+            "type_hint": "chi",
+            "same_tile_group": false,
+            "group_size": 3,
+            "visible_tiles": [
+              {
+                "code": "U1",
+                "confidence": 0.96,
+                "ambiguous": false,
+                "resolution_source": "legal_candidate_beam"
+              },
+              {
+                "code": "L1",
+                "confidence": 0.88,
+                "ambiguous": false,
+                "resolution_source": "legal_candidate_beam"
+              },
+              {
+                "code": "L1",
+                "confidence": 1.0,
+                "ambiguous": false,
+                "resolution_source": "legal_candidate_beam"
+              }
+            ],
+            "identity_candidates": [
+              {
+                "code": "U1",
+                "confidence": 0.9561,
+                "runner_up_code": "L8",
+                "runner_up_confidence": 0.5879,
+                "margin": 0.3682,
+                "ambiguous": false,
+                "slot_x": 163,
+                "slot_y": 345,
+                "candidates": [
+                  {
+                    "code": "U1",
+                    "confidence": 0.9561
+                  },
+                  {
+                    "code": "L8",
+                    "confidence": 0.5879
+                  },
+                  {
+                    "code": "L1",
+                    "confidence": 0.5806
+                  }
+                ]
+              },
+              {
+                "code": "L1",
+                "confidence": 0.8848,
+                "runner_up_code": "L8",
+                "runner_up_confidence": 0.804,
+                "margin": 0.0808,
+                "ambiguous": false,
+                "slot_x": 163,
+                "slot_y": 380,
+                "candidates": [
+                  {
+                    "code": "L1",
+                    "confidence": 0.8848
+                  },
+                  {
+                    "code": "L8",
+                    "confidence": 0.804
+                  },
+                  {
+                    "code": "L6",
+                    "confidence": 0.7317
+                  }
+                ]
+              },
+              {
+                "code": "L1",
+                "confidence": 1.0,
+                "runner_up_code": "L8",
+                "runner_up_confidence": 0.8186,
+                "margin": 0.1814,
+                "ambiguous": false,
+                "slot_x": 163,
+                "slot_y": 415,
+                "candidates": [
+                  {
+                    "code": "L1",
+                    "confidence": 1.0
+                  },
+                  {
+                    "code": "L8",
+                    "confidence": 0.8186
+                  },
+                  {
+                    "code": "L6",
+                    "confidence": 0.7546
+                  }
+                ]
+              }
+            ],
+            "identity_resolution": {
+              "codes": [
+                "U1",
+                "L1",
+                "L1"
+              ],
+              "confidences": [
+                0.9561,
+                0.8848,
+                1.0
+              ],
+              "score": 0.947,
+              "runner_up_score": 0.8218,
+              "margin": 0.1252,
+              "legal_group_count": 3,
+              "top_match_count": 3,
+              "clear_top_choice": true,
+              "source": "legal_candidate_beam"
+            },
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 163,
+                "y": 310,
+                "state": "empty",
+                "light_ratio": 0.0,
+                "edge_ratio": 0.0
+              },
+              {
+                "x": 163,
+                "y": 345,
+                "state": "face",
+                "light_ratio": 0.813,
+                "edge_ratio": 0.187
+              },
+              {
+                "x": 163,
+                "y": 380,
+                "state": "face",
+                "light_ratio": 0.93,
+                "edge_ratio": 0.08
+              },
+              {
+                "x": 163,
+                "y": 415,
+                "state": "face",
+                "light_ratio": 0.934,
+                "edge_ratio": 0.054
+              }
+            ]
+          }
+        ],
+        "tile_identity_pending": false
+      },
+      "top": {
+        "bbox": {
+          "x": 790,
+          "y": 20,
+          "w": 145,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      },
+      "right": {
+        "bbox": {
+          "x": 1040,
+          "y": 180,
+          "w": 130,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      }
+    },
+    "discard_piles": {
+      "self": {
+        "bbox": {
+          "x": 970,
+          "y": 640,
+          "w": 280,
+          "h": 80
+        },
+        "detected_count": 1,
+        "recognized_count": 1,
+        "unknown_count": 0,
+        "tiles": [
+          {
+            "code": "U1",
+            "confidence": 0.87
+          }
+        ]
+      },
+      "left": {
+        "bbox": {
+          "x": 45,
+          "y": 285,
+          "w": 80,
+          "h": 185
+        },
+        "detected_count": 1,
+        "recognized_count": 1,
+        "unknown_count": 0,
+        "tiles": [
+          {
+            "code": "L8",
+            "confidence": 0.92
+          }
+        ]
+      },
+      "top": {
+        "bbox": {
+          "x": 260,
+          "y": 0,
+          "w": 490,
+          "h": 75
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      },
+      "right": {
+        "bbox": {
+          "x": 1225,
+          "y": 90,
+          "w": 45,
+          "h": 190
+        },
+        "detected_count": 1,
+        "recognized_count": 1,
+        "unknown_count": 0,
+        "tiles": [
+          {
+            "code": "L4",
+            "confidence": 0.99
+          }
+        ]
+      }
+    },
+    "strategy_signals": {
+      "opponent_group_counts": {
+        "left": 1,
+        "top": 0,
+        "right": 0
+      },
+      "max_opponent_group_count": 1,
+      "high_threat_seats": [],
+      "opponent_peng_counts": {
+        "left": 0,
+        "top": 0,
+        "right": 0
+      },
+      "baojing_watch_seats": [],
+      "pao_danger_tiles": [],
+      "visible_discard_counts": {
+        "L4": 1,
+        "L8": 1,
+        "U1": 1
+      },
+      "visible_meld_counts": {
+        "L1": 2,
+        "L10": 3,
+        "U1": 1,
+        "U8": 3
+      },
+      "visual_public_counts": {
+        "L1": 2,
+        "L10": 3,
+        "L4": 1,
+        "L8": 1,
+        "U1": 2,
+        "U8": 3
+      },
+      "physical_public_lower_bounds": {
+        "L1": 2,
+        "L10": 3,
+        "L4": 1,
+        "L8": 1,
+        "U1": 1,
+        "U8": 3
+      },
+      "visible_public_counts": {
+        "L1": 2,
+        "L4": 1,
+        "L8": 1,
+        "U1": 1,
+        "U8": 3
+      },
+      "overlap_ambiguities": [
+        {
+          "code": "U1",
+          "discard_count": 1,
+          "meld_count": 1,
+          "min_public_count": 1,
+          "max_public_count": 2
+        }
+      ],
+      "public_groups": [
+        {
+          "key": "self:1004",
+          "seat": "self",
+          "x": 1004,
+          "y": 558,
+          "size": 3,
+          "type_hint": "kan_or_wei",
+          "same_tile": true,
+          "identity": "U8",
+          "identity_source": "temporal_carry",
+          "identity_candidates": [
+            {
+              "code": "U8",
+              "confidence": 0.6689,
+              "runner_up_code": "L5",
+              "runner_up_confidence": 0.4768,
+              "margin": 0.1921,
+              "ambiguous": false,
+              "slot_x": 1004,
+              "slot_y": 540,
+              "candidates": [
+                {
+                  "code": "U8",
+                  "confidence": 0.6689
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.4768
+                },
+                {
+                  "code": "L4",
+                  "confidence": 0.4761
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "self:1039",
+          "seat": "self",
+          "x": 1039,
+          "y": 558,
+          "size": 3,
+          "type_hint": "kan_or_wei",
+          "same_tile": true,
+          "identity": "L10",
+          "identity_source": null,
+          "identity_candidates": [
+            {
+              "code": "L10",
+              "confidence": 0.9578,
+              "runner_up_code": "L7",
+              "runner_up_confidence": 0.7324,
+              "margin": 0.2253,
+              "ambiguous": false,
+              "slot_x": 1039,
+              "slot_y": 540,
+              "candidates": [
+                {
+                  "code": "L10",
+                  "confidence": 0.9578
+                },
+                {
+                  "code": "L7",
+                  "confidence": 0.7324
+                },
+                {
+                  "code": "U10",
+                  "confidence": 0.5786
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "left:163",
+          "seat": "left",
+          "x": 163,
+          "y": 362,
+          "size": 3,
+          "type_hint": "chi",
+          "same_tile": false,
+          "identity": null,
+          "identity_source": null,
+          "identity_candidates": [
+            {
+              "code": "U1",
+              "confidence": 0.9561,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.5879,
+              "margin": 0.3682,
+              "ambiguous": false,
+              "slot_x": 163,
+              "slot_y": 345,
+              "candidates": [
+                {
+                  "code": "U1",
+                  "confidence": 0.9561
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.5879
+                },
+                {
+                  "code": "L1",
+                  "confidence": 0.5806
+                }
+              ]
+            },
+            {
+              "code": "L1",
+              "confidence": 0.8848,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.804,
+              "margin": 0.0808,
+              "ambiguous": false,
+              "slot_x": 163,
+              "slot_y": 380,
+              "candidates": [
+                {
+                  "code": "L1",
+                  "confidence": 0.8848
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.804
+                },
+                {
+                  "code": "L6",
+                  "confidence": 0.7317
+                }
+              ]
+            },
+            {
+              "code": "L1",
+              "confidence": 1.0,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.8186,
+              "margin": 0.1814,
+              "ambiguous": false,
+              "slot_x": 163,
+              "slot_y": 415,
+              "candidates": [
+                {
+                  "code": "L1",
+                  "confidence": 1.0
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.8186
+                },
+                {
+                  "code": "L6",
+                  "confidence": 0.7546
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unknown_public_groups": [],
+      "recognized_discard_count": 3,
+      "frame_visible_public_counts": {
+        "L1": 2,
+        "L10": 3,
+        "L4": 1,
+        "L8": 1,
+        "U1": 1,
+        "U8": 3
+      },
+      "public_count_source": "round_ledger",
+      "local_pao_danger_tiles": []
+    },
+    "state_revision": "1786056902406:63",
+    "ledger_revision": 63
+  },
+  "latency_ms": {
+    "perception": 659.17,
+    "fusion": 0.07,
+    "strategy": 22.14,
+    "total": 681.38
+  },
+  "bridge": {
+    "schema": "mayou.validation-bridge.v1",
+    "controller_epoch": "5220-1785958457880622400",
+    "controller_captured_at": "2026-08-07 06:55:03",
+    "controller_sequence": 1786056903096,
+    "decision_sequence": 1786056903096,
+    "controller_event_id": 8672,
+    "target_action_event_id": 2708,
+    "target_urgency": "discard",
+    "target_active_actions": [
+      "discard_guide"
+    ],
+    "target_frame_source": "persistent_h264_pyav",
+    "target_capture_health": {
+      "role": "production",
+      "stale": false,
+      "backend": "persistent_h264_pyav",
+      "available": true,
+      "decoded_frames": 2365976,
+      "published_frames": 722485,
+      "rejected_frames": 11,
+      "reconnects": 2903,
+      "manual_restarts": 87,
+      "clean_exits": 801,
+      "short_clean_exits": 0,
+      "remote_stop_waits": 2838,
+      "remote_stop_timeouts": 0,
+      "local_stop_waits": 87,
+      "local_stop_timeouts": 0,
+      "process_failures": 2051,
+      "backlog_overflows": 0,
+      "encoded_bytes": 22138816843,
+      "max_queued_bytes": 0,
+      "last_backlog_wall_time": null,
+      "byte_age_seconds": 0.031,
+      "last_byte_wall_time": 1786056903.0693007,
+      "last_process_duration_seconds": 120.593,
+      "last_process_return_code": 0,
+      "last_process_stderr": null,
+      "last_remote_stop_wait_ms": 453.0,
+      "last_local_stop_wait_ms": 1359.0,
+      "effective_fps_10s": 8.0,
+      "p95_gap_ms": 188.0,
+      "max_gap_ms": 1281.0,
+      "frame_age_seconds": 0.031,
+      "last_frame_wall_time": 1786056903.0762804,
+      "last_error": null,
+      "last_quality": {
+        "accepted": true,
+        "reason": "ok",
+        "mean_luma": 86.73,
+        "luma_stddev": 54.82,
+        "sharpness": 3420.36,
+        "block_edge_ratio": 1.041
+      },
+      "device": "V1-5",
+      "serial": "127.0.0.1:61571",
+      "publish_fps": 8.0,
+      "bit_rate": 4000000,
+      "read_queue_chunks": 16,
+      "ring_frames": 24,
+      "thread_alive": true,
+      "analysis_fps": 2.0,
+      "fallback_active": false
+    },
+    "read_only": true
+  },
+  "room_context": {
+    "room_code": "547624",
+    "stage": "monitoring",
+    "completed_rooms": 0,
+    "updated_at": "2026-08-07 06:55:03"
+  },
+  "account_context": {
+    "schema": "mayou.account-context.v1",
+    "product": "Mayou",
+    "target_device": "V1-5",
+    "account": "MAX",
+    "role": "strategy",
+    "production_strategy_account": "MAX",
+    "production_strategy_device": "V1-5",
+    "identity_verified": true
+  },
+  "ledger": {
+    "schema": "mayou.round-ledger.v1",
+    "source_mode": "production_single_view",
+    "target_device": "V1-5",
+    "room_code": "547624",
+    "room_stage": "monitoring",
+    "round_id": "20260807-065314-V1-5-2",
+    "phase": "active",
+    "awaiting_next_round": false,
+    "revision": 63,
+    "source_revision": "1786056903096",
+    "updated_at": "2026-08-07 06:55:03",
+    "self_hand": {
+      "confirmed": true,
+      "codes": [
+        "L10",
+        "L10",
+        "L2",
+        "L3",
+        "L4",
+        "L7",
+        "L8",
+        "L9",
+        "U10",
+        "U9",
+        "U9"
+      ],
+      "count": 11,
+      "confidence": 0.833,
+      "confirmed_source_revision": "discard-receipt:8659:action:2705",
+      "confirmation_source": "confirmed_discard_transaction"
+    },
+    "public_counts": {
+      "L1": 2,
+      "L4": 1,
+      "L8": 1,
+      "U1": 1,
+      "U8": 3
+    },
+    "visual_public_counts": {
+      "L1": 2,
+      "L10": 3,
+      "L4": 1,
+      "L8": 1,
+      "U1": 2,
+      "U8": 3
+    },
+    "public_count_ranges": {
+      "L1": {
+        "min": 2,
+        "max": 2
+      },
+      "L10": {
+        "min": 3,
+        "max": 3
+      },
+      "L4": {
+        "min": 1,
+        "max": 1
+      },
+      "L8": {
+        "min": 1,
+        "max": 1
+      },
+      "U1": {
+        "min": 1,
+        "max": 2
+      },
+      "U8": {
+        "min": 3,
+        "max": 3
+      }
+    },
+    "public_overlap_slots": 1,
+    "public_groups": {
+      "left:163": {
+        "key": "left:163",
+        "seat": "left",
+        "x": 163,
+        "size": 3,
+        "type_hint": "chi",
+        "same_tile": false,
+        "identity": null,
+        "identity_source": null,
+        "candidate_codes": [
+          "U1",
+          "L8",
+          "L1",
+          "L6"
+        ]
+      },
+      "self:1004": {
+        "key": "self:1004",
+        "seat": "self",
+        "x": 1004,
+        "size": 3,
+        "type_hint": "kan_or_wei",
+        "same_tile": true,
+        "identity": "U8",
+        "identity_source": "temporal_carry",
+        "candidate_codes": [
+          "U8",
+          "L5",
+          "L4"
+        ]
+      },
+      "self:1039": {
+        "key": "self:1039",
+        "seat": "self",
+        "x": 1039,
+        "size": 3,
+        "type_hint": "kan_or_wei",
+        "same_tile": true,
+        "identity": "L10",
+        "identity_source": "temporal_carry",
+        "candidate_codes": [
+          "L10",
+          "L7",
+          "U10"
+        ]
+      }
+    },
+    "rejected_public_counts": {
+      "L10": 3
+    },
+    "observed_public_slots": 12,
+    "remaining_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 3,
+      "L4": 2,
+      "L5": 4,
+      "L6": 4,
+      "L7": 3,
+      "L8": 2,
+      "L9": 3,
+      "L10": 2,
+      "U1": 3,
+      "U2": 4,
+      "U3": 4,
+      "U4": 4,
+      "U5": 4,
+      "U6": 4,
+      "U7": 4,
+      "U8": 1,
+      "U9": 2,
+      "U10": 3
+    },
+    "remaining_ranges": {
+      "L1": {
+        "min": 0,
+        "max": 2
+      },
+      "L2": {
+        "min": 0,
+        "max": 3
+      },
+      "L3": {
+        "min": 0,
+        "max": 3
+      },
+      "L4": {
+        "min": 0,
+        "max": 2
+      },
+      "L5": {
+        "min": 1,
+        "max": 4
+      },
+      "L6": {
+        "min": 1,
+        "max": 4
+      },
+      "L7": {
+        "min": 0,
+        "max": 3
+      },
+      "L8": {
+        "min": 0,
+        "max": 2
+      },
+      "L9": {
+        "min": 0,
+        "max": 3
+      },
+      "L10": {
+        "min": 0,
+        "max": 2
+      },
+      "U1": {
+        "min": 0,
+        "max": 3
+      },
+      "U2": {
+        "min": 1,
+        "max": 4
+      },
+      "U3": {
+        "min": 1,
+        "max": 4
+      },
+      "U4": {
+        "min": 1,
+        "max": 4
+      },
+      "U5": {
+        "min": 1,
+        "max": 4
+      },
+      "U6": {
+        "min": 1,
+        "max": 4
+      },
+      "U7": {
+        "min": 1,
+        "max": 4
+      },
+      "U8": {
+        "min": 0,
+        "max": 1
+      },
+      "U9": {
+        "min": 0,
+        "max": 2
+      },
+      "U10": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    "unknown_public_slots": 4,
+    "visual_identity_unknown_slots": 0,
+    "public_overlap_ambiguity_slots": 1,
+    "conservation_conflict_unknown_slots": 3,
+    "events": [
+      {
+        "index": 0,
+        "type": "round_started",
+        "source_revision": "1786056793168",
+        "observed_at": "2026-08-07 06:53:14",
+        "provisional": false,
+        "trigger": null
+      },
+      {
+        "index": 1,
+        "type": "hand_confirmed",
+        "source_revision": "1786056793168",
+        "observed_at": "2026-08-07 06:53:14",
+        "codes": [
+          "L10",
+          "L10",
+          "L2",
+          "L3",
+          "L4",
+          "L7",
+          "L8",
+          "L9",
+          "U1",
+          "U10",
+          "U9",
+          "U9"
+        ],
+        "previous_codes": []
+      },
+      {
+        "index": 2,
+        "type": "self_discard_applied",
+        "source_revision": "discard-receipt:8659:action:2705",
+        "observed_at": "2026-08-07 06:53:21",
+        "discard_key": "20260807-065314-V1-5-2-8659-U1",
+        "controller_event_id": 8659,
+        "code": "U1",
+        "evidence": "execution_receipt_action_window_closed",
+        "public_delta": {
+          "U1": 1
+        },
+        "previous_codes": [
+          "L10",
+          "L10",
+          "L2",
+          "L3",
+          "L4",
+          "L7",
+          "L8",
+          "L9",
+          "U1",
+          "U10",
+          "U9",
+          "U9"
+        ],
+        "codes": [
+          "L10",
+          "L10",
+          "L2",
+          "L3",
+          "L4",
+          "L7",
+          "L8",
+          "L9",
+          "U10",
+          "U9",
+          "U9"
+        ]
+      },
+      {
+        "index": 3,
+        "type": "public_tiles_confirmed",
+        "source_revision": "1786056800420",
+        "observed_at": "2026-08-07 06:53:22",
+        "code": "U8",
+        "previous_count": 0,
+        "count": 3,
+        "delta": 3
+      },
+      {
+        "index": 4,
+        "type": "public_tiles_confirmed",
+        "source_revision": "1786056810917",
+        "observed_at": "2026-08-07 06:53:31",
+        "code": "L4",
+        "previous_count": 0,
+        "count": 1,
+        "delta": 1
+      },
+      {
+        "index": 5,
+        "type": "public_tiles_confirmed",
+        "source_revision": "1786056822341",
+        "observed_at": "2026-08-07 06:53:43",
+        "code": "L1",
+        "previous_count": 0,
+        "count": 2,
+        "delta": 2
+      },
+      {
+        "index": 6,
+        "type": "public_tiles_confirmed",
+        "source_revision": "1786056851838",
+        "observed_at": "2026-08-07 06:54:12",
+        "code": "L8",
+        "previous_count": 0,
+        "count": 1,
+        "delta": 1
+      }
+    ],
+    "health": {
+      "status": "verified",
+      "strategy_safe": true,
+      "counter_exact": false,
+      "reasons": [],
+      "counter_mode": "known-information-upper-bound"
+    },
+    "invariants": {
+      "conservation_ok": true,
+      "conflicts": {},
+      "known_self_tiles": 11,
+      "known_public_tiles": 8
+    }
+  },
+  "state_revision": "1786056902406:63",
+  "continuity": {
+    "schema": "mayou.round-continuity.v1",
+    "round_epoch": 2,
+    "active": true,
+    "public_counts": {
+      "L1": 2,
+      "L10": 3,
+      "L4": 1,
+      "L8": 1,
+      "U1": 1,
+      "U8": 3
+    },
+    "current_public_counts": {
+      "L1": 2,
+      "L10": 3,
+      "L4": 1,
+      "L8": 1,
+      "U1": 1,
+      "U8": 3
+    },
+    "public_counts_carried": false,
+    "confirmation_hits_required": 2,
+    "source": "round_monotonic_visible",
+    "strategy_safe": false
+  },
+  "execution": {
+    "schema": "mayou.execution-state.v1",
+    "target_device": "V1-5",
+    "stage": "ledger_committed",
+    "action": "discard",
+    "code": "U1",
+    "command": "swipeactionfast V1-5 discard_guide 2705 289 665 289 350 450",
+    "controller_epoch": "5220-1785958457880622400",
+    "controller_event_id": 8659,
+    "controller_action_event_id": 2705,
+    "state_revision": "1786056793655:2",
+    "ledger_round_id": "20260807-065314-V1-5-2",
+    "ledger_revision_at_queue": 2,
+    "requires_ledger_commit": true,
+    "queued_at_epoch": 1786056796.1046636,
+    "updated_at_epoch": 1786056803.8574746,
+    "updated_at": "2026-08-07 06:53:16",
+    "visual_confirmed_at_epoch": 1786056802.1783605,
+    "ledger_event_index": 2,
+    "ledger_revision": 7,
+    "ledger_committed_at_epoch": 1786056803.8574746
+  },
+  "snapshot": {
+    "schema": "mayou.atomic-panel-snapshot.v1",
+    "revision": "1786056902406:63",
+    "target_frame_id": 1786056902406,
+    "ledger_revision": 63,
+    "ledger_round_id": "20260807-065314-V1-5-2",
+    "display_frame_revision": "1786056902406",
+    "module_revisions": {
+      "capture": "1786056902406:63",
+      "situation": "1786056902406:63",
+      "counter": "1786056902406:63",
+      "suggestion": "1786056902406:63",
+      "analysis": "1786056902406:63"
+    },
+    "coherent": true,
+    "published_at_epoch": 1786056903.9133718
+  }
+}

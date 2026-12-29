@@ -1,0 +1,30 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-06T23:30:04+08:00",
+  "source_run": "runtime/manual_observe_batch5_20260806_134141",
+  "room_code": "979115",
+  "device": "V1-4",
+  "purpose": "Post-chi recovery of two upper hand tiles obscured by tenpai badges, gated by exact claim conservation and aligned lower-tile support",
+  "fixtures": {
+    "room979115-v1-4-chi-l7-event1197.png": {
+      "sha256": "23B816463A9FA6489FF46AE032E7E0916D8587C4306934888AA5DFCC8545D06D",
+      "expected": {
+        "action": "chi",
+        "offered_tile": "L7",
+        "consumed_tiles": ["L2", "L10"],
+        "trusted_closed_tiles": 14,
+        "planned_post_claim_discard": "U6"
+      }
+    },
+    "room979115-v1-4-post-chi-multi-top-ting-event1199.png": {
+      "sha256": "35812E9119FE67B4B56822DD8A525F2075B3E4081A402AD5ECED8FDF79CC3B86",
+      "expected": {
+        "closed_tiles": 12,
+        "meld_tiles": 3,
+        "top_ting_tiles": ["U6", "U8"],
+        "safe_discard": "U9",
+        "strict_visible_total": 15
+      }
+    }
+  }
+}

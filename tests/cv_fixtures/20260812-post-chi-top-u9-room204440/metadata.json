@@ -1,0 +1,39 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T20:45:12+08:00",
+  "room_code": "204440",
+  "device": "V1-7",
+  "account": "ZOE",
+  "controller_epoch": "1916-1786467069606283000",
+  "claim_action_event_id": 4210,
+  "discard_action_event_id": 4211,
+  "action": "discard_guide",
+  "expected_code": "U9",
+  "expected_position_key": "top:656:1",
+  "source_bbox_xyxy": [620, 540, 692, 618],
+  "ground_truth_basis": "the SHA-backed exact pre-chi hand minus consumed L1/U1 leaves two U9 tiles; all eight other post-chi closed identities match that exact multiset and the independent lower U9 is clear",
+  "observed_before_fix": {
+    "code": "?",
+    "best_code": "L9",
+    "confidence": 0.6108,
+    "runner_up_code": "L3",
+    "runner_up_confidence": 0.6091,
+    "margin": 0.0017,
+    "expected_candidate_confidence": 0.6084
+  },
+  "claim_receipt": {
+    "schema": "mayou.strict-claim-hand-receipt.v1",
+    "sample_sha256": "c1886cf0a9bac5002c51166e33f782214c8b31e8e1b788ad68ac35510d602694",
+    "pre_claim_codes": ["L1", "L2", "L2", "L7", "U9", "U1", "U2", "U7", "U8", "U9", "U10"],
+    "consumed_codes": ["L1", "U1"],
+    "expected_post_claim_codes": ["L2", "L2", "L7", "U2", "U7", "U8", "U9", "U9", "U10"]
+  },
+  "source_incident": "runtime/manual_observe_batch20_20260812_195527/incidents/frozen-20260812-204512",
+  "diagnostic_only": true,
+  "files": {
+    "room204440-v1-7-discard-event4211.png": {
+      "source": "incident screens/V1-7.png",
+      "sha256": "FBC555066D253CE67978C4BEDAA52450754AB80EB50A9A766297FD8AF481A59D"
+    }
+  }
+}

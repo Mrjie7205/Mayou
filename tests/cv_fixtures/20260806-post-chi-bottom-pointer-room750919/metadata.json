@@ -1,0 +1,31 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-06T01:12:00+08:00",
+  "source_run": "runtime/manual_observe_batch5_20260806_005238",
+  "room_code": "750919",
+  "device": "V1-6",
+  "purpose": "Event-bound post-chi recovery when the pointer hides one bottom tile",
+  "fixtures": {
+    "room750919-v1-6-chi-offer-l7-event532.png": {
+      "sha256": "5F53522741EC0C80432BA16A7BD887238D56595784B827FD206FC92663F197C5",
+      "expected": {
+        "action": "chi",
+        "offered_tile": "L7",
+        "support_tiles": ["L2", "L10"],
+        "trusted_closed_tiles": 14,
+        "planned_post_claim_discard": "U1"
+      }
+    },
+    "room750919-v1-6-post-chi-pointer-u10-event534.png": {
+      "sha256": "A05DA75C49F401C3CE7892290A1810EE7188B209F6DAD625813D4299EBECC9A3",
+      "expected": {
+        "closed_tiles": 12,
+        "meld_tiles": 3,
+        "unknown_bottom_tiles": 1,
+        "multiset_inferred_tile": "U10",
+        "safe_discard": "U1",
+        "pointer_occluded": true
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-07T06:19:02+08:00",
+  "source_run": "runtime/manual_observe_batch5_20260807_054609",
+  "source_incident": "runtime/manual_observe_batch5_20260807_054609/incidents/frozen-20260807-061050",
+  "room_code": "604827",
+  "device": "V1-6",
+  "purpose": "A completed discard and a later distinct discard event share the same wall/turn pixels after claim and public-table progress; the discard action lock must advance without relying on hand changes or lowering recognition gates",
+  "fixtures": {
+    "room604827-v1-6-discard-event2600.png": {
+      "sha256": "DDF3AFDB7F78B649048008A1E92A10E7C33F1930106CF3652C2CF7591F911D95",
+      "expected": {
+        "action_event_id": 2600,
+        "selected_code": "U9",
+        "discard_turn_wall_signature": "3fc55ad809dd4a24",
+        "self_discard_count": 0,
+        "self_meld_visible_slots": 3
+      }
+    },
+    "room604827-v1-6-next-discard-event2602.png": {
+      "sha256": "EAE7DDD9A2A9867FFFDEB6E0EF41F1977CC7A87FFFFFF67A2E61C39479AC6415",
+      "expected": {
+        "action_event_id": 2602,
+        "selected_code": "L10",
+        "selected_confidence": 0.80,
+        "discard_turn_wall_signature": "3fc55ad809dd4a24",
+        "self_discard_count": 1,
+        "self_meld_visible_slots": 4,
+        "tenpai_badge_present": true,
+        "strict_strategy_ready": true
+      }
+    }
+  }
+}

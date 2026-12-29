@@ -1,0 +1,31 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-04T17:40:51+08:00",
+  "source": "runtime/manual_observe_batch10_20260804_142620 validation frame 1785836454378",
+  "room_code": "419407",
+  "device": "V1-5",
+  "files": {
+    "room419407-v1-5-stacked-u8-near-tie.png": {
+      "sha256": "EF8DBC2825E969F7E3B02A3E5DFEDCF49B4E68C2762DF22B648BBB84D4CEA7B5",
+      "ground_truth": {
+        "context": "hand_top_stack",
+        "position_key": "top:697:1",
+        "bbox": [661, 540, 72, 78],
+        "code": "U8",
+        "glyph": "formal eight"
+      },
+      "observed_before_fix": {
+        "accepted_code": "U5",
+        "confidence": 0.6179,
+        "runner_up_code": "L1",
+        "runner_up_confidence": 0.6165,
+        "margin": 0.0015
+      },
+      "expected_runtime": {
+        "accepted_code": "U8",
+        "behavior": "recognized_after_independent_room438325_confirmation"
+      },
+      "human_review_status": "approved_independent_confirmation"
+    }
+  }
+}

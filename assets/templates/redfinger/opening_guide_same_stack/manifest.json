@@ -1,0 +1,34 @@
+{
+  "schema": "mayou.tile-template-manifest.v1",
+  "excluded_files": {},
+  "template_overrides": {
+    "lower_4/curated-20260731-v1-5-bottom-l4.png": {
+      "contexts": [
+        "hand"
+      ],
+      "verified": true,
+      "source_frame": "tests/cv_fixtures/20260731-recognition/cycle6-opening-guide-middle-stack-l4-v1-5.png",
+      "source_bbox_xyxy": [
+        489,
+        619,
+        569,
+        712
+      ],
+      "ground_truth": "L4"
+    },
+    "lower_4/curated-20260731-v1-5-top-l4.png": {
+      "contexts": [
+        "hand"
+      ],
+      "verified": true,
+      "source_frame": "tests/cv_fixtures/20260731-recognition/cycle6-opening-guide-middle-stack-l4-v1-5.png",
+      "source_bbox_xyxy": [
+        493,
+        540,
+        565,
+        618
+      ],
+      "ground_truth": "L4"
+    }
+  }
+}

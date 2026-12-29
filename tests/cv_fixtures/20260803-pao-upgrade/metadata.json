@@ -1,0 +1,18 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-03 03:57:20",
+  "source": "long_run_3_20260803_025528 incident 20260803-035720-needs-ai",
+  "device": "V1-6",
+  "labels": {
+    "screen": "in_game",
+    "hand_count": 2,
+    "recognized_count": 1,
+    "unknown_count": 1,
+    "retained_codes_from_receipt": ["U8", "U10"],
+    "current_best_codes": ["U8", "U10"],
+    "self_meld_count": 4,
+    "current_meld_tile_count": 13,
+    "event_gap": 5
+  },
+  "notes": "Negative visual-control fixture. The frame alone remains blocked; recovery requires the exact strict transaction receipt."
+}

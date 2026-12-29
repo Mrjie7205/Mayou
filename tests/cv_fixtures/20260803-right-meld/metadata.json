@@ -1,0 +1,14 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-03 01:35:57",
+  "source": "long_run_3_20260803_011736 target V1-5",
+  "device": "V1-5",
+  "labels": {
+    "right_meld_group_axis": "x",
+    "right_meld_group_columns": [1149, 1113, 1077, 1041],
+    "right_meld_slots_per_group": 3,
+    "right_meld_rightmost_three_columns_state": "face",
+    "right_meld_leftmost_column_state": "back"
+  },
+  "notes": "The table uses vertical meld groups. Identity labels remain omitted; this fixture proves geometry and occupancy only."
+}

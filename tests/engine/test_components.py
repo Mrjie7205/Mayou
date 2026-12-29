@@ -38,11 +38,11 @@ def test_jiao_basic():
     assert is_jiao((Tile("L", 5), Tile("U", 5), Tile("U", 5)))
 
 
-def test_jiao_red_forbidden():
-    # 红色字号 2/7/10 不能跨大小写绞
-    assert not is_jiao((Tile("L", 2), Tile("L", 2), Tile("U", 2)))
-    assert not is_jiao((Tile("L", 7), Tile("L", 7), Tile("U", 7)))
-    assert not is_jiao((Tile("L", 10), Tile("L", 10), Tile("U", 10)))
+def test_jiao_red_allowed_by_live_client():
+    # The live client explicitly offers red-rank mixed-case jiao groups.
+    assert is_jiao((Tile("L", 2), Tile("L", 2), Tile("U", 2)))
+    assert is_jiao((Tile("L", 7), Tile("L", 7), Tile("U", 7)))
+    assert is_jiao((Tile("L", 10), Tile("L", 10), Tile("U", 10)))
 
 
 def test_jiao_same_case_not_jiao():

@@ -1,0 +1,139 @@
+{
+  "schema": "mayou.autonomous-optimization-policy.v1",
+  "campaign": {
+    "rooms_per_cohort": 3,
+    "rounds_per_room": 8,
+    "confirmation_cohorts": 1,
+    "convergence_windows": 3,
+    "maintenance_interval_hours": 24,
+    "lease_seconds": 7200,
+    "maximum_active_revisions": 1
+  },
+  "decision": {
+    "evidence": {
+      "minimum_independent_rooms": 2,
+      "minimum_independent_episodes": 3,
+      "minimum_replay_samples": 5,
+      "minimum_replay_match_rate": 0.8,
+      "minimum_root_cause_confidence": 0.75,
+      "minimum_addressable_fraction": 0.35,
+      "game_outcome_minimum_rooms": 100
+    },
+    "risk": {
+      "maximum_auto_blast_radius": 0.35,
+      "maximum_auto_false_positive_cost": 0.35,
+      "minimum_net_value": 0.2
+    }
+  },
+  "safety": {
+    "allowed_change_roots": [
+      "src/recognize",
+      "src/engine/live_strategy.py",
+      "src/engine/shanten.py",
+      "tools/adb/auto_player.py",
+      "tools/adb/panel_follower.py",
+      "tools/run_validation_bridge.py",
+      "tools/build_validation_state.py",
+      "assets/templates/redfinger/tiles",
+      "tests"
+    ],
+    "protected_files": [
+      "config/autonomous-optimization-policy.json",
+      "tools/autonomy/decision_engine.py",
+      "tools/autonomy/campaign_orchestrator.py",
+      "tools/evaluate_long_run_acceptance.py",
+      "tools/adb/controller.py",
+      "tools/adb/room_manager.py",
+      "tools/adb/long_run_watchdog.py",
+      "src/engine/action_policy.py",
+      "src/state/round_ledger.py"
+    ],
+    "fixture_required_for_kinds": [
+      "correctness",
+      "recognition_quality",
+      "strategy_quality"
+    ]
+  },
+  "testing": {
+    "allowed_executables": [
+      "python",
+      "python.exe"
+    ],
+    "mandatory_commands": [
+      {
+        "id": "full_regression",
+        "argv": [
+          "${PYTHON}",
+          "-m",
+          "pytest",
+          "-q"
+        ],
+        "timeout_seconds": 1200
+      },
+      {
+        "id": "perception_regression",
+        "argv": [
+          "${PYTHON}",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/recognize/test_perception.py"
+        ],
+        "timeout_seconds": 300
+      },
+      {
+        "id": "recognition_regression",
+        "argv": [
+          "${PYTHON}",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/recognize"
+        ],
+        "timeout_seconds": 600
+      },
+      {
+        "id": "auto_player_strategy",
+        "argv": [
+          "${PYTHON}",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_auto_player_strategy.py"
+        ],
+        "timeout_seconds": 600
+      },
+      {
+        "id": "claim_replay",
+        "argv": [
+          "${PYTHON}",
+          "tools/validate_claim_replay.py"
+        ],
+        "timeout_seconds": 300
+      },
+      {
+        "id": "discard_replay",
+        "argv": [
+          "${PYTHON}",
+          "tools/validate_replay_gate.py"
+        ],
+        "timeout_seconds": 300
+      }
+    ]
+  },
+  "live": {
+    "auto_start": false,
+    "strategy_target": "V1-5",
+    "strategy_account": "MAX",
+    "host": "V1-4",
+    "baseline_devices": [
+      "V1-4",
+      "V1-6",
+      "V1-7"
+    ],
+    "capture_backend": "persistent_h264_pyav",
+    "capture_fps": 8,
+    "equal_conditions": true,
+    "png_fallback_allowed": false
+  }
+}

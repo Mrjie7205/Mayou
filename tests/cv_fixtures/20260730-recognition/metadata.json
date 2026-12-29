@@ -1,0 +1,41 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "2026-07-30 live interaction regressions",
+  "label_origin": "existing automated test contracts; requires human visual confirmation",
+  "fixtures": {
+    "chi-animation-discard-guide-overlap.png": {
+      "context": "claim_animation",
+      "expected_runtime": {
+        "raw_discard_guide_visible": true,
+        "claim_animation": true,
+        "actionable_discard_guide": false
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "peng-animation-discard-guide-overlap.png": {
+      "context": "claim_animation",
+      "expected_runtime": {
+        "raw_discard_guide_visible": true,
+        "claim_animation": true,
+        "actionable_discard_guide": false
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "post-chi-clean-discard-guide.png": {
+      "context": "post_claim_discard",
+      "expected_runtime": {
+        "claim_animation": false,
+        "actionable_discard_guide": true,
+        "screen": "in_game"
+      },
+      "human_review_status": "pending_user_confirmation"
+    },
+    "response-bar-negative.png": {
+      "context": "response_overlay_negative_control",
+      "expected_runtime": {
+        "claim_animation": false
+      },
+      "human_review_status": "pending_user_confirmation"
+    }
+  }
+}

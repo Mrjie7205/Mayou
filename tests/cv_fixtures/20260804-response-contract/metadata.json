@@ -1,0 +1,24 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-04T16:34:38+08:00",
+  "source": "runtime/manual_observe_batch10_20260804_142620 validation frame 1785832481218",
+  "room_code": "762497",
+  "device": "V1-5",
+  "files": {
+    "room762497-v1-5-response-u8.png": {
+      "sha256": "6794388EE20011977DA41D64AEC16B15B241BE154F786C5E307099049852C2FD",
+      "ground_truth": {
+        "context": "response_overlay",
+        "seat": "self",
+        "bbox": [530, 385, 90, 75],
+        "code": "U8",
+        "negative_code": "L8"
+      },
+      "expected_runtime": {
+        "accepted_code": null,
+        "behavior": "pass_before_response_input_contract_freeze"
+      },
+      "human_review_status": "pending_user_confirmation"
+    }
+  }
+}

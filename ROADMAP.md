@@ -178,3 +178,8 @@
 
 - **2026-05-12 · Sprint -1**：完成平台 + 游戏选型。锁定红手指 + 闲逸 + 株洲碰胡。详见 [ADR-001](docs/decisions/ADR-001-platform.md)、[ADR-002](docs/decisions/ADR-002-game-switch.md)。
 - **2026-05-12 · Sprint 0-8 算法层**：一气呵成把所有不依赖真实截图的代码写完。30+ 个新文件，57 个单元测试全过。包括：字牌引擎（牌张/句话/绞牌/胡牌判定/shanten）、积分/蒙特卡洛/防守/推荐、状态机/复盘 JSON、识别层框架、模板采集器、UI 6 个面板 + 演示模式 + 主循环。`python -m src.main --demo` 可在演示模式跑通完整 UI。
+- **2026-06-27 · 首次实地观测 + 离线推进(Max 不在,授权受限)**:四人亲友局实地看到真实 UI,沉淀 [docs/08](docs/08-xianyi-app-flows.md)(座位/庄家指示/红黑字号/手牌布局/亲友局进入流程/闲置断连约束)。实时点牌受"playui 子窗口无法置前 + 桌面 shell 授权需本人确认"阻塞,转纯代码:
+  - S2 识别推进:新增 `src/recognize/strip_segment.py`(去边距 `trim_horizontal` + 缝隙切分 `segment_by_gaps` + 红黑特征 `cell_redness`)与 `recognize_strip_v2`(切分 + 红黑交叉校验,标 suspect);11 个合成图单测全过。**真图准确率验证仍待采到真实截图**。
+  - 采集方案:新增 `tools/capture_windows.py`(mss + pygetwindow 按窗口标题抓四台高清图存盘),解决 computer-use `save_to_disk` 不可用。
+  - 任务#6:新增 `data/real_deals/2026-06-27-g1.json` + `tools/validate_deal.py`,用真实起手牌验证引擎(ZOE shanten2/Maxie shanten3,全局张数一致性通过)。
+  - 测试:engine+recognize+state 共 97 通过 + 新增工具测试;UI 测试因沙箱无 PySide6 跳过。

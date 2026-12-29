@@ -33,9 +33,6 @@ def is_jiao(triple: tuple[Tile, Tile, Tile]) -> bool:
     nums = {t.num for t in sorted_t}
     if len(nums) != 1:
         return False
-    n = sorted_t[0].num
-    if n in RED_NUMS:
-        return False
     cases = [t.case for t in sorted_t]
     # 一个 case 出现 2 次，另一个出现 1 次
     case_count = Counter(cases)
@@ -73,7 +70,7 @@ def possible_components_at(anchor: Tile, tiles: Counter) -> Iterator[tuple[Tile,
 
     # 绞牌：anchor.case == "L"（U 不可能是 min 同时绞牌还需要异色更小）
     other = "U" if case == "L" else "L"
-    if num not in RED_NUMS:
+    if case == "L":
         partner = Tile(other, num)
         # 形态 (anchor, anchor, partner)：anchor 在对子里
         if tiles[anchor] >= 2 and tiles[partner] >= 1 and case == "L":
@@ -108,7 +105,7 @@ def possible_3_components_at(anchor: Tile, tiles: Counter) -> Iterator[tuple[Til
 
     # 绞牌（仅 anchor.case=="L" 起头）
     other = "U" if case == "L" else "L"
-    if num not in RED_NUMS and case == "L":
+    if case == "L":
         partner = Tile(other, num)
         if tiles[anchor] >= 2 and tiles[partner] >= 1:
             yield (anchor, anchor, partner)
@@ -163,7 +160,7 @@ def possible_partials_at(anchor: Tile, tiles: Counter) -> Iterator[tuple[Tile, .
 
     # 绞牌搭子：跨大小写对（anchor + 异色同 num，差 1 张同 case 同 num 升对子）
     other = "U" if case == "L" else "L"
-    if num not in RED_NUMS and case == "L":
+    if case == "L":
         partner = Tile(other, num)
         if tiles[partner] >= 1:
             yield (anchor, partner)

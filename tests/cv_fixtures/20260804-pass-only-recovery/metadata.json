@@ -1,0 +1,26 @@
+{
+  "schema": "mayou.cv-fixture-set.v1",
+  "captured_at": "2026-08-04 01:55:57",
+  "source": "runtime/watchdog/incidents/20260804-015600/V1-5.png",
+  "room_code": "306887",
+  "target_device": "V1-5",
+  "round": 5,
+  "controller_event_id": 467,
+  "controller_action_event_id": 188,
+  "sha256": "64F0CE9DF7D6B7C2B8DE8A5DD181AEC9628507E64E880B940B836AC4A43523DF",
+  "expected": {
+    "urgency": "response",
+    "response_tile": "U2",
+    "visible_actions": [
+      "peng_button",
+      "pass_button"
+    ],
+    "hidden_actions": [
+      "hu_button"
+    ],
+    "blocked_claim": "peng",
+    "blocked_reason": "response hand does not match the verified ledger",
+    "guarded_recovery": "pass"
+  },
+  "purpose": "Real-frame proof for a fail-closed response stall. The fixture may authorize only an event-bound pass after all production, identity, ledger, room, snapshot, and execution checks succeed; it must never authorize chi, peng, or hu."
+}

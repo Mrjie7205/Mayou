@@ -1,6 +1,11 @@
 """shanten 测试（基于 5 门子模型）。"""
-from src.engine.hand import Hand
-from src.engine.shanten import shanten
+from src.engine.hand import Hand, Meld
+from src.engine.shanten import (
+    clear_shanten_cache,
+    decomposition_cache_info,
+    shanten,
+    shanten_cache_info,
+)
 from src.engine.tiles import Tile, parse_many
 
 
@@ -105,3 +110,38 @@ def test_pair_with_ti_can_be_full_menzi():
     hand = Hand.from_tiles(parse_many(codes), melds)
     s = shanten(hand)
     assert s == 0
+
+
+def test_shanten_cache_reuses_equivalent_hand_shape():
+    clear_shanten_cache()
+    codes = ["L1", "L2", "L3", "U1", "U2", "U4"]
+    first = Hand.from_tiles(
+        parse_many(codes),
+        [Meld("peng", (Tile("L", 8),) * 3)],
+    )
+    equivalent = Hand.from_tiles(
+        parse_many(reversed(codes)),
+        [Meld("peng", (Tile("U", 9),) * 3)],
+    )
+
+    expected = shanten(first)
+    assert shanten(equivalent) == expected
+    assert shanten_cache_info().hits == 1
+
+
+def test_neighboring_hands_reuse_decomposition_subproblems():
+    clear_shanten_cache()
+    first = hand_from([
+        "L1", "L2", "L3", "L4", "L5", "L6", "L7",
+        "U1", "U2", "U3", "U5", "U6", "U8", "U9",
+    ])
+    neighboring = hand_from([
+        "L1", "L2", "L3", "L4", "L5", "L6", "L8",
+        "U1", "U2", "U3", "U5", "U6", "U8", "U9",
+    ])
+
+    shanten(first)
+    before = decomposition_cache_info().hits
+    shanten(neighboring)
+
+    assert decomposition_cache_info().hits > before

@@ -1,0 +1,3273 @@
+{
+  "schema": "mayou.tile-template-manifest.v1",
+  "excluded_files": {
+    "lower_1/V1-4.png": "2026-08-05 audit: correct L1 identity, but the crop crosses into the adjacent card.",
+    "lower_2/V1-4.png": "2026-08-05 audit: correct L2 identity, but the crop contains the adjacent glyph.",
+    "lower_3/V1-4.png": "2026-08-05 audit: correct L3 identity, but the crop contains the adjacent glyph.",
+    "lower_5/V1-6.png": "2026-08-05 audit: correct L5 identity, but the crop contains an adjacent U6 glyph.",
+    "lower_9/curated-20260723-v1-5-selected.png": "2026-08-05 audit: selection or guide overlay crosses the L9 glyph.",
+    "lower_10/curated-20260727-v1-5-live-r4.png": "2026-08-05 audit: correct L10 identity, but the crop contains a neighboring glyph fragment.",
+    "lower_10/V1-4.png": "2026-08-05 audit: mislabeled; the visible tile is U1, not L10.",
+    "lower_10/V1-6.png": "2026-08-05 audit: mislabeled; the visible tile is L9, not L10.",
+    "upper_1/curated-20260714-v1-6-r10.png": "2026-08-05 audit: gray guide overlay intrudes into the U1 crop.",
+    "upper_2/V1-4.png": "2026-08-05 audit: correct U2 identity, but the crop contains an adjacent red glyph.",
+    "upper_2/V1-6.png": "2026-08-05 audit: correct U2 identity, but the crop contains an adjacent black glyph.",
+    "upper_4/V1-6.png": "2026-08-05 audit: correct U4 identity, but the crop contains an adjacent glyph.",
+    "upper_5/curated-20260724-v1-5-current-hand-u5.png": "2026-08-05 audit: exact duplicate of upper_5/curated-20260714-v1-6-r10.png.",
+    "upper_6/V1-4.png": "2026-08-05 audit: mislabeled cross-card crop; the dominant visible tile is U7, not U6.",
+    "upper_6/V1-6.png": "2026-08-05 audit: mislabeled cross-card crop; the dominant visible tile is U7, not U6.",
+    "upper_7/V1-4.png": "2026-08-05 audit: mislabeled cross-card crop; the dominant visible tile is U8, not U7.",
+    "upper_7/V1-6.png": "2026-08-05 audit: mislabeled cross-card crop; the dominant visible tile is U8, not U7.",
+    "upper_8/V1-4.png": "2026-08-05 audit: mislabeled cross-card crop; the dominant visible tile is U9, not U8.",
+    "upper_8/V1-6.png": "2026-08-05 audit: mislabeled cross-card crop; the dominant visible tile is U9, not U8.",
+    "upper_9/curated-20260723-v1-5-selected.png": "2026-08-05 audit: a guide line crosses the U9 glyph.",
+    "upper_9/V1-4.png": "2026-08-05 audit: mislabeled cross-card crop; the dominant visible tile is U10, not U9.",
+    "upper_9/V1-6.png": "2026-08-05 audit: mislabeled; the visible tile is U10, not U9.",
+    "upper_10/curated-20260714-v1-6-r1.png": "2026-08-05 audit: guide finger covers the upper-right corner of the U10 crop.",
+    "upper_10/curated-20260714-v1-6-r10.png": "2026-08-05 audit: the crop contains an adjacent black glyph fragment.",
+    "upper_10/curated-20260724-v1-5-discard-right.png": "2026-08-05 audit: exact duplicate of upper_10/curated-20260724-v1-5-discard-right-u10.png."
+  },
+  "template_overrides": {
+    "lower_1/curated-20260714-v1-6-r1.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L1",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "F5FE4CCD19E17F47566635F824E201C1EE3C7FC60E0D5673039CC7A0C71A1E4E",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_1/curated-v1-5-20260720-ting-bottom.png": {
+      "contexts": [
+        "hand_ting_bottom",
+        "hand_ting",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L1",
+      "scene": "hand_ting",
+      "orientation": "bottom",
+      "sha256": "229D5A67B9F531041DDA35A45D03A13FDC9030CE0070FCDC1DE10C56609129D1",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_1/curated-v1-5-20260720-ting-top.png": {
+      "contexts": [
+        "hand_ting_top",
+        "hand_ting",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L1",
+      "scene": "hand_ting",
+      "orientation": "top",
+      "sha256": "2CE591DC859BA4AEF7D23896323501739ADAB422EB31761E4491F71B12A92AF6",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_1/verified-20260805-batch10-meld-right-l1-r10.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785837777185/V1-5.png",
+      "source_bbox_xyxy": [
+        1132,
+        211,
+        1167,
+        246
+      ],
+      "ground_truth": "L1",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "93C6DEAAEBE7A08C12105762633712560C1C01D4B6630BF759723E1662B8756E",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_1/verified-20260805-batch10-meld-self-l1-r5.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785831185390/V1-5.png",
+      "source_bbox_xyxy": [
+        1022,
+        558,
+        1057,
+        593
+      ],
+      "ground_truth": "L1",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "284E8A1A7DDD9067C3CE9218B883A7F20BF0A7EB9DFCB1DCB9D469C44032FAEE",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_1/verified-20260805-batch10-meld-top-l1.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825611307/V1-5.png",
+      "source_bbox_xyxy": [
+        793,
+        40,
+        828,
+        75
+      ],
+      "ground_truth": "L1",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "6A0D76EA2316AEA08BBDC03B169D83A646D3BA1D381CF63E814A8687088C4006",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_10/V1-5.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L10",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "2E4E30517144DD38539D197B14DCA6B2CE065D1C2C7DCA89494DE7A2CBC70B9D",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_10/verified-20260728-v1-5-hand-top-l10.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "tests/cv_fixtures/20260727-recognition/stacked-l10-hand.png",
+      "source_bbox_xyxy": [
+        743,
+        540,
+        815,
+        618
+      ],
+      "ground_truth": "L10",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "1ABB28707399B34EE56BDFCEA7D6E469B1BD31FF1BD50C38D6531D38D7D4EA14",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_10/verified-20260805-batch10-meld-left-l10.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825399309/V1-5.png",
+      "source_bbox_xyxy": [
+        146,
+        363,
+        181,
+        398
+      ],
+      "ground_truth": "L10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "left",
+      "sha256": "FC5B218FC334D7DF5801D31E100A522CC368478516E3B9FC7D94D4DA04A9D737",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_10/verified-20260805-batch10-meld-top-l10-r8.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785834814050/V1-5.png",
+      "source_bbox_xyxy": [
+        793,
+        40,
+        828,
+        75
+      ],
+      "ground_truth": "L10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "B3033EA35399CAD3B2175955536B9866DEE90E85BB17841320D88F52D5DBB5AE",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_10/verified-20260805-compact-chi-hand-ting-bottom-l10.png": {
+      "source_frame": "tests/cv_fixtures/20260804-compact-chi-receipt/room814838-v1-4-discard-event227-frame-01.png",
+      "source_bbox_xyxy": [
+        575,
+        619,
+        657,
+        712
+      ],
+      "ground_truth": "L10",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_ting_bottom",
+        "hand_ting",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "bottom",
+      "sha256": "F6E3BF3A2F9E1E4051657BC058503D51695DE133804F531259AA6B4186E2CA52",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_10/verified-20260805-response-chi-option-l10.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/round7-four-option-chi-l8.png",
+      "source_bbox_xyxy": [
+        492,
+        433,
+        541,
+        489
+      ],
+      "ground_truth": "L10",
+      "contexts": [
+        "response",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "response",
+      "orientation": "center",
+      "sha256": "6986D8E2CA5F07ACEB125BF320ED21698D1DB235A1217B9F97AEF8BCED247D86",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_10/verified-20260805-room118072-hand-ting-top-l10.png": {
+      "source_frame": "tests/cv_fixtures/20260805-top-ting-l10-room118072/room118072-v1-6-top-ting-l10.png",
+      "source_bbox_xyxy": [
+        702,
+        540,
+        774,
+        618
+      ],
+      "detected_slot_bbox_xyxy": [
+        702,
+        540,
+        774,
+        618
+      ],
+      "ground_truth": "L10",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_ting_top",
+        "hand_ting",
+        "hand_top",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "4F9881FD8D6B29EAB8CB44CA331DEF5D01CCD5013A87E550FDBE76857F17E065",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_10/verified-20260805-stage7-meld-right-l10.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785776220735/V1-5.png",
+      "source_bbox_xyxy": [
+        1096,
+        246,
+        1131,
+        281
+      ],
+      "ground_truth": "L10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "1F77DC0A31751EAE5894BC74BA89069A0DC9EC4A24D0B6E5AC93E45E602995CA",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_2/curated-20260714-real-l2.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L2",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "ED9F04AFA67D3FCCC620258C7EA2B34A9586B3386D74101668A01FBCFE891E5B",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_2/curated-20260714-v1-6-r10-top.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L2",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "5467A6D40FCDC984E1019C21FD0AA16218A7E3F4DD3A3F6B9E350F961DCCB122",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_2/verified-20260805-batch10-meld-right-l2-r6.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785831788195/V1-5.png",
+      "source_bbox_xyxy": [
+        1024,
+        211,
+        1059,
+        246
+      ],
+      "ground_truth": "L2",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "C185F6A2ECA7F676E08B4ED839E502AA68E87E84FE72FE7B6A4817B11DB7EF6F",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_2/verified-20260805-batch10-meld-top-l2-r2.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785827636909/V1-5.png",
+      "source_bbox_xyxy": [
+        829,
+        40,
+        864,
+        75
+      ],
+      "ground_truth": "L2",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "A6DBFA960BFCC0F24FC52ED86102C954809B13B158D7A8D788E02981FE24C9DF",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_2/verified-20260805-stage7-meld-self-l2.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785776289805/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        558,
+        1022,
+        593
+      ],
+      "ground_truth": "L2",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "0901065F6822B2389878540FE670D0B62E660A6DEE35DA7149F0A1C06C861B10",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_3/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L3",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "3AA766268613F160FA03CB5C5488B3F588EEE1CF55BA27E49994A20CF06BBDD8",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_3/curated-20260714-v1-6-r15-top1.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L3",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "242AC3116ADD478A2FD12620BBC70D788D520C6DE842B80110A610B6DA229066",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_3/curated-20260714-v1-6-r15-top2.png": {
+      "contexts": [
+        "hand_top",
+        "hand_highlight_top",
+        "hand_highlight",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L3",
+      "scene": "hand_highlight",
+      "orientation": "top",
+      "sha256": "34099AD33A7A0BF206C47F388FBD62A310B45DFB36759969E2690E98FCCB753A",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_3/verified-20260805-batch10-meld-self-l3-r7.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785833476001/V1-5.png",
+      "source_bbox_xyxy": [
+        1057,
+        558,
+        1092,
+        593
+      ],
+      "ground_truth": "L3",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "1FF04578EC78C40BC18D8B08FD45D7D01AE0C947BF7E38E22098F666A47F0576",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_3/verified-20260805-stage7-meld-left-l3.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785776410735/V1-5.png",
+      "source_bbox_xyxy": [
+        182,
+        363,
+        217,
+        398
+      ],
+      "ground_truth": "L3",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "left",
+      "sha256": "44B9B82AAE394F077D9BF3DF82E7458F8375CFACFDF3BC2E9E60B08B66A17918",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_3/verified-20260805-stage7-meld-right-l3.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785775992584/V1-5.png",
+      "source_bbox_xyxy": [
+        1132,
+        246,
+        1167,
+        281
+      ],
+      "ground_truth": "L3",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "A6C92D105DB85ACDAA5F3D8DD8B0CDE10881D7AB8B85802DEB7143D0F477FCA7",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_4/curated-20260714-v1-6-r1.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L4",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "48175E7D512C862E85B310E2AEA07A5B8863F71CFA98E8AF26666CA4B1025B38",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_4/verified-20260805-batch10-meld-self-l4-r4.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785828915491/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        523,
+        1022,
+        558
+      ],
+      "ground_truth": "L4",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "86C48CAB619B9A12B18F57F47279132E3EA9FCBBE12FABEAAAA1C25105D2C008",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_4/verified-20260805-batch10-meld-top-l4.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825796440/V1-5.png",
+      "source_bbox_xyxy": [
+        865,
+        75,
+        900,
+        110
+      ],
+      "ground_truth": "L4",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "1371689FE16E611A0988417D638DAF7AFAB8282914B546D789D5F7DE18C355DF",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_4/verified-20260805-room114015-hand-bottom-l4.png": {
+      "source_frame": "tests/cv_fixtures/20260805-opening-guide-double-stack-nine/room114015-v1-4-opening-guide-double-stack-nine-event109.png",
+      "source_bbox_xyxy": [
+        409,
+        619,
+        489,
+        712
+      ],
+      "detected_slot_bbox_xyxy": [
+        409,
+        619,
+        489,
+        712
+      ],
+      "ground_truth": "L4",
+      "scene": "hand",
+      "contexts": [
+        "hand_bottom",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "bottom",
+      "sha256": "9A0DCD4CA17ECF0B89C2582C0369FD16BEB36493143977363418BBD758297A58",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_5/curated-20260714-v1-6-r15-top1.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L5",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "D2FB99765611E05A613719CF0F5ECE17C3428A3A12C1CE87BEB739C508E98BD9",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_5/curated-20260714-v1-6-r15-top2.png": {
+      "contexts": [
+        "hand_top",
+        "hand_highlight_top",
+        "hand_highlight",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L5",
+      "scene": "hand_highlight",
+      "orientation": "top",
+      "sha256": "E82465AC17562A73254CF7B0730F1B3A00D7CBA9C54538BCCD6C5CED5F13D223",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_5/curated-20260723-v1-5-bottom.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L5",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "0355ACB7995F8485D47A048B26C2B3A0504FC90A6FD9472816C960BD43945C03",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_5/curated-v1-5-20260720-012640.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L5",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "F4390759F001DD528585295497D5CCAAFB76ECEC6000DCCCF3298067DFBB2DEF",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_5/verified-20260805-batch10-meld-left-l5.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825852743/V1-5.png",
+      "source_bbox_xyxy": [
+        182,
+        328,
+        217,
+        363
+      ],
+      "ground_truth": "L5",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "left",
+      "sha256": "503785D33F97E8E99A4101858FFD4071E28C405DB7132CF70EB906C6B0C7150E",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_5/verified-20260805-batch10-meld-right-l5-r1.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785826615480/V1-5.png",
+      "source_bbox_xyxy": [
+        1024,
+        246,
+        1059,
+        281
+      ],
+      "ground_truth": "L5",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "CF1EBCD3E22E911C4FE804381DD43E8E5D39D7D8D3C1018243168301BF853466",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_5/verified-20260805-batch10-meld-self-l5-r4.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785829726664/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        558,
+        1022,
+        593
+      ],
+      "ground_truth": "L5",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "33F2C8C605F7DAC5BBD1057F0107836E5AB37F50C266AD81B484329C2BDEFC8A",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_5/verified-20260805-batch10-meld-top-l5.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825796440/V1-5.png",
+      "source_bbox_xyxy": [
+        865,
+        110,
+        900,
+        145
+      ],
+      "ground_truth": "L5",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "BDBD2E2987CEA720D4AAD320A9130E79F8501183110D1AA1DEFB00BC0275CFA5",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_6/V1-5.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L6",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "29F7D769BF0FB6109DC054E696E4DB6CD556C87F8EB10758C0D56B107C43D5BA",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_6/curated-20260723-v1-5-bottom.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L6",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "13C6287CD10B0A14BE1D1848723C10F471F7BCBF5848D7518D53656D21E29127",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_6/curated-20260724-v1-5-bottom.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L6",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "0DE84D6438D49E581751FA4D96D37C4010BEA896C6E76F903BDA4764B0B28052",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_6/curated-20260724-v1-5-discard-top.png": {
+      "contexts": [
+        "public_discard_top",
+        "public_discard",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L6",
+      "scene": "public_discard",
+      "orientation": "top",
+      "sha256": "697BDCA7D17414A31F4FBEB4BAA94DC722F7D31CD4E043095F624476B3E73ECC",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_6/curated-20260728-v1-5-r5-hand-top-l6.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "runtime/supervised_8_20260728_0125/live-history/frames/1785176523257/V1-5.png",
+      "source_bbox_xyxy": [
+        539,
+        540,
+        611,
+        618
+      ],
+      "ground_truth": "L6",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "F13E0BCAA592A689D147E3BEB573959CE216FE0F7F0C47AEA155A8AF087D4470",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_6/verified-20260805-batch10-meld-self-l6-r4.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785829726664/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        593,
+        1022,
+        628
+      ],
+      "ground_truth": "L6",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "196C3EAC67409D51BC9BA8F2F16E9F7DE9EF79CDB9B995BF12DF4D806F55DB0E",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_6/verified-20260805-batch10-meld-top-l6.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825796440/V1-5.png",
+      "source_bbox_xyxy": [
+        865,
+        40,
+        900,
+        75
+      ],
+      "ground_truth": "L6",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "6544131F319C581E90329E5D5C19AC15F187D38558D2D82EF7057A5FA62BBEA0",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_6/verified-20260805-room114015-hand-top-l6.png": {
+      "source_frame": "tests/cv_fixtures/20260805-opening-guide-double-stack-nine/room114015-v1-4-opening-guide-double-stack-nine-event109.png",
+      "source_bbox_xyxy": [
+        573,
+        540,
+        645,
+        618
+      ],
+      "detected_slot_bbox_xyxy": [
+        573,
+        540,
+        645,
+        618
+      ],
+      "ground_truth": "L6",
+      "scene": "hand",
+      "contexts": [
+        "hand_top",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "B3DA1649FA4AB35551AE4A94C98871E6C425DE03F1F7AE04443D003077A92C53",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_7/V1-5.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L7",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "32A153BBE04F1CC3553DEDA7A8E964131433EF56BDDFDA4E44523FF3108D5D27",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_7/curated-20260723-v1-5-bottom.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L7",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "A2A2F67D1840E1A4C6E13638A6E287AF9A87A63D0262DA455A99F5EC3F781023",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_7/curated-20260724-v1-5-bottom.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L7",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "3CDE2D01A8FEA138F9C9BD7BFA906B0DBBCA6D06BD5E271B8476ABAAC4213EC3",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_7/curated-20260724-v1-5-discard-right-l7.png": {
+      "contexts": [
+        "public_discard_right",
+        "public_discard",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L7",
+      "scene": "public_discard",
+      "orientation": "right",
+      "sha256": "5B171A80F4C6E047159CD5BBCB2895302079C84F1D6ABF809467FF5E2A7EC61D",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_7/curated-20260728-v1-5-r3-hand-top-l7.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "runtime/supervised_8_20260728_0125/live-history/frames/1785174327724/V1-5.png",
+      "source_bbox_xyxy": [
+        735,
+        540,
+        807,
+        618
+      ],
+      "ground_truth": "L7",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "C5B425B56FD0AC73767B4BDFBF83CFFFEC41F90AF191828B44E22DDFB7D9D4F8",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_7/verified-20260805-batch10-meld-self-l7.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785826342272/V1-5.png",
+      "source_bbox_xyxy": [
+        1022,
+        558,
+        1057,
+        593
+      ],
+      "ground_truth": "L7",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "B122ECB55C0C00B6D0FE64253C069BD6476CCBA965F4B915AF7ED09863989EDD",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_8/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L8",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "5C21FE76E39302D1EBE6BE233A6D25D9A316CCC947D3BFDDA860A31BBEE4A472",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_8/curated-20260724-v1-5-discard-right-l8.png": {
+      "contexts": [
+        "public_discard_right",
+        "public_discard",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L8",
+      "scene": "public_discard",
+      "orientation": "right",
+      "sha256": "15E151699DCE5EBD57044B116ACCA84BF85D52FEF843266E046F45C2DFEA7FDA",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_8/curated-20260724-v1-5-discard-right-wrapped-l8.png": {
+      "contexts": [
+        "public_discard_right",
+        "public_discard_wrapped",
+        "public_discard",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L8",
+      "scene": "public_discard_wrapped",
+      "orientation": "right",
+      "sha256": "89B45455AE5B7084B2B19F64BDCD2ABD27F935CF0B8972C0DD4D3A11B7C43DC4",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_8/curated-20260724-v1-5-hand-bottom-l8.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L8",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "D466AFE7991183DA141F944EB2AB3C8C447BA5F6D457A6E5B5C35A64A2F35758",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_8/curated-20260724-v1-5-hand-top-l8.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L8",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "F97E17C01A59B617DA5572835859FC35E4237161A7F0EDD0715B8EDD450C9CF6",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_8/curated-20260728-v1-5-r3-hand-bottom-l8.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "runtime/supervised_8_20260728_0125/live-history/frames/1785174327724/V1-5.png",
+      "source_bbox_xyxy": [
+        811,
+        619,
+        891,
+        712
+      ],
+      "ground_truth": "L8",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "C3E465651B4FBA80C695430DB8543C3E87C1CCA48F0DD722AA702CDC660A473D",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_8/stacked-verified-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L8",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "1F5649900C17D94AAE2E5E1AC89D15EA39B761B85FDAE28904FA1BAF92CAB3C1",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_8/verified-20260805-batch10-meld-self-l8.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785826342272/V1-5.png",
+      "source_bbox_xyxy": [
+        1022,
+        593,
+        1057,
+        628
+      ],
+      "ground_truth": "L8",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "2AD346582F329311A44511C0AC94F0118C18913FE57D18D5E78C7048457938C4",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_8/verified-20260805-batch10-meld-top-l8-r10.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785837484089/V1-5.png",
+      "source_bbox_xyxy": [
+        865,
+        5,
+        900,
+        40
+      ],
+      "ground_truth": "L8",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "2672C2A67F16A7529361416D5E047224A42D4404E9FB37FF4EBA09714ACFC0FF",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_8/verified-20260805-response-chi-option-l8.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/round7-four-option-chi-l8.png",
+      "source_bbox_xyxy": [
+        492,
+        336,
+        541,
+        383
+      ],
+      "ground_truth": "L8",
+      "contexts": [
+        "response",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "response",
+      "orientation": "center",
+      "sha256": "F96CE3811B745764D6D2DD1F1B836D2F396CD53449354015A97D3411271E17EE",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_8/verified-20260805-room114015-hand-bottom-l8.png": {
+      "source_frame": "tests/cv_fixtures/20260805-opening-guide-double-stack-nine/room114015-v1-4-opening-guide-double-stack-nine-event109.png",
+      "source_bbox_xyxy": [
+        731,
+        619,
+        811,
+        712
+      ],
+      "detected_slot_bbox_xyxy": [
+        731,
+        619,
+        811,
+        712
+      ],
+      "ground_truth": "L8",
+      "scene": "hand",
+      "contexts": [
+        "hand_bottom",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "bottom",
+      "sha256": "94E6F9D2E21AC6D3BFC51B568AC35A7B501C16A1F1DF4451EEE9A11ACCE07916",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/curated-20260714-v1-7-r5.png": {
+      "contexts": [
+        "hand_ting_bottom",
+        "hand_ting",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L9",
+      "scene": "hand_ting",
+      "orientation": "bottom",
+      "sha256": "3D64D3ABBF2C62E045293C812F35C68FB2E080AB29E95E0017D7DC8FA6D45565",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_9/curated-20260723-v1-5-bottom.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L9",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "C659D2EDCDE019670E0E1C3E86A404668711C067A703F7C5209565A25D3DC992",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_9/curated-20260724-v1-5-discard-right.png": {
+      "contexts": [
+        "public_discard_right",
+        "public_discard",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "L9",
+      "scene": "public_discard",
+      "orientation": "right",
+      "sha256": "F3C6BFC1D8EDE51E59D60D17003DCAB28B154FCF97DBFBF29FE549B34EAD7651",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "lower_9/verified-20260805-batch10-meld-self-l9.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785826342272/V1-5.png",
+      "source_bbox_xyxy": [
+        1022,
+        523,
+        1057,
+        558
+      ],
+      "ground_truth": "L9",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "E60D8256DD844F394CBBDB63E3227687B6AF9C83468120C151FD6F9D751A3C24",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/verified-20260805-opening-guide-hand-bottom-l9.png": {
+      "source_frame": "tests/cv_fixtures/20260731-recognition/opening-guide-mixed-u10-l10-pointer.png",
+      "source_bbox_xyxy": [
+        820,
+        619,
+        902,
+        712
+      ],
+      "ground_truth": "L9",
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "CA836962D7173C889184DEFC4BFC06B71503E873007C62B61DF466AC13350725",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/verified-20260805-response-chi-option-l9.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/round7-four-option-chi-l8.png",
+      "source_bbox_xyxy": [
+        492,
+        381,
+        541,
+        435
+      ],
+      "ground_truth": "L9",
+      "contexts": [
+        "response",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "response",
+      "orientation": "center",
+      "sha256": "4B8506378ADD8574F9812AC705B26F220E1C02B43D358A18F42D0964B23037C7",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/verified-20260805-room114015-pointer-top-level1-l9.png": {
+      "source_frame": "tests/cv_fixtures/20260805-opening-guide-double-stack-nine/room114015-v1-4-opening-guide-double-stack-nine-event109.png",
+      "source_bbox_xyxy": [
+        815,
+        540,
+        887,
+        618
+      ],
+      "detected_slot_bbox_xyxy": [
+        815,
+        540,
+        887,
+        618
+      ],
+      "ground_truth": "L9",
+      "scene": "hand_pointer_edge",
+      "contexts": [
+        "hand_top",
+        "hand_pointer_top",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "14D95EF69FE5854E1ECFBCBF19A22D0C8025D7240F76E3B45C189E2412864EA7",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/verified-20260805-room114015-top-level2-l9.png": {
+      "source_frame": "tests/cv_fixtures/20260805-opening-guide-double-stack-nine/room114015-v1-4-opening-guide-double-stack-nine-event109.png",
+      "source_bbox_xyxy": [
+        815,
+        461,
+        887,
+        539
+      ],
+      "detected_slot_bbox_xyxy": [
+        815,
+        461,
+        887,
+        539
+      ],
+      "ground_truth": "L9",
+      "scene": "hand",
+      "contexts": [
+        "hand_top",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "F459669B53F6F461C79B887E7AB48F79BF73F15FD1FD4F3C9A1ADEF29209B06F",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/verified-20260805-round3-hand-top-l9.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/round3-pointer-clear-hand.png",
+      "source_bbox_xyxy": [
+        902,
+        540,
+        984,
+        618
+      ],
+      "detected_slot_bbox_xyxy": [
+        902,
+        540,
+        984,
+        618
+      ],
+      "ground_truth": "L9",
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "9D092CD1715C312349E0A3177B8C563CFB010639C9A777E9D1D73D6222DD5442",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/verified-20260805-round3-hand-top-right-edge-l9.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/round3-pointer-clear-hand.png",
+      "source_bbox_xyxy": [
+        895,
+        540,
+        967,
+        618
+      ],
+      "detected_slot_bbox_xyxy": [
+        895,
+        540,
+        967,
+        618
+      ],
+      "ground_truth": "L9",
+      "contexts": [
+        "hand_right_edge_top",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "hand_right_edge",
+      "orientation": "top",
+      "sha256": "D26D20DD742A661A7CD3316793D31253062A45E13A271389320E2E1307EA57C4",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "lower_9/verified-20260805-round8-hand-top-level2-l9.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/round8-tenpai-badge-stuck.png",
+      "source_bbox_xyxy": [
+        739,
+        461,
+        821,
+        539
+      ],
+      "detected_slot_bbox_xyxy": [
+        739,
+        461,
+        821,
+        539
+      ],
+      "ground_truth": "L9",
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "30014FA399B6F76B01EAFC39DD63C26F96409CB7EB91EDFB61AE5E94440A1B88",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_1/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U1",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "9672583191D093AE8A0A3B6D2523676FC8242821DAA457D2F98610EDA4FFF56C",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_1/curated-20260714-v1-6-r15-short.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U1",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "C7B3B9D452F24D224403B790590DFF411417719C41EC75A18F9D798B8BC59F0A",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_1/curated-20260724-v1-5-meld-left-u1.png": {
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U1",
+      "scene": "public_meld",
+      "orientation": "left",
+      "sha256": "2567049DE8382374F845EB43DCDE3A4DBFEF7358783F12D759E5978461F77090",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_1/curated-20260724-v1-5-peng-u1-bottom.png": {
+      "contexts": [
+        "public_meld_bottom_slot",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U1",
+      "scene": "public_meld",
+      "orientation": "unknown",
+      "sha256": "747427B2DA651BA29A1E6E5FBE4357B1FB33743C7CB7DC2421A6A92397AC5EB4",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_1/curated-20260724-v1-5-peng-u1-mid.png": {
+      "contexts": [
+        "public_meld_middle_slot",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U1",
+      "scene": "public_meld",
+      "orientation": "unknown",
+      "sha256": "CA2B695CB7ADE4EDF6FB4239E43F8D301010FCF5368977256F10EB256CB4E262",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_1/curated-20260724-v1-5-peng-u1-top.png": {
+      "contexts": [
+        "public_meld_top_slot",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U1",
+      "scene": "public_meld",
+      "orientation": "unknown",
+      "sha256": "48727C892285A04DF1D2B3B1E49B0E296C430AD6D5DD303B0B9505283652EDE2",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_1/verified-20260805-batch10-meld-top-u1.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825611307/V1-5.png",
+      "source_bbox_xyxy": [
+        793,
+        110,
+        828,
+        145
+      ],
+      "ground_truth": "U1",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "AD60C27AC88AE2813C445511D714FF6BE1EDA1EA5D3799F614F88B925C076D95",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U10",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "B058361DAD6146F4ED68FFB420B367DE3B93EABFAF741A1D1DF078D6D2B5B68B",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_10/curated-20260724-v1-5-discard-left.png": {
+      "contexts": [
+        "public_discard_left",
+        "public_discard",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U10",
+      "scene": "public_discard",
+      "orientation": "left",
+      "sha256": "C0F39A59B355283183F1425D5989A4C708D7AE39E8CA5721DB5AD9FFC91C77F8",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_10/curated-20260724-v1-5-discard-right-u10.png": {
+      "contexts": [
+        "public_discard_right",
+        "public_discard",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U10",
+      "scene": "public_discard",
+      "orientation": "right",
+      "sha256": "1DD2F25F1A52A662D9D122BC927951D02F398C1CD06908F8BC958271B45AD97B",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_10/verified-20260805-batch10-meld-left-u10.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825399309/V1-5.png",
+      "source_bbox_xyxy": [
+        146,
+        328,
+        181,
+        363
+      ],
+      "ground_truth": "U10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "left",
+      "sha256": "4532CA88607E2912ED0CED7C252C6DB5CF3C5B579F00F98E3BFD829465C0775B",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-batch10-meld-right-u10.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785826526243/V1-5.png",
+      "source_bbox_xyxy": [
+        1060,
+        211,
+        1095,
+        246
+      ],
+      "ground_truth": "U10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "3AFF2618B0C2B634BDF0F659D458848C1E52475B4D8F5A64DDA2C025FD20C1DE",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-batch10-meld-self-u10-r7.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785834218875/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        593,
+        1022,
+        628
+      ],
+      "ground_truth": "U10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "212E3FEE4DBD3A585F168A7FA2F5591E2FB93FE29F3D7BA71B61CE2F70729568",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-batch10-meld-top-u10-r8.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785834814050/V1-5.png",
+      "source_bbox_xyxy": [
+        793,
+        110,
+        828,
+        145
+      ],
+      "ground_truth": "U10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "DE60F25259C65EBF1948E57DF588C02BE1E13FEA45A4DDDD2F7457D4C8191733",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-opening-guide-hand-top-u10.png": {
+      "source_frame": "tests/cv_fixtures/20260731-recognition/opening-guide-mixed-u10-l10-pointer.png",
+      "source_bbox_xyxy": [
+        902,
+        540,
+        984,
+        618
+      ],
+      "detected_slot_bbox_xyxy": [
+        902,
+        540,
+        984,
+        618
+      ],
+      "ground_truth": "U10",
+      "scene": "opening_guide_hand",
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "F344C43DB2A153C99E2240C493398E2D5351B86F567F9A1CCCD5AA2409D4FBF9",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-opening-guide-top-right-edge-u10.png": {
+      "source_frame": "tests/cv_fixtures/20260731-recognition/opening-guide-mixed-u10-l10-pointer.png",
+      "source_bbox_xyxy": [
+        899,
+        540,
+        967,
+        618
+      ],
+      "detected_slot_bbox_xyxy": [
+        899,
+        540,
+        967,
+        618
+      ],
+      "ground_truth": "U10",
+      "scene": "hand_right_edge",
+      "contexts": [
+        "hand_right_edge_top",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "AC3864CF581C98C8E1E505865A9056B73A9CB34CE5621087F8F232F82BB354AA",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-pao-hand-ting-bottom-u10.png": {
+      "source_frame": "tests/cv_fixtures/20260731-recognition/cycle5-pao-upgrade-current-event348-v1-6.png",
+      "source_bbox_xyxy": [
+        575,
+        619,
+        657,
+        712
+      ],
+      "ground_truth": "U10",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_ting_bottom",
+        "hand_ting",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "bottom",
+      "sha256": "187C24E6AA2171154EFE305C6EA0910D0E2D6C9D7FADD2A37736074AE2B0548D",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-pointer-bottom-right-edge-u10.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/pointer-covered-stacked-l10.png",
+      "source_bbox_xyxy": [
+        896,
+        619,
+        972,
+        712
+      ],
+      "detected_slot_bbox_xyxy": [
+        891,
+        619,
+        972,
+        712
+      ],
+      "ground_truth": "U10",
+      "scene": "hand_right_edge",
+      "contexts": [
+        "hand_right_edge_bottom",
+        "hand_bottom",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "bottom",
+      "sha256": "732211CB486BCC34DBEA81F2DF023EA5F3FEDBFF59EE41BF6208DA115406A060",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-pointer-hand-bottom-u10.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/pointer-covered-stacked-l10.png",
+      "source_bbox_xyxy": [
+        902,
+        619,
+        984,
+        712
+      ],
+      "detected_slot_bbox_xyxy": [
+        902,
+        619,
+        984,
+        712
+      ],
+      "ground_truth": "U10",
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "9CA96112DFBFB73D4BFEC1F355AA2640BFF42C7E00057E5ABAD663F9E5485A14",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-response-cyan-u10.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/response-u10-cyan-border.png",
+      "source_bbox_xyxy": [
+        370,
+        185,
+        445,
+        275
+      ],
+      "ground_truth": "U10",
+      "contexts": [
+        "response",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "response",
+      "orientation": "left",
+      "sha256": "A3E59A563C1A0F11985B517BA543F6FA89AC7D7A38BB9225CA0C75C04A678549",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_10/verified-20260805-stage7-meld-right-u10.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785776220735/V1-5.png",
+      "source_bbox_xyxy": [
+        1096,
+        211,
+        1131,
+        246
+      ],
+      "ground_truth": "U10",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "287FB170CE25B45346114F22AC16A25F23625E0C0A6E4F4E5CD87C0D4046F519",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_2/V1-5.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U2",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "F6EA8C55AD76E4C72C0E0313FC739C35132B6B3017E125BF982E9B098F028C94",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_2/curated-20260714-v1-6-r1.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U2",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "2F51FEBA8110675592FED3333367091ECF4F5250E7A302C569DFD7005183A0C8",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_2/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U2",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "F088D0388C8AFE2C30EEF20DF0749543C3902AB33D06667A4C33BD22E34D0AA3",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_2/curated-20260714-v1-6-r15-short.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U2",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "37221000F3B8A8CE48A4CACEAF43414DB26B05AC17FC9294750F59FBE32523CC",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_2/curated-20260724-v1-5-meld-left-u2.png": {
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U2",
+      "scene": "public_meld",
+      "orientation": "left",
+      "sha256": "C31877882D9A63596CB8C7A78DE3A7D540BD94F7026AA7533322CD66B84BA7AB",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_2/curated-20260728-v1-5-r4-hand-top-u2.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "runtime/supervised_8_20260728_0125/live-history/frames/1785176268163/V1-5.png",
+      "source_bbox_xyxy": [
+        294,
+        540,
+        366,
+        618
+      ],
+      "ground_truth": "U2",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "BA9B2C6C0BDD77273FEB557BE13897B0DF8120429E8B9EC3EFC5211F606FB5D0",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_2/verified-20260805-batch10-meld-right-u2-r2.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785827993587/V1-5.png",
+      "source_bbox_xyxy": [
+        1132,
+        246,
+        1167,
+        281
+      ],
+      "ground_truth": "U2",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "1CC374EDBCC3BF35332D1023CB709CF521F0DABA46AB284C23FA890533C022BD",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_2/verified-20260805-batch10-meld-top-u2-r10.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785837611480/V1-5.png",
+      "source_bbox_xyxy": [
+        793,
+        110,
+        828,
+        145
+      ],
+      "ground_truth": "U2",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "2D3CB93C4222D582740F69FB6C88FD918F1568239D7DB89082E73942B230DA81",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_2/verified-20260805-stage7-meld-self-u2.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785776289805/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        523,
+        1022,
+        558
+      ],
+      "ground_truth": "U2",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "D121C6C0372855DBF46483AD756766A503487363397CFD1D182F32EEA3D74FD9",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_3/V1-5.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U3",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "462D372AA5723E3AB33DE5FEFFF3765B404D123E03BFD309A0DB7FCFED50DF16",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_3/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U3",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "8F765120D2E2CAB985B48DF7136143FBCB301A5A188031AE65605A889D3705F1",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_3/curated-20260714-v1-6-r15-short.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U3",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "88075F5973346F51ABACCC5FEDF1696912F8D98F12523F869AD72A297749909B",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_3/curated-20260724-v1-5-meld-left-u3.png": {
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U3",
+      "scene": "public_meld",
+      "orientation": "left",
+      "sha256": "ED720B24FFC8A04A65CB28CFCFAEA1DBE62C68B9958D5DA88FD2D24B1BC6ACC6",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_3/curated-20260724-v1-5-meld-right-u3.png": {
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U3",
+      "scene": "public_meld",
+      "orientation": "right",
+      "sha256": "2BBFA3466ACC86640675F7A7FE46139231A14DED739A26CB56C91A40F353128E",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_3/verified-20260805-stage7-meld-left-u3.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785776410735/V1-5.png",
+      "source_bbox_xyxy": [
+        182,
+        328,
+        217,
+        363
+      ],
+      "ground_truth": "U3",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "left",
+      "sha256": "2DFE6708E0418007CD094E756D6630322C2B4FE8B063BEC01E6B5DA406D24138",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_3/verified-20260805-stage7-meld-right-u3.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785775992584/V1-5.png",
+      "source_bbox_xyxy": [
+        1132,
+        211,
+        1167,
+        246
+      ],
+      "ground_truth": "U3",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "1C8038FBD180C733EBC73C4C4729D1BBF642380481D4FC34AB63E497E9261BF7",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_4/V1-5.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U4",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "61A0B5C69C7B2DBA3A26E68D46A08F426572DC9E1CC115A86488FDD93D0F88A8",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_4/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U4",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "7011D22A924BA8BEE64C7163C43CD6C0A8E35134E3DD3547235369B7DB3713B4",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_4/curated-20260714-v1-6-r15-short.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U4",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "A44F14988615383104872E0E7721BD37775B5E7F47040D75686C520CF30271B5",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_4/curated-20260724-v1-5-meld-right-u4.png": {
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U4",
+      "scene": "public_meld",
+      "orientation": "right",
+      "sha256": "3CA638C3AC0E112A92F990F1581007E3E4CF5A7C9CF109263F90FA770A37A28F",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_4/curated-20260724-v1-5-self-meld.png": {
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U4",
+      "scene": "public_meld",
+      "orientation": "self",
+      "sha256": "673A2AFF06F3A61456BF52DD93377035CDED3DA613F69FDA98BA4A6FCA49EE9A",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_4/verified-20260812-room243804-hand-top-u4-ting.png": {
+      "source_frame": "tests/cv_fixtures/20260812-discard-u4-ting-room243804/room243804-v1-4-discard-event951.png",
+      "source_bbox_xyxy": [
+        539,
+        540,
+        611,
+        618
+      ],
+      "ground_truth": "U4",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x575_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "87F3BEB21A9094EB7497BFD26685071421335048827AC599062262498C1E54BF",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_5/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U5",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "7D25B016C9291E27F4D31800EA36B51A4466B72863B57AA8C21940EBC1C88007",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_5/curated-20260714-v1-6-r10-top.png": {
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U5",
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "97B1CF9441BFCFEDC70F4E78C5DAA12060014D8F542BE24E6BF402BC9CBD012F",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_5/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U5",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "BED8F2CA13776C4D70453FDAEFF74E2F845AB799FE9497AA4544EBEE99BE61E6",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_5/curated-20260714-v1-6-r15-short.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U5",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "E83A20302B63A86DE6D4C2415DCA825D2AFCABA5341C0A4B744BB454C854B2F0",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_5/curated-20260724-v1-5-meld-right-u5.png": {
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U5",
+      "scene": "public_meld",
+      "orientation": "right",
+      "sha256": "745CE56C87CD6E8EA2EE414321EBB0597300194BEF3AA0842CAF7E56F15AD0EF",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_5/verified-20260805-batch10-meld-left-u5.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785825852743/V1-5.png",
+      "source_bbox_xyxy": [
+        182,
+        398,
+        217,
+        433
+      ],
+      "ground_truth": "U5",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_left",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "left",
+      "sha256": "6B7F94B48CAC449444AA4C1EE67D91DF055741085CED6347CAC997C93FFEC2D9",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_5/verified-20260805-stage7-meld-top-u5.png": {
+      "source_frame": "runtime/manual_stage7_20260804_000322/validation-history/frames/1785776344412/V1-5.png",
+      "source_bbox_xyxy": [
+        829,
+        40,
+        864,
+        75
+      ],
+      "ground_truth": "U5",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "A03D9ADB7F5AA59412D8D4E76DDDE37A8C6DBA479C8C72B90ED01C9186F644E4",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_6/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U6",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "8BB59EB4BC9CDDB74C00104CCD6E08DC68CA66C730C87F4E929CC1EB8876B8BF",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_6/curated-20260714-v1-6-r1.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U6",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "42140D7A8D6594352D5F99E5D5B85A2C290B7C64A528D934831FC14AA7EB8DEA",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_6/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U6",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "E66DD613963B6B0A2ED18452F222B06DA9FAFBBF1A75D0CC5B918860A75D1EF1",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_6/curated-20260727-v1-5-meld-self-u6.png": {
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "runtime/optimization_run_20260727/phase5/five_rooms/live-history/frames/1785164464729/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        488,
+        1022,
+        523
+      ],
+      "ground_truth": "U6",
+      "scene": "public_meld",
+      "orientation": "self",
+      "sha256": "9D87FE99D62A9C7B07E91829216FAF3DF043A100761FE4D2B82D638321C53C12",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_6/verified-20260805-batch10-meld-right-u6-r8.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785834639559/V1-5.png",
+      "source_bbox_xyxy": [
+        1096,
+        211,
+        1131,
+        246
+      ],
+      "ground_truth": "U6",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "3BB8FA12F221C82D1490E1ADF500A216BF4181BC93C8B9AFFEC871C0FDBE585F",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_6/verified-20260812-room377694-post-peng-top-u6.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-peng-top-u6-room377694/room377694-v1-6-post-peng-u6-event1317.png",
+      "source_bbox_xyxy": [
+        499,
+        540,
+        571,
+        618
+      ],
+      "ground_truth": "U6",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x535_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "132E258FAB8265307E8226FE27BB029484E128DA7D1DFEC449548DF2C6B0A7A9",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_6/verified-20260812-room982402-hand-top-u6-ting.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-chi-top-u6-ting-room982402/room982402-v1-6-discard-event2085.png",
+      "source_bbox_xyxy": [
+        539,
+        540,
+        611,
+        618
+      ],
+      "ground_truth": "U6",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "8317A7ACB5B4EA1876B33C4D2580E71C587A731CAA20E2C55C636D9324F1764B",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_7/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U7",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "B3538F00FE981C391C4EDCD9AD72DE1D6603409357210F2D33E081FB5285AAB5",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_7/curated-20260714-v1-6-r1.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U7",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "AA8FEE1082D304DCC28AE856AFA489AE3598C3FEA679D9AFC0DD8A39C128B4E1",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_7/curated-20260714-v1-6-r10-top.png": {
+      "contexts": [
+        "hand_top",
+        "hand_highlight_top",
+        "hand_highlight",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U7",
+      "scene": "hand_highlight",
+      "orientation": "top",
+      "sha256": "5942796617408C2A69499D301E644BC9A0EC2CEE03D9E1D81B6343C90C5586F6",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_7/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U7",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "A39ECE56D9DE56399285F0D98434AA2539D40DA84772FF9439E933D0161DEE92",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_7/verified-20260805-batch10-meld-self-u7-r7.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785834218875/V1-5.png",
+      "source_bbox_xyxy": [
+        987,
+        558,
+        1022,
+        593
+      ],
+      "ground_truth": "U7",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "42139706B4750756C3A52CE46A26FC73D105EE18C1832A796C161DF3B0AE2495",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_7/verified-20260805-post-peng-hand-ting-top-u7.png": {
+      "source_frame": "tests/cv_fixtures/20260731-recognition/cycle7-post-peng-hypothesis-invariant-v1-4-event239.png",
+      "source_bbox_xyxy": [
+        620,
+        540,
+        692,
+        618
+      ],
+      "ground_truth": "U7",
+      "contexts": [
+        "hand_ting_top",
+        "hand_ting",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "hand_ting",
+      "orientation": "top",
+      "sha256": "E322CFE6B324A156C73E9B5FA3FCC43DB73BB0C407CA7586E25B02A54D024B48",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_8/curated-20260714-v1-6-r1.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U8",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "F75E8CCC2A8B9F798E54A9F916DB9B35D94780F1B240939128773371F6EF7F1B",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_8/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U8",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "9BB07F3B530026A882B70D156DDB6903DB6A41F97451505655288B13812B465C",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_8/curated-20260723-v1-5-bottom.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U8",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "1FC0756B8887C3A7983D339B49992D130966113EBEE65C925E5C70BEEAD9045A",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_8/curated-20260723-v1-5-selected.png": {
+      "contexts": [
+        "hand_top",
+        "hand_selected_top",
+        "hand_selected",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U8",
+      "scene": "hand_selected",
+      "orientation": "top",
+      "sha256": "2E2552D2B87FA36DFA71759BE69D9DAA34B1104480C116A9B1DAFE3104787115",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_8/verified-20260805-batch10-meld-right-u8-r4.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785829796423/V1-5.png",
+      "source_bbox_xyxy": [
+        1132,
+        211,
+        1167,
+        246
+      ],
+      "ground_truth": "U8",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_right",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "right",
+      "sha256": "2878824EF24B331EC8ADD8591D39735293D1D0BC6E4C282BE1B2109C7F852AF5",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_8/verified-20260812-room925317-post-chi-top-u8-level1.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-chi-stacked-u8-room925317/room925317-v1-4-discard-event3996.png",
+      "source_bbox_xyxy": [
+        580,
+        540,
+        652,
+        618
+      ],
+      "ground_truth": "U8",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x616_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "D9FA088FE186965F64AAA0796727F0027756A713AC0B1BDC0B485D74EA95D723",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_8/verified-20260812-room925317-post-chi-top-u8-level2.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-chi-stacked-u8-room925317/room925317-v1-4-discard-event3996.png",
+      "source_bbox_xyxy": [
+        580,
+        461,
+        652,
+        539
+      ],
+      "ground_truth": "U8",
+      "scene": "hand",
+      "contexts": [
+        "hand_top_x616_level2",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "F9936728434C501997D233982E51B3784626A0465F6EBC10DEB16CCBC652A364",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_8/verified-20260812-room954373-post-chi-top-u8-level1.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-chi-stacked-u8-room954373/room954373-v1-6-discard-event2645.png",
+      "source_bbox_xyxy": [
+        621,
+        540,
+        693,
+        618
+      ],
+      "ground_truth": "U8",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x657_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "AB505AEF93A3E02F7009A4E720BF16B789A594A0C7791BF7A85421F2887F54CB",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_8/verified-20260812-room954373-post-chi-top-u8-level2.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-chi-stacked-u8-room954373/room954373-v1-6-discard-event2645.png",
+      "source_bbox_xyxy": [
+        621,
+        461,
+        693,
+        539
+      ],
+      "ground_truth": "U8",
+      "scene": "hand",
+      "contexts": [
+        "hand_top_x657_level2",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "9F6558B8EA200516A2ACEF1E3601E59F0067632B79285BA1458971667AA3D2DB",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_8/verified-20260813-room438325-post-chi-top-u8.png": {
+      "source_frame": "tests/cv_fixtures/20260813-post-chi-top-u8-room438325/room438325-v1-4-discard-event873.png",
+      "source_bbox_xyxy": [
+        661,
+        540,
+        733,
+        618
+      ],
+      "ground_truth": "U8",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x697_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "6CACAFE50BCA02E4020C31EC156C21274BA6C338322FFA11E1449F86E68D2518",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/V1-5.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U9",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "FD6E90E2DD57EAAFF0256DE886879D2B4157C50554B33E37CD0E02671BE8C8C1",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_9/V1-7.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U9",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "776F19C65BE057AFEDCC01BBB22327F53EFB328105C8CF182318081C78A12270",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_9/curated-20260714-v1-6-r1.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U9",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "7BD7550D44C73D108C54AFC3E93395036BA567F1BDED33ECF1E454F875526819",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_9/curated-20260714-v1-6-r10.png": {
+      "contexts": [
+        "hand_bottom",
+        "hand",
+        "glyph"
+      ],
+      "verified": false,
+      "ground_truth": "U9",
+      "scene": "hand",
+      "orientation": "bottom",
+      "sha256": "68A136097824DB3B6384E3D7B98B079155AB924F1E02FD10223811A98B06E75F",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "legacy_origin_incomplete"
+    },
+    "upper_9/verified-20260805-batch10-meld-self-u9-r2.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785827976162/V1-5.png",
+      "source_bbox_xyxy": [
+        1022,
+        593,
+        1057,
+        628
+      ],
+      "ground_truth": "U9",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_self",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "self",
+      "sha256": "A8B5D56F6B499B1972788E4949D700FE41536A6D8E7476041DE8553EB20EE966",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/verified-20260805-batch10-meld-top-u9-r8.png": {
+      "source_frame": "runtime/manual_observe_batch10_20260804_142620/validation-history/frames/1785835449296/V1-5.png",
+      "source_bbox_xyxy": [
+        793,
+        110,
+        828,
+        145
+      ],
+      "ground_truth": "U9",
+      "scene": "public_meld",
+      "contexts": [
+        "public_meld_top",
+        "public_meld",
+        "public_small",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "851BFEF19A7915BDBB3E1CF0F6ABD54E7A05FDC17DB58BB1E04DD804AA1ED4DB",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/verified-20260805-opening-guide-pointer-top-u9.png": {
+      "source_frame": "tests/cv_fixtures/20260731-recognition/cycle6-opening-guide-middle-stack-l4-v1-5.png",
+      "source_bbox_xyxy": [
+        815,
+        540,
+        887,
+        618
+      ],
+      "ground_truth": "U9",
+      "scene": "hand_pointer",
+      "contexts": [
+        "hand_pointer_top",
+        "hand_pointer",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "C4AB462EC0BDD2C5DC0EFCA8FDA024EF5DD6447ECF1AEFF3AF15D85B70753762",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/verified-20260805-round8-hand-top-u9.png": {
+      "source_frame": "tests/cv_fixtures/20260728-recognition/round8-tenpai-badge-stuck.png",
+      "source_bbox_xyxy": [
+        739,
+        540,
+        821,
+        618
+      ],
+      "ground_truth": "U9",
+      "contexts": [
+        "hand_top",
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "scene": "hand",
+      "orientation": "top",
+      "sha256": "79CFCAD37059FFA969073EC43F6B264B833185D2EF5109C0A9F31B6CC18D65A1",
+      "human_review_status": "approved_clean",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/verified-20260812-room177475-discard-top-u9.png": {
+      "source_frame": "tests/cv_fixtures/20260812-discard-top-u9-room177475/room177475-v1-5-discard-event223.png",
+      "source_bbox_xyxy": [
+        743,
+        540,
+        815,
+        618
+      ],
+      "ground_truth": "U9",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x779_level1_right_stack2",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "68949974EF1F21BD56B9E56381D963E7C3CB977C4D85F3B00127531F7CDC7293",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/verified-20260812-room204440-post-chi-top-u9.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-chi-top-u9-room204440/room204440-v1-7-discard-event4211.png",
+      "source_bbox_xyxy": [
+        620,
+        540,
+        692,
+        618
+      ],
+      "ground_truth": "U9",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x656_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "47C2F20DE868A1DA56FBF88B36555DE895247E3E9C8D595FE8CED392B6C935AB",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/verified-20260812-room243804-hand-top-u9.png": {
+      "source_frame": "tests/cv_fixtures/20260812-discard-u9-room243804/room243804-v1-4-discard-event888.png",
+      "source_bbox_xyxy": [
+        784,
+        540,
+        856,
+        618
+      ],
+      "ground_truth": "U9",
+      "scene": "hand",
+      "contexts": [
+        "hand_top_x820_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "B22D38DAB4A7B8683E329EE82A0D75C38DE8A7BAA2825332DFE072EC6E9AAF2E",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    },
+    "upper_9/verified-20260812-room806213-post-chi-top-u9.png": {
+      "source_frame": "tests/cv_fixtures/20260812-post-chi-top-u9-room806213/room806213-v1-7-post-chi-u9-event1302.png",
+      "source_bbox_xyxy": [
+        825,
+        540,
+        897,
+        618
+      ],
+      "ground_truth": "U9",
+      "scene": "hand_ting",
+      "contexts": [
+        "hand_top_x861_level1",
+        "glyph"
+      ],
+      "verified": true,
+      "orientation": "top",
+      "sha256": "4CE5BDCDE312EC16A75BC23D661EBB35E2EC38B03118666D0C98E53ACB7E499F",
+      "human_review_status": "approved_scene_limited",
+      "visual_reviewed_at": "2026-08-05",
+      "human_reviewer": "Codex visual inspection",
+      "provenance_status": "verified_source_crop"
+    }
+  },
+  "audit": {
+    "reviewed_at": "2026-08-05",
+    "human_reviewer": "Codex visual inspection",
+    "raw_images": 183,
+    "retained_images": 158,
+    "excluded_images": 25,
+    "verified_source_crops": 83,
+    "policy": "Only exact-context, human-reviewed, non-excluded samples are eligible."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "runtime/manual_observe_batch5_20260805_215504/incidents/frozen-20260805-220942/screens/V1-6.png",
+  "captured_at": "2026-08-05T22:09:42+08:00",
+  "room_code": "118072",
+  "device": "V1-6",
+  "context": "discard_guide_top_ting_badge_lower_ten",
+  "root_cause": "the listen badge occluded the top-right of an L10 hand tile, leaving L10 behind L7 and L2 with a 0.006 candidate margin",
+  "fixtures": {
+    "room118072-v1-6-top-ting-l10.png": {
+      "sha256": "1C18CA051D4C9AEB32C9763761E2E605920ACD449062CE105BE9E4E3F7CA908C",
+      "expected_runtime": {
+        "screen": "in_game",
+        "round": "4/8",
+        "actionable_discard_guide": true,
+        "closed_hand_slots": 12,
+        "self_meld_tiles": 3,
+        "visible_tile_total": 15,
+        "top_code_at_x738": "L10",
+        "unknown_count": 0
+      },
+      "human_review_status": "visually_confirmed"
+    }
+  }
+}

@@ -18,18 +18,65 @@ shanten 是启发式估算，**通过限制"对子作完整门子"次数 ≤ 理
 from __future__ import annotations
 
 from collections import Counter
+from functools import lru_cache
 
 from src.engine.components import (
     possible_components_at,
     possible_partials_at,
     subtract,
 )
-from src.engine.hand import Hand
-from src.engine.tiles import Tile
+from src.engine.hand import Hand, Meld
+from src.engine.tiles import ALL_KINDS, Tile
 from src.engine.win_check import can_win, is_tenpai
 
 
+SHANTEN_CACHE_SIZE = 131072
+DECOMPOSITION_CACHE_SIZE = 524288
+
+
+def _shanten_key(hand: Hand) -> tuple[tuple[int, ...], tuple[tuple[str, int], ...]]:
+    return (
+        tuple(int(hand.closed.get(tile, 0)) for tile in ALL_KINDS),
+        tuple(sorted((meld.type, meld.size) for meld in hand.melds)),
+    )
+
+
+@lru_cache(maxsize=SHANTEN_CACHE_SIZE)
+def _cached_shanten(
+    closed_counts: tuple[int, ...],
+    meld_shapes: tuple[tuple[str, int], ...],
+) -> int:
+    closed = Counter({
+        tile: count
+        for tile, count in zip(ALL_KINDS, closed_counts)
+        if count
+    })
+    dummy = ALL_KINDS[0]
+    melds = [
+        Meld(meld_type, (dummy,) * size)
+        for meld_type, size in meld_shapes
+    ]
+    return _compute_shanten(Hand(closed=closed, melds=melds))
+
+
 def shanten(hand: Hand) -> int:
+    return _cached_shanten(*_shanten_key(hand))
+
+
+def clear_shanten_cache() -> None:
+    _cached_shanten.cache_clear()
+    _cached_max_decomposition_counts.cache_clear()
+
+
+def shanten_cache_info():
+    return _cached_shanten.cache_info()
+
+
+def decomposition_cache_info():
+    return _cached_max_decomposition_counts.cache_info()
+
+
+def _compute_shanten(hand: Hand) -> int:
     if can_win(hand):
         return 0
     if is_tenpai(hand):
@@ -47,9 +94,9 @@ def shanten(hand: Hand) -> int:
     closed_4tile_groups = sum(1 for c in closed.values() if c >= 4)
     max_pair_as_full = meld_ti + closed_4tile_groups
 
-    cache: dict[tuple, tuple[int, int]] = {}
-    c, d = _max_decomposition(
-        closed, n_menzi_needed, max_pair_as_full, 0, cache,
+    counts = tuple(int(closed.get(tile, 0)) for tile in ALL_KINDS)
+    c, d = _cached_max_decomposition_counts(
+        counts, n_menzi_needed, max_pair_as_full, 0,
     )
 
     if c + d > n_menzi_needed:
@@ -58,6 +105,106 @@ def shanten(hand: Hand) -> int:
         d = 0
     dist = 2 * (n_menzi_needed - c - d) + d
     return max(dist, 1)
+
+
+def _decrement_counts(
+    counts: tuple[int, ...],
+    indices: tuple[int, ...],
+) -> tuple[int, ...]:
+    updated = list(counts)
+    for index in indices:
+        updated[index] -= 1
+    return tuple(updated)
+
+
+@lru_cache(maxsize=DECOMPOSITION_CACHE_SIZE)
+def _cached_max_decomposition_counts(
+    counts: tuple[int, ...],
+    n_needed: int,
+    max_pair_as_full: int,
+    pair_used: int,
+) -> tuple[int, int]:
+    """Return the best decomposition for an immutable 20-kind count state."""
+    if n_needed == 0 or not any(counts):
+        return (0, 0)
+
+    anchor = next(index for index, count in enumerate(counts) if count)
+    rank_index = anchor % 10
+    best = (0, 0)
+
+    if counts[anchor] >= 2 and pair_used < max_pair_as_full:
+        sub = _cached_max_decomposition_counts(
+            _decrement_counts(counts, (anchor, anchor)),
+            n_needed - 1,
+            max_pair_as_full,
+            pair_used + 1,
+        )
+        best = max(best, (sub[0] + 1, sub[1]))
+
+    components: list[tuple[int, ...]] = []
+    if counts[anchor] >= 3:
+        components.append((anchor,) * 3)
+    if counts[anchor] >= 4:
+        components.append((anchor,) * 4)
+    if (
+        rank_index <= 7
+        and counts[anchor + 1] >= 1
+        and counts[anchor + 2] >= 1
+    ):
+        components.append((anchor, anchor + 1, anchor + 2))
+    if (
+        rank_index == 1
+        and counts[anchor + 5] >= 1
+        and counts[anchor + 8] >= 1
+    ):
+        components.append((anchor, anchor + 5, anchor + 8))
+    if anchor < 10:
+        partner = anchor + 10
+        if counts[anchor] >= 2 and counts[partner] >= 1:
+            components.append((anchor, anchor, partner))
+        if counts[anchor] >= 1 and counts[partner] >= 2:
+            components.append((anchor, partner, partner))
+    for component in components:
+        sub = _cached_max_decomposition_counts(
+            _decrement_counts(counts, component),
+            n_needed - 1,
+            max_pair_as_full,
+            pair_used,
+        )
+        best = max(best, (sub[0] + 1, sub[1]))
+
+    partials: list[tuple[int, ...]] = []
+    if counts[anchor] >= 2:
+        partials.append((anchor, anchor))
+    if rank_index <= 8 and counts[anchor + 1] >= 1:
+        partials.append((anchor, anchor + 1))
+    if rank_index <= 7 and counts[anchor + 2] >= 1:
+        partials.append((anchor, anchor + 2))
+    if rank_index == 1:
+        if counts[anchor + 5] >= 1:
+            partials.append((anchor, anchor + 5))
+        if counts[anchor + 8] >= 1:
+            partials.append((anchor, anchor + 8))
+    if rank_index == 6 and counts[anchor + 3] >= 1:
+        partials.append((anchor, anchor + 3))
+    if anchor < 10 and counts[anchor + 10] >= 1:
+        partials.append((anchor, anchor + 10))
+    for partial in partials:
+        sub = _cached_max_decomposition_counts(
+            _decrement_counts(counts, partial),
+            n_needed - 1,
+            max_pair_as_full,
+            pair_used,
+        )
+        best = max(best, (sub[0], sub[1] + 1))
+
+    sub = _cached_max_decomposition_counts(
+        _decrement_counts(counts, (anchor,)),
+        n_needed,
+        max_pair_as_full,
+        pair_used,
+    )
+    return max(best, sub)
 
 
 def _max_decomposition(

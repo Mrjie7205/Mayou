@@ -1,0 +1,24 @@
+{
+  "room_code": "724508",
+  "device": "V1-5",
+  "controller_action_event_id": 50,
+  "context": "round_2_opening_discard_guide",
+  "root_cause": "a valid 15-tile hand used a 6-top/9-bottom layout, while the temporal recovery gate accepted only 5-top/10-bottom layouts",
+  "expected_runtime": {
+    "game_table": true,
+    "discard_guide": true,
+    "detected_count": 15,
+    "top_position_count": 6,
+    "bottom_position_count": 9,
+    "unknown_count": 1,
+    "safe_recovery": "temporal partial proof may select only a visible bottom tile"
+  },
+  "files": {
+    "room724508-v1-5-opening-guide-event50.png": {
+      "sha256": "929FC5EAC713FB92A8537FA33D2C0E8CBBA0BC50EB1ABB90C96CA9D1945714C4"
+    },
+    "validation-live-event50.json": {
+      "sha256": "AD809A6C1DA0623F572DC245716A07AE235722CEC3F691328560B3C6996A5503"
+    }
+  }
+}

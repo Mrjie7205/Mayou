@@ -1,0 +1,28 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T06:11:25+08:00",
+  "room_code": "243804",
+  "device": "V1-4",
+  "account": "Maxie",
+  "controller_epoch": "1916-1786467069606283000",
+  "action_event_id": 951,
+  "action": "discard",
+  "expected_code": "U4",
+  "expected_position_key": "top:575:1",
+  "source_bbox_xyxy": [539, 540, 611, 618],
+  "observed_before_fix": {
+    "code": "?",
+    "best_code": "U4",
+    "confidence": 0.6804,
+    "runner_up_code": "U6",
+    "runner_up_confidence": 0.6667,
+    "margin": 0.0137
+  },
+  "source_incident": "runtime/manual_drain_room243804_recovery_20260812_060157/incidents/frozen-20260812-061125",
+  "diagnostic_only": true,
+  "files": {
+    "room243804-v1-4-discard-event951.png": {
+      "sha256": "0A29EEEE86854EF9B88A2337F48428C3110A98633A19B83EAF7569C72FF928DA"
+    }
+  }
+}

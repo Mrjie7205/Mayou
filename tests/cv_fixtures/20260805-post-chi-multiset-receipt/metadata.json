@@ -1,0 +1,30 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-05T21:23:00+08:00",
+  "source_run": "runtime/manual_drain_room114015_20260805_211604",
+  "room_code": "114015",
+  "device": "V1-7",
+  "purpose": "Event-bound post-chi recovery when the pointer hides one raised top tile",
+  "fixtures": {
+    "room114015-v1-7-chi-offer-l8-event172.png": {
+      "sha256": "155D378DBCB47D60D17CAE3C9F7D5CE1C78C5D28B356903A7D681E28F0FF351D",
+      "expected": {
+        "action": "chi",
+        "offered_tile": "L8",
+        "support_tiles": ["U8", "U8"],
+        "trusted_closed_tiles": 14,
+        "planned_post_claim_discard": "L6"
+      }
+    },
+    "room114015-v1-7-post-chi-pointer-u4-event174.png": {
+      "sha256": "EF339DA0436445CBF6F2FB245358F79669B364EBB04C861FF6CB2312BE1E1DED",
+      "expected": {
+        "closed_tiles": 12,
+        "meld_tiles": 3,
+        "unknown_top_tiles": 1,
+        "multiset_inferred_tile": "U4",
+        "safe_discard": "L6"
+      }
+    }
+  }
+}

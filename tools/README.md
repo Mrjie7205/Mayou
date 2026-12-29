@@ -2,15 +2,21 @@
 
 > 辅助工具脚本，独立于主程序。
 
-## 计划中的工具
+## 当前实时工具
 
-| 工具 | Sprint | 用途 |
+| 工具 | 用途 |
 |---|---|---|
-| `region_picker.py` | S0 | 截屏 + 鼠标框选屏幕区域，生成平台配置 JSON |
-| `template_annotator.py` | S1 | 截图后让 Max 框 + 打标签，自动入模板库 |
-| `accuracy_eval.py` | S2 | 跑测试集，统计识别准确率 |
-| `replay_viewer.py` | S4 | 加载事件日志，回放任意中间状态 |
-| `weight_tuner.py` | S8 | 引擎权重交互式调参 |
+| `run_validation_bridge.py` | 最新目标帧识别、账本和策略桥接 |
+| `run_validation_panel.py` | 启动只读桥接与 Mayou 前端 |
+| `check_live_pipeline.py` | 检查视频、来源、账本、策略和前端版本 |
+| `analyze_validation_history.py` | 回放窗口与策略审计 |
+| `replay_perception.py` | 离线重跑识别 |
+| `validate_claim_replay.py` | 吃碰样本回归 |
+| `region_picker.py` | 生成或核对区域配置 |
+| `template_annotator.py` | 标注模板样本 |
+
+ADB 长连接采集、房间流程和测试控制脚本见 `tools/adb/`。正式策略只允许
+`production_single_view` 目标输入；四视角脚本输出仅用于开发审计。
 
 ## 设计原则
 

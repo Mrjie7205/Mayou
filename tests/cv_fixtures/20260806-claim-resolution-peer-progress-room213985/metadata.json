@@ -1,0 +1,27 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "runtime/manual_drain_room213985_recovery_20260806_000300/incidents/frozen-20260806-001533",
+  "captured_at": "2026-08-06T00:15:33+08:00",
+  "room_code": "213985",
+  "context": "target_chi_waiting_for_peer_response_resolution",
+  "root_cause": "the target chi was visually accepted, a peer submitted an event-bound pass before the 35 second progress deadline, and the target claim was ledger-confirmed six seconds after the supervisor froze",
+  "fixtures": {
+    "room213985-v1-5-chi-visual-confirmed.png": {
+      "sha256": "4040FEB40BE7162BDA82421387DDB973D9DFC89FABABBEDD88C4D543D835007F",
+      "device": "V1-5",
+      "execution_action": "chi",
+      "execution_code": "U1",
+      "controller_action_event_id": 513,
+      "visual_confirmed_at_epoch": 1785946491.6834178,
+      "ledger_confirmed_at": "2026-08-06T00:15:39+08:00"
+    },
+    "room213985-v1-6-peer-response.png": {
+      "sha256": "20700716E76253F1118FBF56987159A8D600C768F992CE491E4325A992469553",
+      "device": "V1-6",
+      "peer_action": "pass",
+      "peer_controller_event_id": 453,
+      "peer_executed_at_epoch": 1785946530.7583706
+    }
+  },
+  "human_review_status": "visually_confirmed"
+}

@@ -100,23 +100,56 @@ class WinScore:
         raise ValueError(f"未知特殊胡: {kind}")
 
 
-def estimate_win_kind(hand: Hand) -> str:
-    """根据手牌副露猜胡牌类型（粗略）：
-    - 含 ti 副露 → ti_hu
-    - 含 pao 副露 → pao_hu
-    - 含 wei 副露 → wei_hu
-    - 含 peng 副露 → peng_hu
-    - 否则 normal
+def estimate_win_kind(
+    hand: Hand,
+    winning_meld_type: str | None = None,
+) -> str:
+    """Return the win kind only when the winning transaction proves it.
 
-    实际游戏中 kind 由"胡的那张牌的来源"决定，本函数只给个保守估计，
-    用于蒙特卡洛模拟时计算期望积分。
+    Existing melds describe earlier actions, not how the final winning tile
+    completed the hand. Treating any old peng/wei/ti as the winning source
+    systematically inflates simulated EV, so an unbound simulation is scored
+    as a normal win. Live callers may pass the transaction-bound meld type
+    once the controller and ledger have confirmed it.
     """
-    types = {m.type for m in hand.melds}
-    if "ti" in types or "an_ti" in types:
+    del hand  # Kept in the API because callers already have the final hand.
+    normalized = (winning_meld_type or "").strip().lower()
+    mapping = {
+        "peng": "peng_hu",
+        "peng_hu": "peng_hu",
+        "wei": "wei_hu",
+        "kan": "wei_hu",
+        "wei_hu": "wei_hu",
+        "pao": "pao_hu",
+        "pao_hu": "pao_hu",
+        "ti": "ti_hu",
+        "an_ti": "ti_hu",
+        "ti_hu": "ti_hu",
+    }
+    return mapping.get(normalized, "normal")
+
+
+def infer_self_draw_win_kind(hand: Hand, winning_tile) -> str:
+    """Infer only transaction-visible self-draw upgrades.
+
+    The legacy estimator intentionally returns ``normal`` when the winning
+    transaction is not bound to the hand.  A simulated self draw does provide
+    one extra verified fact: the exact tile that arrived.  That is enough to
+    distinguish a pair completing a wei, a concealed triplet completing a ti,
+    or a known peng/wei upgrading on the fourth copy.  Unknown/covered meld
+    identities fail closed to ``normal``.
+    """
+    for meld in hand.melds:
+        if not meld.tiles or any(tile != winning_tile for tile in meld.tiles):
+            continue
+        if meld.type == "peng":
+            return "pao_hu"
+        if meld.type in {"wei", "an_ke"}:
+            return "ti_hu"
+
+    held = int(hand.closed.get(winning_tile, 0))
+    if held >= 3:
         return "ti_hu"
-    # pao 在副露里通常表现为 ti（坎升提）
-    if "wei" in types:
+    if held >= 2:
         return "wei_hu"
-    if "peng" in types:
-        return "peng_hu"
     return "normal"

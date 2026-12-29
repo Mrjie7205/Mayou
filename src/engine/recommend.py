@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import random
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Optional
 
 from src.engine.defense import (
@@ -40,6 +40,7 @@ LOSS_PENG_HU = 15         # 碰牌胡放炮
 LOSS_PAO_HU = 24          # 跑牌胡放炮
 LOSS_WU_FU = 120          # 五福放炮（极端）
 LOSS_BAOJING_DEFAULT = 60 # 报警家放炮的混合预期（五福或跑胡）
+LIVE_WAIT_BONUS = 0.5
 
 
 @dataclass
@@ -51,7 +52,120 @@ class Recommendation:
     ev_loss: float         # 放炮预期失分
     ev: float              # 净期望 = ev_my - ev_loss
     combined: float        # 兼容字段：归一化后的 0-1 分（供旧 UI 用）
+    wait_bonus: float = 0.0
+    raw_ev: float = 0.0
+    context_adjustment: float = 0.0
+    deal_in_risk: float = 0.0
+    threat_seat: str | None = None
     rank: int = 0
+
+
+@dataclass(frozen=True)
+class StrategyContext:
+    """Visible-information context used to tune attack/defense balance."""
+
+    phase: str
+    risk_mode: str
+    own_shanten: int
+    opponent_discard_count: int
+    opponent_meld_count: int
+    public_progress_count: int
+    baojing_seats: tuple[str, ...]
+    threat_seat: str | None
+    threat_level: float
+    attack_multiplier: float
+    loss_multiplier: float
+    score_position: str = "unknown"
+    source: str = "visible_information"
+    risk_reasons: tuple[str, ...] = ()
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+def derive_strategy_context(
+    hand: Hand,
+    opponents: dict[str, OpponentInfo],
+    *,
+    score_position: str | None = None,
+) -> StrategyContext:
+    """Derive a conservative mode without inventing hidden score facts."""
+    own_shanten = shanten(hand)
+    discard_count = sum(len(opp.discards) for opp in opponents.values())
+    meld_count = sum(len(opp.melds) for opp in opponents.values())
+    public_progress = discard_count + 3 * meld_count
+    if public_progress <= 18:
+        phase = "early"
+    elif public_progress <= 36:
+        phase = "middle"
+    else:
+        phase = "late"
+
+    baojing_seats = tuple(sorted(
+        seat for seat, opp in opponents.items() if opp.is_baojing
+    ))
+    seat_threats = {
+        seat: min(
+            1.0,
+            estimate_opp_win_prob_factor(opp)
+            * (1.0 if not opp.is_baojing else 1.25),
+        )
+        for seat, opp in opponents.items()
+    }
+    threat_seat = (
+        max(seat_threats, key=seat_threats.get) if seat_threats else None
+    )
+    threat_level = seat_threats.get(threat_seat, 0.0)
+
+    risk_reasons = []
+    if baojing_seats and own_shanten >= 1:
+        risk_mode = "defense"
+        risk_reasons.append("baojing_opponent")
+    elif phase == "late" and own_shanten >= 2:
+        risk_mode = "defense"
+        risk_reasons.append("late_and_two_plus_shanten")
+    elif own_shanten <= 1 and threat_level < 0.8:
+        risk_mode = "pressure"
+        risk_reasons.append("near_tenpai_without_extreme_threat")
+    else:
+        risk_mode = "balanced"
+        risk_reasons.append("no_extreme_visible_signal")
+
+    multipliers = {
+        "pressure": (1.08, 0.90),
+        "balanced": (1.0, 1.0),
+        "defense": (0.92, 1.22),
+    }
+    attack_multiplier, loss_multiplier = multipliers[risk_mode]
+    normalized_position = (
+        score_position
+        if score_position in {"leading", "middle", "trailing"}
+        else "unknown"
+    )
+    if normalized_position == "leading":
+        attack_multiplier *= 0.94
+        loss_multiplier *= 1.12
+        risk_reasons.append("score_leading")
+    elif normalized_position == "trailing":
+        attack_multiplier *= 1.06
+        loss_multiplier *= 0.94
+        risk_reasons.append("score_trailing")
+
+    return StrategyContext(
+        phase=phase,
+        risk_mode=risk_mode,
+        own_shanten=own_shanten,
+        opponent_discard_count=discard_count,
+        opponent_meld_count=meld_count,
+        public_progress_count=public_progress,
+        baojing_seats=baojing_seats,
+        threat_seat=threat_seat,
+        threat_level=round(threat_level, 4),
+        attack_multiplier=round(attack_multiplier, 4),
+        loss_multiplier=round(loss_multiplier, 4),
+        score_position=normalized_position,
+        risk_reasons=tuple(risk_reasons),
+    )
 
 
 def estimate_loss_per_seat(opp: OpponentInfo) -> float:
@@ -105,14 +219,30 @@ def recommend(
     opponents: dict[str, OpponentInfo],
     all_visible: Counter,
     *,
+    candidate_tiles: list[Tile] | None = None,
     simulations: int = DEFAULT_SIMULATIONS,
     rng: Optional[random.Random] = None,
+    context: StrategyContext | None = None,
+    value_aware: bool = False,
+    risk_aggregation: str = "max",
 ) -> list[Recommendation]:
+    if risk_aggregation not in {"max", "sum_capped"}:
+        raise ValueError(
+            f"unsupported risk aggregation: {risk_aggregation}"
+        )
     rng = rng or random.Random()
-    candidates = list(hand.closed.keys())
+    candidates = list(dict.fromkeys(candidate_tiles or hand.closed.keys()))
+    candidates = [tile for tile in candidates if hand.closed.get(tile, 0) > 0]
 
+    attack_kwargs = {
+        "candidate_tiles": candidates,
+        "simulations": simulations,
+        "rng": rng,
+    }
+    if value_aware:
+        attack_kwargs["value_aware"] = True
     attack_scores = evaluate_all_discards(
-        hand, all_visible, simulations=simulations, rng=rng
+        hand, all_visible, **attack_kwargs,
     )
     attack_by_tile = {a.tile: a for a in attack_scores}
 
@@ -120,6 +250,7 @@ def recommend(
     defense_by_tile = {d.tile: d for d in defense_scores}
 
     alpha, beta = determine_weights(hand, opponents)
+    context = context or derive_strategy_context(hand, opponents)
 
     # 预算每家的放炮失分档
     loss_by_seat = {
@@ -135,15 +266,41 @@ def recommend(
         # 我胡的期望（attack.expected_score 已经是 per_win × win_prob）
         ev_my = a.expected_score
 
-        # 放炮预期失分：对每家算 (1 - per_seat_safety) × per_seat_loss，取最大
+        # 放炮预期失分：对每家算 (1 - per_seat_safety) × per_seat_loss。
         ev_loss = 0.0
+        threat_seat = None
+        seat_threats = []
+        largest_seat_threat = -1.0
         for seat, opp_loss in loss_by_seat.items():
             seat_safety = d.per_seat.get(seat, 1.0)
             seat_threat = (1.0 - seat_safety) * opp_loss
-            if seat_threat > ev_loss:
-                ev_loss = seat_threat
+            seat_threats.append((seat, seat_threat, opp_loss))
+            if seat_threat > largest_seat_threat:
+                largest_seat_threat = seat_threat
+                threat_seat = seat
+        if risk_aggregation == "sum_capped" and seat_threats:
+            # A discard can feed more than one opponent.  Treat those visible
+            # risks as concurrent, while capping the result at the largest
+            # plausible single settlement so the model cannot triple-charge
+            # one physical discard.
+            ev_loss = min(
+                sum(threat for _seat, threat, _loss in seat_threats),
+                max(loss for _seat, _threat, loss in seat_threats),
+            )
+        elif seat_threats:
+            ev_loss = max(
+                threat for _seat, threat, _loss in seat_threats
+            )
 
-        ev = ev_my - ev_loss
+        wait_bonus = min(a.live_wait_count, 4) * LIVE_WAIT_BONUS
+        raw_ev = ev_my - ev_loss + wait_bonus
+        contextual_ev = (
+            ev_my * context.attack_multiplier
+            - ev_loss * context.loss_multiplier
+            + wait_bonus
+        )
+        context_adjustment = contextual_ev - raw_ev
+        ev = contextual_ev
 
         # 兼容字段：旧线性加权（UI 仍能读到，但不参与排序）
         combined = a.composite * alpha + d.safety * beta
@@ -151,7 +308,11 @@ def recommend(
         recs.append(Recommendation(
             tile=tile, attack=a, defense=d,
             ev_my=ev_my, ev_loss=ev_loss, ev=ev,
-            combined=combined,
+            combined=combined, wait_bonus=wait_bonus,
+            raw_ev=raw_ev,
+            context_adjustment=context_adjustment,
+            deal_in_risk=max(0.0, min(1.0, 1.0 - d.safety)),
+            threat_seat=threat_seat,
         ))
 
     # 按 EV 降序

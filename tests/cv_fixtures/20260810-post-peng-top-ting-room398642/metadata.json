@@ -1,0 +1,33 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-10T01:20:00+08:00",
+  "source_run": "runtime/manual_observe_batch20_20260809_233349",
+  "room_code": "398642",
+  "device": "V1-4",
+  "purpose": "Post-peng upper-eight identity recovery from an exact pre-claim receipt, an aligned lower duplicate, and a structurally confirmed peng group when the tenpai badge removes the tile from the raw top candidates",
+  "fixtures": {
+    "room398642-v1-4-peng-l10-event75.png": {
+      "sha256": "76876EFAD260ADBD7E7401C71270BF7FA881C1C65481475F85F8453571923BFB",
+      "expected": {
+        "action": "peng",
+        "offered_tile": "L10",
+        "consumed_tiles": ["L10", "L10"],
+        "trusted_closed_tiles": 11,
+        "prior_meld_tiles": 3,
+        "planned_post_claim_discard": "U8"
+      }
+    },
+    "room398642-v1-4-post-peng-top-ting-u8-event77.png": {
+      "sha256": "3787F2915A9DBC30A222ACEDF0BB94FE3C39822C4B76F231F24D215B04FFD994",
+      "expected": {
+        "closed_tiles": 9,
+        "meld_tiles": 6,
+        "meld_groups": 2,
+        "top_ting_tile": "U8",
+        "aligned_bottom_tile": "U8",
+        "current_strict_discard": "U9",
+        "strict_visible_total": 15
+      }
+    }
+  }
+}

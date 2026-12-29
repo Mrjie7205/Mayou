@@ -1,0 +1,125 @@
+{
+  "schema": "mayou.real-deal.v1",
+  "captured_at": "2026-07-14",
+  "room": "892053",
+  "source_dir": "runtime/calibration/autonomous-20260714",
+  "status": "completed_16_rounds",
+  "devices": {
+    "V1-4": "Maxie",
+    "V1-5": "MAX",
+    "V1-6": "Jensen",
+    "V1-7": "ZOE"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "result": {
+        "winner": "V1-6",
+        "kind": "ping_hu",
+        "score_delta": {
+          "V1-4": -8,
+          "V1-5": 4,
+          "V1-6": 24,
+          "V1-7": -20
+        }
+      },
+      "settlement_groups": {
+        "V1-5": [{"type": "pao", "tile": "U1"}],
+        "V1-6": [{"type": "pao", "tile": "U8"}],
+        "V1-7": [{"type": "kan", "tile": "L4"}],
+        "V1-4": [{"type": "kan", "tile": "U5"}]
+      },
+      "evidence_frame": "runtime/calibration/autonomous-20260714/samples/20260714-021851-V1-5-1783966728051.png"
+    },
+    {
+      "round": 2,
+      "result": {
+        "kind": "wall_exhausted",
+        "winner": null,
+        "score_delta": {
+          "V1-4": -4,
+          "V1-5": -4,
+          "V1-6": 4,
+          "V1-7": 4
+        },
+        "cumulative_score": {
+          "V1-4": -12,
+          "V1-5": 0,
+          "V1-6": 28,
+          "V1-7": -16
+        }
+      },
+      "settlement_group_counts": {
+        "V1-4": {"kan": 1},
+        "V1-5": {"kan": 1},
+        "V1-6": {"kan": 2},
+        "V1-7": {"kan": 2}
+      },
+      "evidence_frame": "runtime/calibration/autonomous-20260714/samples/20260714-024514-V1-4-1783968309753.png"
+    },
+    {
+      "round": 3,
+      "status": "completed_untranscribed",
+      "cross_view_confirmed_groups": {
+        "V1-5": [{"type": "kan", "tile": "L4"}],
+        "V1-7": [{"type": "kan", "tile": "U9"}]
+      },
+      "cross_view_rule": "A local face plus two backs that appears as three backs from opponents is a concealed kan; a public face plus two backs is a wei."
+    }
+  ],
+  "final_result": {
+    "ended_at": "2026-07-14 05:01:51",
+    "rounds_completed": 16,
+    "winner": "V1-6",
+    "winner_badge": "big_winner",
+    "scores": {
+      "V1-6": 67,
+      "V1-5": 8,
+      "V1-7": -12,
+      "V1-4": -63
+    },
+    "statistics": {
+      "V1-6": {"wins": 3, "dealer_wins": 1, "discard_losses": 0},
+      "V1-5": {"wins": 0, "dealer_wins": 0, "discard_losses": 0},
+      "V1-7": {"wins": 1, "dealer_wins": 0, "discard_losses": 0},
+      "V1-4": {"wins": 1, "dealer_wins": 0, "discard_losses": 0}
+    },
+    "evidence_frame": "runtime/calibration/autonomous-20260714/samples/20260714-050618-V1-4-1783976773976.png"
+  },
+  "stable_run": {
+    "since": "2026-07-14 04:42:09",
+    "sample_count": 712,
+    "balanced_samples_per_device": 178,
+    "valid_hand_frames": 135,
+    "average_hand_confidence": 0.8647,
+    "minimum_hand_confidence": 0.785,
+    "frames_below_0_80": 1,
+    "decision_count": 84,
+    "duplicate_discard_candidates": 0,
+    "final_score_frames": 6,
+    "report": "runtime/calibration/autonomous-20260714/report-final.json",
+    "postfix_replay": {
+      "frame": "runtime/calibration/autonomous-20260714/samples/20260714-045550-V1-6-1783976142128.png",
+      "detected_count": 10,
+      "average_hand_confidence": 0.984,
+      "horizontal_table_tile_rejected": true,
+      "note": "The only historical frame below 0.80 was replayed after the stacked-hand fix."
+    }
+  },
+  "confirmed_pile_ui": {
+    "group_orientation": "vertical columns to the right of each player",
+    "three_backs": "opponent concealed kan",
+    "one_face_two_backs_opponent_view": "public wei",
+    "one_face_two_backs_self_view": "kan_or_wei until event history or cross-view resolves it",
+    "three_faces": "peng",
+    "four_tile_upgrade": "ti_or_pao; face/back subtype calibration remains in progress",
+    "settlement_reveals_hidden_tiles": true
+  },
+  "strategy_implications": {
+    "completed_group_count": "feeds opponent shanten/threat estimation",
+    "known_wei_or_peng_tile": "maximum pao danger; avoid discarding at equal shanten",
+    "three_or_more_groups": "switch recommendation toward defense",
+    "three_peng_groups": "start five-fortune alarm watch",
+    "hidden_kan_identity": "do not add a guessed tile to all-visible state"
+  }
+}

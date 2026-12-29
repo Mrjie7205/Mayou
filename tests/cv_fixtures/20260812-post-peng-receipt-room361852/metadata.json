@@ -1,0 +1,29 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T02:07:25+08:00",
+  "room_code": "361852",
+  "device": "V1-7",
+  "account": "ZOE",
+  "controller_epoch": "1916-1786467069606283000",
+  "claim_event_id": 150,
+  "discard_event_id": 152,
+  "claim_action": "peng",
+  "claim_code": "L1",
+  "claim_support_tiles": ["L1", "L1"],
+  "pre_claim_hand_codes": [
+    "L1", "U3", "U4", "L4", "L7", "L7", "L1",
+    "U2", "L3", "U4", "U7", "L8", "L9", "L10"
+  ],
+  "expected_post_claim_hand_codes": [
+    "U3", "U4", "L4", "L7", "L7", "U2",
+    "L3", "U4", "U7", "L8", "L9", "L10"
+  ],
+  "planned_post_claim_discard": "L3",
+  "expected_unknown_identity": "U4",
+  "expected_unknown_position_key": "top:493:1",
+  "selected_position_key": "bottom:371",
+  "selected_visual_confidence": 0.6283,
+  "selected_visual_margin": 0.3078,
+  "source_incident": "runtime/manual_observe_batch20_20260812_020237/incidents/frozen-20260812-020725",
+  "diagnostic_only": true
+}

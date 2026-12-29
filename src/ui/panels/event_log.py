@@ -29,6 +29,8 @@ TYPE_DISPLAY = {
     "ti": "提",
     "pao": "跑",
     "chi": "吃",
+    "choose_chi_option": "选吃牌组合",
+    "choose_bi_option": "选比牌组合",
     "ren": "忍",
     "guo_zhang": "过张",
     "baojing": "五福报警",
@@ -68,6 +70,26 @@ class EventLogPanel(QGroupBox):
         self._list.clear()
         for ev in reversed(events[-self.max_items:]):
             self.append_event(ev)
+
+    def append_live_state(self, state: dict) -> None:
+        decision = state.get("decision", {})
+        status = decision.get("status", "unknown")
+        action = decision.get("action") or "-"
+        code = decision.get("code") or ""
+        sequence = state.get("bridge", {}).get("controller_sequence", "-")
+        text = f"[{sequence}] {status} | {action} {code}".rstrip()
+        if status == "needs_review":
+            text += f" | {decision.get('reason', '')}"
+        item = QListWidgetItem(text)
+        if status == "needs_review":
+            item.setForeground(QColor("#ffb74d"))
+        elif status == "terminal":
+            item.setForeground(QColor("#ef5350"))
+        elif status == "recommendation":
+            item.setForeground(QColor("#9ccc65"))
+        self._list.insertItem(0, item)
+        while self._list.count() > self.max_items:
+            self._list.takeItem(self._list.count() - 1)
 
     @staticmethod
     def _format(event: Event) -> str:

@@ -1,0 +1,30 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-06T12:45:29+08:00",
+  "source_run": "runtime/manual_observe_batch5_20260806_123629",
+  "room_code": "971921",
+  "device": "V1-7",
+  "purpose": "Post-peng upper-eight recognition under a top-right tenpai badge",
+  "fixtures": {
+    "room971921-v1-7-peng-u4-event422.png": {
+      "sha256": "1C1B647A16BF264ADA8999DE539897D0509029FC200BA9FAE6AB83E06FDEC0F0",
+      "expected": {
+        "action": "peng",
+        "offered_tile": "U4",
+        "consumed_tiles": ["U4", "U4"],
+        "trusted_closed_tiles": 11,
+        "planned_post_claim_discard": "U6"
+      }
+    },
+    "room971921-v1-7-post-peng-top-ting-u8-event424.png": {
+      "sha256": "459392FB2D4E000EC6C2D19CB7C3B77072F180FE669C3516D1BA73010922D945",
+      "expected": {
+        "closed_tiles": 9,
+        "meld_tiles": 6,
+        "top_ting_tile": "U8",
+        "safe_discard": "U6",
+        "strict_visible_total": 15
+      }
+    }
+  }
+}

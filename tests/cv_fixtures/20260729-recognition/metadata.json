@@ -1,0 +1,16 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "2026-07-29 live recognition regression",
+  "label_origin": "existing automated test contract; requires human visual confirmation",
+  "fixtures": {
+    "v1-5-final-round-sparse-reveal.png": {
+      "context": "round_reveal",
+      "expected_runtime": {
+        "round_reveal_confirm": true,
+        "submit_selected": false,
+        "screen": "round_reveal"
+      },
+      "human_review_status": "pending_user_confirmation"
+    }
+  }
+}

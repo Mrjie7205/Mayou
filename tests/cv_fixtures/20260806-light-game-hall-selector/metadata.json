@@ -1,0 +1,54 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-06T03:17:00+08:00",
+  "source_run": "runtime/manual_drain_room187731_recovery_20260806_024806",
+  "room_code": "187731",
+  "purpose": "Recognize the light-blue Crazy 8 Red Zhong hall picker without confusing adjacent navigation and settlement pages",
+  "fixtures": {
+    "light-game-hall-selector-v1-6.png": {
+      "sha256": "D8C0D12D4AAE602A9FA9B23FBBF89A61F36D5134D1F1526254CD44ED3EB15D0A",
+      "device": "V1-6",
+      "human_review_status": "visually_confirmed",
+      "expected": {
+        "game_selector_page": true,
+        "screen": "game_selector"
+      }
+    },
+    "light-game-hall-selector-v1-7.png": {
+      "sha256": "44AE70DC64A0BC628C66C48011F4F7CD0B32C9B498B7816DD3F1C5FF622CDFFB",
+      "device": "V1-7",
+      "human_review_status": "visually_confirmed",
+      "expected": {
+        "game_selector_page": true,
+        "screen": "game_selector"
+      }
+    },
+    "negative-room-settings-v1-4.png": {
+      "sha256": "DD26ABB773903BF90636A3194D72AF808124986948D0F6B328DE754C1C55483A",
+      "device": "V1-4",
+      "human_review_status": "visually_confirmed",
+      "expected": {
+        "game_selector_page": false,
+        "negative_control": "room_settings"
+      }
+    },
+    "negative-final-score-v1-5.png": {
+      "sha256": "64E474EE3FAEA14E6F2A9EBDAC65036C1260E1D9798199F90F4A1FBEE5AF5B5E",
+      "device": "V1-5",
+      "human_review_status": "visually_confirmed",
+      "expected": {
+        "game_selector_page": false,
+        "negative_control": "final_score"
+      }
+    },
+    "negative-lobby-v1-6.png": {
+      "sha256": "4528BE86482609668C1E7307E30A2CFEEF3E651734DAF7EDD9C84BD41016A850",
+      "device": "V1-6",
+      "human_review_status": "visually_confirmed",
+      "expected": {
+        "game_selector_page": false,
+        "negative_control": "lobby"
+      }
+    }
+  }
+}

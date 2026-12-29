@@ -1,0 +1,40 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T19:15:12+08:00",
+  "room_code": "925317",
+  "device": "V1-4",
+  "account": "Maxie",
+  "controller_epoch": "1916-1786467069606283000",
+  "discard_action_event_id": 3996,
+  "action": "discard_guide",
+  "expected_codes": ["U8", "U8"],
+  "expected_position_keys": ["top:616:1", "top:616:2"],
+  "source_bboxes_xyxy": [[580, 540, 652, 618], [580, 461, 652, 539]],
+  "ground_truth_basis": "post-chi stacked U8 identity matched to the SHA-backed room954373 ledger fixture and the complete 15-physical-slot hand",
+  "observed_before_fix": {
+    "top:616:1": {
+      "code": "?",
+      "best_code": "L1",
+      "confidence": 0.6152,
+      "runner_up_code": "L8",
+      "runner_up_confidence": 0.6079,
+      "margin": 0.0073
+    },
+    "top:616:2": {
+      "code": "L8",
+      "best_code": "L8",
+      "confidence": 0.978,
+      "runner_up_code": "L3",
+      "runner_up_confidence": 0.7995,
+      "margin": 0.1785
+    }
+  },
+  "source_incident": "runtime/manual_observe_batch20_20260812_172723/incidents/frozen-20260812-191515",
+  "diagnostic_only": true,
+  "files": {
+    "room925317-v1-4-discard-event3996.png": {
+      "source": "incident screens/V1-4.png",
+      "sha256": "9AEA7B4CCA0DC2F0BB3ACD7F2255AFD470E5145D64EDDC6F80725EE19E4F37A9"
+    }
+  }
+}

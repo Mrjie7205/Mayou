@@ -1,0 +1,36 @@
+{
+  "schema": "mayou.tile-template-manifest.v1",
+  "purpose": "Event-bound mixed U10/L10 opening-guide proof only; not loaded by the global hand recognizer.",
+  "template_overrides": {
+    "upper_10/curated-20260731-v1-5-opening-guide-u10.png": {
+      "contexts": [
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "tests/cv_fixtures/20260731-recognition/opening-guide-mixed-u10-l10-pointer.png",
+      "source_bbox_xyxy": [
+        895,
+        540,
+        967,
+        618
+      ],
+      "ground_truth": "U10"
+    },
+    "lower_10/curated-20260731-v1-5-opening-guide-l10.png": {
+      "contexts": [
+        "hand",
+        "glyph"
+      ],
+      "verified": true,
+      "source_frame": "tests/cv_fixtures/20260731-recognition/opening-guide-mixed-u10-l10-pointer.png",
+      "source_bbox_xyxy": [
+        891,
+        619,
+        972,
+        712
+      ],
+      "ground_truth": "L10"
+    }
+  }
+}

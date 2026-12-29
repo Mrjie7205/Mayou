@@ -1,0 +1,31 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-06T23:58:25+08:00",
+  "source_run": "runtime/manual_drain_room979115_recovery_20260806_234828",
+  "room_code": "979115",
+  "device": "V1-4",
+  "purpose": "Post-chi recovery of one tenpai-badge-obscured upper tile from an aligned high-confidence lower duplicate when the pre-claim hand receipt is only a lower bound",
+  "fixtures": {
+    "room979115-v1-4-chi-u6-event1240.png": {
+      "sha256": "21EED7231D229DB26FFB81676A62E24DE9FDB9989E293A3389AC1358D91D7855",
+      "expected": {
+        "action": "chi",
+        "offered_tile": "U6",
+        "consumed_tiles": ["L6", "U6"],
+        "planned_post_claim_discard": "U7",
+        "pre_claim_receipt_is_lower_bound": true
+      }
+    },
+    "room979115-v1-4-post-chi-aligned-top-ting-event1242.png": {
+      "sha256": "8168DE8EF1A8BEA9614AAFD987480BC200448A37D0AA8D2DDD8F268BA350BFAB",
+      "expected": {
+        "closed_tiles": 9,
+        "meld_tiles": 6,
+        "top_ting_tile": "U9",
+        "aligned_bottom_tile": "U9",
+        "safe_discard": "U7",
+        "strict_visible_total": 15
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "mayou.visual-review.v1",
+  "source_room": "348408",
+  "reviewed_at": "2026-07-14",
+  "review_method": "script recognition plus large-model visual inspection",
+  "revalidated_at": "2026-07-28",
+  "revalidation_method": "current recognizer replay plus large-model frame inspection",
+  "summary": {
+    "frames": 9,
+    "accepted_frames": 7,
+    "blocked_frames": 2,
+    "accepted_tiles": 89,
+    "accepted_tile_matches": 89,
+    "selective_tile_accuracy": 1.0,
+    "frame_coverage": 0.7778
+  },
+  "samples": [
+    {
+      "decision": "runtime/collections/auto_player/20260714-224332-V1-4-discard-decision.json",
+      "visual_status": "accepted",
+      "recognized_codes_match_visual": true,
+      "tile_count": 12,
+      "note": "complete 12 closed tiles plus one 3-tile fixed group"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-224723-V1-4-discard-decision.json",
+      "visual_status": "accepted",
+      "recognized_codes_match_visual": true,
+      "tile_count": 11,
+      "note": "complete 11 closed tiles plus one 4-tile fixed group"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-225003-V1-7-discard-decision.json",
+      "visual_status": "accepted",
+      "recognized_codes_match_visual": true,
+      "tile_count": 15,
+      "note": "unobscured full hand"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-225719-V1-6-discard-decision.json",
+      "visual_status": "blocked",
+      "recognized_codes_match_visual": null,
+      "tile_count": 15,
+      "note": "right-side animation and pointer leave one tile unknown"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-225833-V1-7-discard-decision.json",
+      "visual_status": "accepted",
+      "recognized_codes_match_visual": true,
+      "tile_count": 12,
+      "note": "complete 12 closed tiles plus one 3-tile fixed group"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-225854-V1-6-discard-decision.json",
+      "visual_status": "accepted",
+      "recognized_codes_match_visual": true,
+      "tile_count": 12,
+      "note": "current pointer-aware segmentation reads the complete 12-tile hand; all codes were visually reverified"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-230107-V1-4-discard-decision.json",
+      "visual_status": "accepted",
+      "recognized_codes_match_visual": true,
+      "tile_count": 12,
+      "note": "current pointer-aware segmentation recovers the obscured L10; all 12 closed tiles were visually reverified"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-230352-V1-5-discard-decision.json",
+      "visual_status": "accepted",
+      "recognized_codes_match_visual": true,
+      "tile_count": 15,
+      "note": "unobscured full hand"
+    },
+    {
+      "decision": "runtime/collections/auto_player/20260714-230651-V1-5-discard-decision.json",
+      "visual_status": "blocked",
+      "recognized_codes_match_visual": null,
+      "tile_count": 13,
+      "note": "vertical stack animation occludes the hand; visible total is 13"
+    }
+  ]
+}

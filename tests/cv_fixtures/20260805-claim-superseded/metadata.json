@@ -1,0 +1,29 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "runtime/manual_observe_batch5_20260805_190540/incidents/frozen-20260805-193316/screens/V1-5.png",
+  "captured_at": "2026-08-05T19:32:59+08:00",
+  "room_code": "114015",
+  "device": "V1-5",
+  "controller_epoch": "4756-1785928125370533000",
+  "context": "target_chi_superseded_by_peer_peng",
+  "execution": {
+    "target_action": "chi",
+    "target_code": "L8",
+    "target_action_event_id": 26,
+    "peer_device": "V1-7",
+    "peer_action": "peng",
+    "peer_claim_event_id": 30,
+    "peer_followup_action": "discard"
+  },
+  "fixtures": {
+    "room114015-v1-5-chi-l8-superseded.png": {
+      "sha256": "5E7C25DA66D071C751456B898418DA30E77DBE17239AF75E9CF0AE6210C373A4",
+      "expected_runtime": {
+        "target_claim_applied": false,
+        "target_hand_unchanged": true,
+        "ledger_self_claim_delta": 0
+      },
+      "human_review_status": "visually_confirmed"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T21:52:43+08:00",
+  "room_code": "635419",
+  "device": "V1-5",
+  "account": "MAX",
+  "room_manager_stage": "joining",
+  "expected_dialog": "exit_to_lobby",
+  "expected_action": "confirm-return-lobby",
+  "expected_point": [495, 550],
+  "ground_truth_basis": "the frame visibly shows the guarded exit confirmation with yellow Exit on the left and green Continue Playing on the right while the other three devices are in room 635419",
+  "observed_before_fix": {
+    "active_actions": [],
+    "room_manager_action": "restart-unknown-client",
+    "joining_age_seconds_at_freeze": 186
+  },
+  "source_incident": "runtime/manual_observe_batch20_20260812_212436/incidents/frozen-20260812-215243",
+  "diagnostic_only": true,
+  "files": {
+    "room635419-v1-5-exit-confirm.png": {
+      "source": "incident screens/V1-5.png",
+      "sha256": "3757C6073A6F18F234E8A0D0AAF5EDA73396E85A2B2638239D55D16338664E96",
+      "human_review_status": "confirmed"
+    }
+  }
+}

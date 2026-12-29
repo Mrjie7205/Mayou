@@ -18,19 +18,44 @@
 | [docs/03-state-machine.md](docs/03-state-machine.md) | 牌局状态机 | 改账本逻辑前 |
 | [docs/04-decision-engine.md](docs/04-decision-engine.md) | 决策引擎 | 改建议逻辑前 |
 | [docs/05-ui-spec.md](docs/05-ui-spec.md) | UI 规格 | 改界面前 |
+| [docs/13-continuous-ledger-architecture.md](docs/13-continuous-ledger-architecture.md) | 持续视频、单视角账本与故障语义 | 改实时链路前 |
 | [docs/07-zhuzhou-pengHu-rules.md](docs/07-zhuzhou-pengHu-rules.md) | 株洲碰胡规则（当前引擎依据） | 调引擎、对胡牌型时 |
 | [docs/06-zhuanzhuan-rules.md](docs/06-zhuanzhuan-rules.md) | 转转麻将规则（已 deprecated，参考存档） | 极少 |
 | [docs/decisions/](docs/decisions/) | 关键决策记录（ADR） | 回顾"为什么这么定"时 |
 
 ## 当前状态
 
-🟢 **Sprint -1 已完成**（2026-05-12）。Sprint 0 待开工。还没写任何代码。
+实时链路已完成一轮底层重构：
 
-已经定下：
-- 平台：红手指云手机 PC 客户端 + 闲逸棋牌（[ADR-001](docs/decisions/ADR-001-platform.md)）
-- 核心游戏：株洲碰胡（[ADR-002](docs/decisions/ADR-002-game-switch.md)）
+- ADB 长连接 H.264 视频采集，PyAV 增量解码
+- 正式模式只使用 Mayou 目标账号 `V1-5`；其他三台仅用于开发审计
+- `RoundLedger` 持久记录本局手牌、公开牌、未知槽和剩余牌上限
+- 识别、账本、策略和前端使用同一个 `state_revision`
+- 视频短断保留上一确认事实，但禁止不安全推荐
+- 自动测试脚本与推荐面板共用 `src/engine/action_policy.py`
 
-下一步：进入 Sprint 0 脚手架，见 [ROADMAP.md](ROADMAP.md)。
+开发房间的四个视角可以用来核对识别准确率，但不会进入正式记牌或策略输入。
+
+## 本地验证
+
+```powershell
+python -m pytest -q
+python tools/check_live_pipeline.py --root . --target V1-5
+```
+
+健康检查只有在控制器、识别桥接和账本都处于同一实时版本时返回 `healthy`。没有连接 ADB、
+视频帧陈旧、混入交叉视角或账本牌数冲突都会返回非零退出码。
+
+实时启动入口：
+
+```text
+start_controller.bat
+start_validation_bridge.bat
+start_validation_panel.bat
+```
+
+`auto_player.py` 和 `panel_follower.py` 不属于人工监督验证链路，除非明确进入自动出牌测试，
+否则必须保持停止。
 
 ## 项目惯例
 

@@ -5,9 +5,15 @@
     (1, 1, 3)：1 对 + 1 提 + 3 个 3 张
     (2, 2, 1)：2 对 + 2 提 + 1 个 3 张
 """
+import random
+from collections import Counter
+
 from src.engine.hand import Hand, Meld
 from src.engine.tiles import Tile, parse_many
 from src.engine.win_check import (
+    _partition_counts,
+    _partition_into,
+    _partition_into_reference,
     can_win,
     check_shuang_long,
     check_xiao_qi_dui,
@@ -19,6 +25,31 @@ from src.engine.win_check import (
 
 def hand_from(codes, melds=None):
     return Hand.from_tiles(parse_many(codes), melds or [])
+
+
+def test_tuple_partition_matches_reference_on_random_states():
+    rng = random.Random(20260727)
+    kinds = [
+        Tile(case, num)
+        for case in ("L", "U")
+        for num in range(1, 11)
+    ]
+    _partition_counts.cache_clear()
+
+    for _ in range(500):
+        tiles = Counter(rng.choices(kinds, k=rng.randint(0, 15)))
+        tiles = Counter({
+            tile: min(count, 4) for tile, count in tiles.items()
+        })
+        n_pair = rng.randint(0, 2)
+        n_ti = rng.randint(0, 2)
+        n_three = rng.randint(0, 5)
+
+        assert _partition_into(
+            tiles, n_pair, n_ti, n_three,
+        ) == _partition_into_reference(
+            tiles, n_pair, n_ti, n_three,
+        )
 
 
 # ===== (k=0, m=0, j=5)：5 个 3 张组件，无对无提 =====

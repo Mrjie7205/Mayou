@@ -1,0 +1,41 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-07T03:10:00+08:00",
+  "source_run": "runtime/manual_observe_batch5_20260807_025546",
+  "source_incident": "runtime/manual_observe_batch5_20260807_025546/incidents/frozen-20260807-030615",
+  "room_code": "920597",
+  "device": "V1-4",
+  "purpose": "Post-chi recovery of one tenpai-badge-obscured upper U4 from an aligned lower U4 under an exact SHA-backed multiset receipt when the discard-guide hand visually occludes the new claim column",
+  "fixtures": {
+    "room920597-v1-4-chi-l1-event2110.png": {
+      "sha256": "048D88304A1BB88294A72C4C22BC4289707B22BCFC811E67A9E6D1DB8500CA76",
+      "expected": {
+        "action": "chi",
+        "offered_tile": "L1",
+        "consumed_tiles": ["L1", "U1"],
+        "trusted_closed_tiles": 14,
+        "planned_post_claim_discard": "U4",
+        "pre_claim_receipt_is_exact": true
+      }
+    },
+    "room920597-v1-4-post-chi-guide-top-ting-event2112.png": {
+      "sha256": "0CC39CD518E42EADBD6C4C0D151489C3224A9243921FF332440B27DA5A1BFF1F",
+      "expected": {
+        "closed_tiles": 12,
+        "logical_meld_tiles": 3,
+        "top_ting_tile": "U4",
+        "top_candidate_confidence": 0.6765,
+        "top_candidate_margin": 0.0149,
+        "tenpai_badge_ratio": 0.3867,
+        "aligned_bottom_tile": "U4",
+        "aligned_bottom_confidence": 0.8317,
+        "current_strict_discard": "U6",
+        "current_strict_discard_confidence": 0.8551,
+        "strict_visible_total": 15,
+        "receipt_multiset_gap": 0,
+        "claim_column_type_hint": "quad_unknown",
+        "claim_column_occluded_by_discard_guide": true
+      }
+    }
+  }
+}

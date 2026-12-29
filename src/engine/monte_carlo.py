@@ -12,16 +12,22 @@ from __future__ import annotations
 import random
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 
 from src.engine.hand import Hand
 from src.engine.score import (
     SOURCE_SELF_DRAW,
     WinScore,
     estimate_win_kind,
+    infer_self_draw_win_kind,
 )
 from src.engine.shanten import shanten
 from src.engine.tiles import ALL_KINDS, DECK_COUNT_PER_KIND, Tile
 from src.engine.win_check import can_win, waiting_tiles
+
+
+_TILE_INDEX = {tile: index for index, tile in enumerate(ALL_KINDS)}
+_FAST_DISCARD_CACHE_SIZE = 65536
 
 
 DEFAULT_SIMULATIONS = 300  # MVP；Sprint 8 调到 1000+
@@ -34,6 +40,9 @@ class AttackScore:
     win_prob: float
     expected_score: float
     shanten_after: int
+    live_wait_count: int = 0
+    live_wait_kinds: int = 0
+    waits: tuple[Tile, ...] = ()
 
     @property
     def composite(self) -> float:
@@ -64,11 +73,18 @@ def remaining_tile_pool(
 def _draw_random(pool: Counter, rng: random.Random) -> Tile | None:
     if not pool:
         return None
-    tiles = list(pool.elements())
-    return rng.choice(tiles)
+    # Counter.elements() allocated a full 60+ item list on every simulated
+    # draw. A cumulative ticket is distribution- and RNG-equivalent to
+    # random.choice(list(pool.elements())) while avoiding that allocation.
+    ticket = rng.randrange(sum(pool.values()))
+    for tile, count in pool.items():
+        if ticket < count:
+            return tile
+        ticket -= count
+    return None
 
 
-def _fast_eval_discard(
+def _fast_eval_discard_reference(
     hand_closed: Counter,
     rng: random.Random,
     *,
@@ -131,6 +147,85 @@ def _fast_eval_discard(
     return rng.choice(top_k)
 
 
+@lru_cache(maxsize=_FAST_DISCARD_CACHE_SIZE)
+def _fast_discard_top_indices(
+    ordered_counts: tuple[tuple[int, int], ...],
+    forbidden_index: int | None,
+) -> tuple[int, ...]:
+    counts = [0] * len(ALL_KINDS)
+    for index, count in ordered_counts:
+        counts[index] = count
+    candidates = [
+        index for index, _count in ordered_counts
+        if index != forbidden_index
+    ]
+    if not candidates:
+        candidates = [index for index, _count in ordered_counts]
+    if not candidates:
+        return ()
+
+    def has_neighbor(index: int) -> bool:
+        rank_index = index % 10
+        if rank_index > 0 and counts[index - 1] > 0:
+            return True
+        if rank_index < 9 and counts[index + 1] > 0:
+            return True
+        if rank_index in (1, 6, 9):
+            base = index - rank_index
+            if any(
+                counts[base + partner] > 0
+                for partner in (1, 6, 9)
+                if partner != rank_index
+            ):
+                return True
+        if rank_index not in (1, 6, 9):
+            other_case = index + 10 if index < 10 else index - 10
+            if counts[other_case] > 0:
+                return True
+        return False
+
+    def discard_priority(index: int) -> float:
+        count = counts[index]
+        score = 0.0
+        if count == 1:
+            score += 2.0
+        if count >= 2:
+            score -= 3.0
+        if not has_neighbor(index) and count == 1:
+            score += 2.0
+        rank_index = index % 10
+        if rank_index in (0, 9):
+            score += 0.3
+        if rank_index in (1, 6, 9):
+            score -= 0.8
+        return score
+
+    ranked = sorted(candidates, key=discard_priority, reverse=True)
+    return tuple(ranked[: min(2, len(ranked))])
+
+
+def _fast_eval_discard(
+    hand_closed: Counter,
+    rng: random.Random,
+    *,
+    forbidden: Tile | None = None,
+) -> Tile | None:
+    ordered_counts = tuple(
+        (_TILE_INDEX[tile], int(count))
+        for tile, count in hand_closed.items()
+    )
+    forbidden_index = (
+        _TILE_INDEX[forbidden] if forbidden is not None else None
+    )
+    top_indices = _fast_discard_top_indices(
+        ordered_counts,
+        forbidden_index,
+    )
+    if not top_indices:
+        return None
+    return ALL_KINDS[rng.choice(top_indices)]
+
+
 def evaluate_attack(
     hand: Hand,
     discard_tile: Tile,
@@ -139,6 +234,7 @@ def evaluate_attack(
     simulations: int = DEFAULT_SIMULATIONS,
     lookahead: int = DEFAULT_LOOKAHEAD,
     rng: random.Random | None = None,
+    value_aware: bool = False,
 ) -> AttackScore:
     """打掉 discard_tile 后的进攻评估。"""
     rng = rng or random.Random()
@@ -154,9 +250,31 @@ def evaluate_attack(
         n_wait = sum(pool[w] for w in waits)
         n_total = sum(pool.values())
         win_prob = n_wait / n_total if n_total else 0.0
-        kind = estimate_win_kind(after_hand)
-        expected = WinScore.for_normal_win(kind, SOURCE_SELF_DRAW).total_received
-        return AttackScore(discard_tile, win_prob, expected * win_prob, sh)
+        if value_aware and n_total:
+            expected_score = sum(
+                pool[wait]
+                * WinScore.for_normal_win(
+                    infer_self_draw_win_kind(after_hand, wait),
+                    SOURCE_SELF_DRAW,
+                ).total_received
+                for wait in waits
+            ) / n_total
+        else:
+            kind = estimate_win_kind(after_hand)
+            expected = WinScore.for_normal_win(
+                kind, SOURCE_SELF_DRAW,
+            ).total_received
+            expected_score = expected * win_prob
+        live_waits = tuple(w for w in waits if pool.get(w, 0) > 0)
+        return AttackScore(
+            discard_tile,
+            win_prob,
+            expected_score,
+            sh,
+            live_wait_count=n_wait,
+            live_wait_kinds=len(live_waits),
+            waits=live_waits,
+        )
 
     # 多向听做轻量蒙特卡洛
     pool = remaining_tile_pool(after_hand, visible_tiles)
@@ -175,7 +293,10 @@ def evaluate_attack(
                 del sim_pool[drawn]
             if can_win(sim_hand, drawn):
                 wins += 1
-                kind = estimate_win_kind(sim_hand)
+                kind = (
+                    infer_self_draw_win_kind(sim_hand, drawn)
+                    if value_aware else estimate_win_kind(sim_hand)
+                )
                 total_score += WinScore.for_normal_win(
                     kind, SOURCE_SELF_DRAW
                 ).total_received
@@ -204,18 +325,31 @@ def evaluate_all_discards(
     hand: Hand,
     visible_tiles: Counter,
     *,
+    candidate_tiles: list[Tile] | None = None,
     simulations: int = DEFAULT_SIMULATIONS,
     rng: random.Random | None = None,
+    value_aware: bool = False,
 ) -> list[AttackScore]:
     """对手中每种可打牌跑一遍蒙特卡洛，返回排序后的列表。"""
     rng = rng or random.Random()
+    base_rng_state = rng.getstate()
     scores: list[AttackScore] = []
-    for tile in list(hand.closed.keys()):
-        scores.append(
-            evaluate_attack(
-                hand, tile, visible_tiles,
-                simulations=simulations, rng=rng,
-            )
-        )
+    candidates = candidate_tiles or list(hand.closed.keys())
+    for tile in dict.fromkeys(candidates):
+        if hand.closed.get(tile, 0) <= 0:
+            continue
+        # Compare every candidate against the same sampled worlds. This
+        # common-random-number design reduces pairwise Monte Carlo noise.
+        candidate_rng = random.Random()
+        candidate_rng.setstate(base_rng_state)
+        attack_kwargs = {
+            "simulations": simulations,
+            "rng": candidate_rng,
+        }
+        if value_aware:
+            attack_kwargs["value_aware"] = True
+        scores.append(evaluate_attack(
+            hand, tile, visible_tiles, **attack_kwargs,
+        ))
     scores.sort(key=lambda s: s.composite, reverse=True)
     return scores

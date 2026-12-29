@@ -1,0 +1,230 @@
+{
+  "schema": "mayou.cv-regression-fixture.v1",
+  "source": "20260731 optimization campaign incidents",
+  "fixtures": {
+    "opening-guide-top-hud-false-positive.png": {
+      "source_frame_id": "1785431468147",
+      "sha256": "33A7B789875EFEF81AEC58A12C93D3A7A045B112F07B38CA7D4CEFA3FD7D7279",
+      "ground_truth": {
+        "room_code": "789727",
+        "device": "V1-6",
+        "controller_action_event_id": 81,
+        "discard_guide": true,
+        "real_public_discards": 0,
+        "top_hud_false_positive_cells": 2
+      },
+      "purpose": "Allow only the exact low-neutral top HUD artifact through the event-bound opening-guide zero-public gate."
+    },
+    "stacked-bi-selector-shifted-close-button.png": {
+      "source_frame_id": "1785440229519",
+      "sha256": "3B01F8E854E0DC417DFCF9597A08AC5DFE4E42E4AAF8B1F2F1C5455D3669AA52",
+      "ground_truth": {
+        "room_code": "879727",
+        "device": "V1-7",
+        "controller_action_event_id": 245,
+        "lower_chi_selector_visible": true,
+        "upper_bi_selector_visible": true,
+        "correct_upper_option_point": [795, 150],
+        "legacy_close_button_green_pixels": 710,
+        "expanded_close_button_green_pixels": 1574
+      },
+      "purpose": "Detect the mandatory upper bi selector when its close button shifts right while retaining the upper option geometry gate."
+    },
+    "opening-guide-mixed-u10-l10-pointer.png": {
+      "source_frame_id": "1785446020950",
+      "sha256": "AB097B7AE4C5BD8BC95DDEC044D353C3E6781614881557A4CD476013DF62EDF4",
+      "ground_truth": {
+        "room_code": "746343",
+        "device": "V1-5",
+        "account": "MAX",
+        "controller_action_event_id": 81,
+        "discard_guide": true,
+        "top_position_key": "top:931:1",
+        "top_code": "U10",
+        "bottom_position_key": "bottom:891",
+        "bottom_code": "L10"
+      },
+      "purpose": "Prove the mixed formal-ten over simple-ten rightmost stack only inside the event-bound opening-guide recovery."
+    },
+    "cycle6-opening-guide-middle-stack-l4-v1-5.png": {
+      "source_frame_id": "1785472246667",
+      "sha256": "A36941F4DD201C0F1CF4D7B059019619FE8D9F42E2966EE2E5868B6C3BC2C4D2",
+      "ground_truth": {
+        "room_code": "354224",
+        "device": "V1-5",
+        "account": "MAX",
+        "controller_action_event_id": 298,
+        "discard_guide": true,
+        "detected_tile_count": 15,
+        "top_position_key": "top:529:1",
+        "top_code": "L4",
+        "bottom_position_key": "bottom:489",
+        "bottom_code": "L4",
+        "baseline_bottom_confidence": 0.3977,
+        "expected_bottom_confidence": 0.99
+      },
+      "purpose": "Recognize the clear V1-5 lower-four directly in a middle opening-guide stack without relaxing recovery, ledger, conservation, or action gates."
+    },
+    "cycle8-opening-guide-middle-stack-l4-v1-4-event422.png": {
+      "source_frame_id": "1785494538330",
+      "sha256": "F08C733FC25D4ED4B539800B34D032E6DDD2347E09731C095A68AC4390D0892F",
+      "ground_truth": {
+        "room_code": "268181",
+        "device": "V1-4",
+        "account": "Maxie",
+        "controller_action_event_id": 422,
+        "discard_guide": true,
+        "real_public_discards": 0,
+        "detected_tile_count": 15,
+        "top_position_key": "top:529:1",
+        "top_code": "L4",
+        "bottom_position_key": "bottom:489",
+        "bottom_best_code": "L4",
+        "bottom_identity_resolved": false,
+        "pointer_covered_top_position_key": "top:851:1",
+        "pointer_covered_top_best_code": "L6",
+        "pointer_covered_top_runner_up_code": "U9",
+        "pointer_covered_top_margin": 0.0083,
+        "pointer_covered_top_identity_resolved": false,
+        "expected_action": null,
+        "expected_status": "needs_review"
+      },
+      "purpose": "Fail closed even after 12 distinct event-bound frames because the aligned middle stack and a separate pointer-covered top tile leave two identities unresolved."
+    },
+    "cycle7-post-peng-hypothesis-invariant-v1-4-event239.png": {
+      "source_frame_id": "fresh-current-20260731-152519",
+      "sha256": "8EC879F72BCA02CEDDF64ACF40719A61224CC232BDC6D3A36B0B26F238B2D0FA",
+      "ground_truth": {
+        "room_code": "532049",
+        "device": "V1-4",
+        "account": "Maxie",
+        "controller_action_event_id": 239,
+        "prior_claim_action": "peng",
+        "prior_claim_code": "L4",
+        "visible_tile_total": 15,
+        "closed_tile_count": 6,
+        "meld_tile_count": 9,
+        "unknown_position_key": "top:656:1",
+        "unknown_color_class": "red",
+        "tested_hypotheses": ["L2", "U2", "L7", "U7", "L10", "U10"],
+        "expected_code": "U5",
+        "expected_point": [493, 665],
+        "unknown_identity_resolved": false
+      },
+      "purpose": "Recover only after 12 distinct event-bound post-peng frames prove that every color-compatible unknown identity selects the same independently high-confidence bottom tile."
+    },
+    "cycle4-proven-quad-turn-v1-4-event14.png": {
+      "source_frame_id": "1785453079331",
+      "sha256": "8DD221684BA4818FD65AC052351F2048795F9374C32DCEE317E438E709673B57",
+      "ground_truth": {
+        "room_code": "160467",
+        "device": "V1-4",
+        "controller_action_event_id": 14,
+        "visible_tile_total": 16,
+        "proven_visible_quad_count": 1,
+        "expected_code": "U3",
+        "expected_point": [534, 665]
+      },
+      "purpose": "Accept a complete 16-tile turn as strict only when one four-slot visible quad is proven."
+    },
+    "cycle4-proven-quad-turn-v1-4-event18.png": {
+      "source_frame_id": "1785453107921",
+      "sha256": "848B7D7ED231ECF4C46E6E14D5ECB216FD98C9A2C422366000A87D27996963AC",
+      "ground_truth": {
+        "room_code": "160467",
+        "device": "V1-4",
+        "controller_action_event_id": 18,
+        "visible_tile_total": 16,
+        "proven_visible_quad_count": 1,
+        "expected_code": "U9",
+        "expected_point": [656, 665]
+      },
+      "purpose": "Replay a second complete 16-tile turn without changing the selected discard or click point."
+    },
+    "cycle4-proven-quad-turn-v1-4-event51.png": {
+      "source_frame_id": "1785453386284",
+      "sha256": "5777E5D636D985AD5D16EF2C781D57623C1FB832127B539DD6B30B44D3F4CB82",
+      "ground_truth": {
+        "room_code": "160467",
+        "device": "V1-4",
+        "controller_action_event_id": 51,
+        "visible_tile_total": 16,
+        "proven_visible_quad_count": 1,
+        "expected_code": "U3",
+        "expected_point": [412, 665]
+      },
+      "purpose": "Cover a different discard position while preserving the strict clear-quad proof requirement."
+    },
+    "cycle4-proven-quad-turn-v1-6-event199.png": {
+      "source_frame_id": "1785455012550",
+      "sha256": "A9432C8251EE83DD9E7E59151E33607232CC7F3169E494FB37D20C8C53C874EC",
+      "ground_truth": {
+        "room_code": "523743",
+        "device": "V1-6",
+        "controller_action_event_id": 199,
+        "visible_tile_total": 16,
+        "proven_visible_quad_count": 1,
+        "expected_code": "L7",
+        "expected_point": [575, 665]
+      },
+      "purpose": "Verify the clear-quad rule on another device and tile family with unchanged action output."
+    },
+    "cycle5-pao-upgrade-prior-event346-v1-6.png": {
+      "source_frame_id": "1785467998261",
+      "sha256": "503213140D2A72D5CEAA1B016C581C5D796664256A5BA66CDA571169CB435BDB",
+      "ground_truth": {
+        "room_code": "171734",
+        "device": "V1-6",
+        "account": "Jensen",
+        "controller_action_event_id": 346,
+        "decision_mode": "strict",
+        "closed_tiles": ["L7", "U8", "U10"],
+        "discarded_code": "L7",
+        "discard_point": [494, 665],
+        "self_meld_visible_slots": [3, 3, 3, 3]
+      },
+      "purpose": "Freeze the exact strict receipt that proves the two retained hand identities before the later pao upgrade."
+    },
+    "cycle5-pao-upgrade-current-event348-v1-6.png": {
+      "source_frame_id": "1785468030142",
+      "sha256": "BB52CF0AD4113C01F26613950D6BE8063D1BDE40384685468DE2D578AC328715",
+      "ground_truth": {
+        "room_code": "171734",
+        "device": "V1-6",
+        "account": "Jensen",
+        "controller_action_event_id": 348,
+        "visible_tile_total": 15,
+        "closed_tile_count": 2,
+        "meld_tile_count": 13,
+        "proven_visible_quad_count": 1,
+        "retained_codes": ["U8", "U10"],
+        "expected_code": "U10",
+        "expected_safe_overlap_point": [636, 665]
+      },
+      "purpose": "Recover only through an event-bound strict receipt, exact retained best-code matches, a single proven three-to-four-slot pao transition, conservation, and prior/current click-box overlap."
+    },
+    "cycle9-post-third-chi-compact-three-v1-5-event238.png": {
+      "source_frame_id": "1785501191129",
+      "sha256": "EAC97F55BE85427AE8E5392C866ED10F35579534792F2FFAD14FA00E9195149D",
+      "ground_truth": {
+        "room_code": "959062",
+        "device": "V1-5",
+        "account": "MAX",
+        "controller_event_id": 685,
+        "controller_action_event_id": 238,
+        "prior_claim_action": "chi",
+        "prior_claim_code": "U6",
+        "ledger_confidence": 0.752,
+        "closed_tiles": ["L9", "U8", "U9"],
+        "visible_tile_total": 15,
+        "closed_tile_count": 3,
+        "meld_tile_count": 12,
+        "expected_code": "U8",
+        "expected_point": [524, 665],
+        "visual_confidence": 0.4331,
+        "required_distinct_frames": 5
+      },
+      "purpose": "Freeze the real compact post-third-chi frame; recovery remains limited to an exact accepted claim transaction, confidence-preserving ledger proof, five distinct stable frames, and full-strategy agreement."
+    }
+  }
+}

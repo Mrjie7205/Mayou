@@ -1,0 +1,74 @@
+{
+  "schema": "mayou.real-deal.v1",
+  "captured_at": "2026-07-13",
+  "room": "703485",
+  "source_dir": "runtime/autonomous/run-20260713-resume",
+  "devices": {
+    "V1-4": "Maxie",
+    "V1-5": "MAX",
+    "V1-6": "Jensen",
+    "V1-7": "ZOE"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "dealer": "V1-7",
+      "events": [
+        {"type": "discard", "seat": "V1-7", "tile": "L1"},
+        {"type": "chi", "seat": "V1-6", "tiles": ["L9", "L9", "U9"], "chi_type": "chi_jiao"},
+        {"type": "discard", "seat": "V1-6", "tile": "U8"},
+        {"type": "peng", "seat": "V1-4", "tile": "U8"},
+        {"type": "discard", "seat": "V1-4", "tile": "L8"},
+        {"type": "peng", "seat": "V1-5", "tile": "L8"},
+        {"type": "discard", "seat": "V1-5", "tile": "U2"},
+        {"type": "peng", "seat": "V1-7", "tile": "U2"},
+        {"type": "discard", "seat": "V1-7", "tile": "U10"},
+        {"type": "pao", "seat": "V1-5", "tile": "L8", "from": "peng", "observed_huxi_delta": 5},
+        {"type": "discard", "seat": "V1-5", "tile": "L6"},
+        {"type": "chi", "seat": "V1-4", "tiles": ["U4", "U5", "U6"], "choice_popup": true},
+        {"type": "discard", "seat": "V1-4", "tile": "U3"},
+        {"type": "hu", "seat": "V1-7", "tile": "U3", "kind": "ping_hu"}
+      ],
+      "result": {"winner": "V1-7", "winner_huxi": 19, "discarder": "V1-4", "discarder_score": -20},
+      "strategy_label": "U3 was a deal-in; defense underestimated a dealer with multiple exposed groups"
+    },
+    {
+      "round": 2,
+      "dealer": "V1-7",
+      "events": [
+        {"type": "discard", "seat": "V1-7", "tile": "L6"},
+        {"type": "chi", "seat": "V1-4", "tiles": ["L6", "L6", "U6"], "chi_type": "chi_jiao"},
+        {"type": "discard", "seat": "V1-4", "tile": "L1"},
+        {"type": "peng", "seat": "V1-5", "tile": "L1"},
+        {"type": "discard", "seat": "V1-5", "tile": "L6"},
+        {"type": "chi", "seat": "V1-7", "tiles": ["U7", "U8", "U9"], "client_auto_selected": true},
+        {"type": "discard", "seat": "V1-7", "tile": "L9"},
+        {"type": "peng", "seat": "V1-6", "tile": "L9"},
+        {"type": "discard", "seat": "V1-6", "tile": "L8"},
+        {"type": "chi", "seat": "V1-7", "tiles": ["L2", "U2", "U2"], "chi_type": "chi_jiao"},
+        {"type": "discard", "seat": "V1-7", "tile": "U6", "reason": "U7 was dead; preserve the remaining U9 wait"},
+        {"type": "chi", "seat": "V1-4", "tiles": ["U5", "U6", "U7"]},
+        {"type": "discard", "seat": "V1-4", "tile": "U5", "tenpai_after": ["L7", "U7"]},
+        {"type": "chi", "seat": "V1-6", "tiles": ["L5", "U5", "U5"], "chi_type": "chi_jiao"},
+        {"type": "discard", "seat": "V1-6", "tile": "L6", "reason": "previously passed and all four copies visible"},
+        {"type": "peng", "seat": "V1-5", "tile": "L4", "occluded_pair": true},
+        {"type": "discard", "seat": "V1-5", "tile": "L3", "tenpai_after": ["U5"]},
+        {"type": "peng", "seat": "V1-6", "tile": "L3"},
+        {"type": "discard", "seat": "V1-6", "tile": "U1"},
+        {"type": "pass", "seat": "V1-4", "tile": "L2", "available_chi": ["L2", "L7", "L10"], "reason": "preserve four live copies across L7/U7 waits"},
+        {"type": "hu", "seat": "V1-4", "tile": "L7", "kind": "ping_hu"}
+      ],
+      "result": {"winner": "V1-4", "winner_score": 6},
+      "strategy_label": "passing a scoring 2-7-10 chi preserved a wider tenpai and won"
+    }
+  ],
+  "confirmed_ui": {
+    "action_priority": ["hu", "pao_or_ti_or_wei", "peng", "chi", "pass"],
+    "action_bar_can_occlude_upper_hand_levels": true,
+    "chi_can_show_choice_popup": true,
+    "chi_can_be_client_auto_selected": true,
+    "tenpai_hint_is_available": true,
+    "discard_tenpai_corner_marker_is_available": true,
+    "peng_can_upgrade_to_pao_on_fourth_copy": true
+  }
+}

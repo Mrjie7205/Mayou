@@ -1,0 +1,41 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-10",
+  "room_code": "718258",
+  "device": "V1-5",
+  "context": "opening_guide_pointer_covers_right_top_stack_with_second_ambiguous_top_tile",
+  "purpose": "Permit only a temporally proven baseline discard from an unambiguous high-confidence visible bottom tile; both unresolved top identities remain unknown and click-ineligible.",
+  "files": {
+    "room718258-v1-5-opening-guide-event412.png": {
+      "sha256": "539d87ac2f6be45de70d7e15abb4476eb06b137321cf804a5359d786faa88cb3",
+      "expected": {
+        "discard_guide": true,
+        "physical_hand_slots": 15,
+        "unknown_hand_tiles": 2,
+        "unresolved_rows": ["top", "top"],
+        "visible_bottom_candidate_min_confidence": 0.75
+      }
+    },
+    "validation-live-event425.json": {
+      "sha256": "13c7665e02a1c9c1328814390eb8beae1fe160991ba2cf4db6788123a02a8d88",
+      "expected": {
+        "initial_status": "needs_review",
+        "initial_action": null,
+        "controller_action_event_id": 425,
+        "recovery_min_same_event_frames": 12,
+        "strict_strategy_ready": false,
+        "unknown_identity_metric_resolved": false
+      }
+    },
+    "validation-live-event425-later.json": {
+      "sha256": "b911c15097988840d9ac248c26167f4f158325d320fdcaff3d78895de05cb98bd",
+      "expected": {
+        "controller_action_event_id": 425,
+        "same_event_as_initial_state": true,
+        "pointer_unknown_shifted_from": "top:931:1",
+        "pointer_unknown_shifted_to": "bottom:891",
+        "persistent_non_pointer_unknown": "top:449:1"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-07T05:30:00+08:00",
+  "source_run": "runtime/manual_observe_batch5_20260807_050818",
+  "source_incident": "runtime/manual_observe_batch5_20260807_050818/incidents/frozen-20260807-052458",
+  "room_code": "770068",
+  "device": "V1-4",
+  "purpose": "Fourth-chi recovery of a three-tile closed hand where a tenpai badge and adjacent-cell segmentation obscure both ordered bottom tiles under an exact SHA-backed compact claim receipt",
+  "fixtures": {
+    "room770068-v1-4-chi-u4-event2687.png": {
+      "sha256": "5F3AD34F30A8A612E67A6B1BA8485D72BE06EA9EE456C810EDF700B4334DF533",
+      "expected": {
+        "action": "chi",
+        "offered_tile": "U4",
+        "consumed_tiles": ["L4", "U4"],
+        "trusted_closed_tiles": 5,
+        "prior_meld_tiles": 9,
+        "planned_post_claim_discard": "U10",
+        "pre_claim_receipt_is_exact": true
+      }
+    },
+    "room770068-v1-4-post-chi-four-meld-multi-ting-event2689.png": {
+      "sha256": "DB57B22F54BACE37576EBB041A29C91D33CA0C40821D1F57E43B882AFDF378B5",
+      "expected": {
+        "closed_tiles": 3,
+        "meld_tiles": 12,
+        "expected_top": ["L2"],
+        "expected_bottom": ["U2", "U10"],
+        "observed_top": [["L2", 0.748]],
+        "observed_bottom": [["?", 0.2112], ["?", 0.2426]],
+        "non_target_best_code": "U2",
+        "target_tenpai_badge_ratio": 0.4727,
+        "target_pointer_skin_ratio": 0.0452,
+        "safe_discard": "U10",
+        "event_gap": 2,
+        "self_meld_columns": 4
+      }
+    }
+  }
+}

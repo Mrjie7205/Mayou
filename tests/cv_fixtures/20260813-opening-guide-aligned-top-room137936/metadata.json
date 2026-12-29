@@ -1,0 +1,40 @@
+{
+  "room_code": "137936",
+  "device": "V1-6",
+  "controller_action_event_id": 1444,
+  "context": "round_3_opening_discard_guide",
+  "root_cause": "the opening guide moves through detached and upper-right overlap shapes; both must exclude obscured identities while allowing only an independent clear bottom tile",
+  "expected_runtime": {
+    "discard_guide": true,
+    "detected_count": 15,
+    "untrusted_positions_by_frame": {
+      "event1444": [
+        "top:851:1",
+        "bottom:891"
+      ],
+      "event1446_top_overlap": [
+        "top:851:1",
+        "top:931:1",
+        "bottom:891"
+      ]
+    },
+    "recovery_min_same_event_frames": 12,
+    "safe_recovery": "select only an independently proven visible bottom tile"
+  },
+  "thresholds": {
+    "global_confidence": 0.65,
+    "selected_tile_min_confidence": 0.75
+  },
+  "source_incidents": [
+    "runtime/manual_observe_batch20_20260813_030650/incidents/frozen-20260813-042938",
+    "runtime/manual_drain_room137936_recovery_20260813_045941/incidents/frozen-20260813-050117"
+  ],
+  "files": {
+    "room137936-v1-6-opening-guide-event1444.png": {
+      "sha256": "70325fcff12548ef0f94ee46b8d1dded558e80c31261dc0e6fd8a3af89fedb5f"
+    },
+    "room137936-v1-6-opening-guide-event1446-top-overlap.png": {
+      "sha256": "68b2337fd325092e9c179577e3936f9e5dc5c739d011136e2e5ac9ccc1ebf7b8"
+    }
+  }
+}

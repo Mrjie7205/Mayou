@@ -3,6 +3,12 @@
 > 输入完整局面，输出每张可打牌的打分。
 > 工作量约 20%，但开源可复用度最高。
 
+> **当前实现说明（2026-07）**：正式实时动作入口为
+> `src/engine/action_policy.py`，完整 EV 入口为 `src/engine/live_strategy.py`。
+> 两者只接受目标账号单视角识别与 `RoundLedger` 已确认公开信息。下面的评分字段是长期设计，
+> 未实现字段不能由前端伪造；实时门禁见
+> [13-continuous-ledger-architecture.md](13-continuous-ledger-architecture.md)。
+
 ## 输出格式
 
 引擎对当前局面，对**自己手牌中每张可打的牌**给出：

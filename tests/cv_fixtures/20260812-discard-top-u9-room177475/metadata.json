@@ -1,0 +1,31 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T23:26:44+08:00",
+  "room_code": "177475",
+  "device": "V1-5",
+  "account": "MAX",
+  "controller_epoch": "14448-1786546615560216000",
+  "action_event_id": 79,
+  "controller_event_id": 223,
+  "action": "discard_guide",
+  "expected_code": "U9",
+  "expected_position_key": "top:779:1",
+  "source_bbox_xyxy": [743, 540, 815, 618],
+  "ground_truth_basis": "the same round had two U9 tiles in repeated strict complete-hand readings; only L3 was discarded, and the independent bottom U9 remains clear in the frozen frame",
+  "observed_before_fix": {
+    "code": "?",
+    "best_code": "U9",
+    "confidence": 0.6104,
+    "runner_up_code": "L9",
+    "runner_up_confidence": 0.6101,
+    "margin": 0.0002
+  },
+  "source_incident": "runtime/manual_observe_batch20_20260812_231710/incidents/frozen-20260812-232644",
+  "diagnostic_only": true,
+  "files": {
+    "room177475-v1-5-discard-event223.png": {
+      "source": "incident screens/V1-5.png",
+      "sha256": "C0713B960748B0BE32C107C4A948ADE5C7889618FC7D0B566C5D0FD023BF0735"
+    }
+  }
+}

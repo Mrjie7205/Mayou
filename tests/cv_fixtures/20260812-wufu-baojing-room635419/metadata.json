@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-08-12T22:30:06+08:00",
+  "source_run": "runtime/manual_drain_room635419_recovery_20260812_221312",
+  "source_incident": "incidents/frozen-20260812-223007",
+  "room_code": "635419",
+  "device": "V1-7",
+  "round": "7/8",
+  "purpose": "Exact 五福报警 two-button modal regression fixture",
+  "fixtures": {
+    "room635419-v1-7-wufu-baojing.png": {
+      "sha256": "e5f151d18d28dee2de288a1116ed51d386d11d5f27ea46b3df4d1c691fe558a3",
+      "expected_action": "baojing_confirm",
+      "expected_command": "tapactioneventfast V1-7 baojing_confirm <event_id> 820 440"
+    }
+  }
+}

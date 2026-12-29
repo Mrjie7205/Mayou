@@ -1,0 +1,19 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-03 13:25:57",
+  "source": "long_run_3_20260803_124427 incident 20260803-132557-needs-ai-discard-stall",
+  "device": "V1-5",
+  "labels": {
+    "screen": "in_game",
+    "hand_count": 5,
+    "unknown_count": 0,
+    "selected_code": "L8",
+    "position_key": "bottom:656",
+    "confidence": 0.6371,
+    "runner_up_code": "L9",
+    "runner_up_confidence": 0.3668,
+    "margin": 0.2703,
+    "ambiguous": false
+  },
+  "notes": "Positive temporal-confirmation fixture. It must not lower the global confidence gate."
+}

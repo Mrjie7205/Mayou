@@ -1,0 +1,26 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "created_at": "2026-08-10T00:20:00+08:00",
+  "source_run": "runtime/manual_observe_batch20_20260809_233349",
+  "source_incident": "runtime/manual_observe_batch20_20260809_233349/incidents/frozen-20260809-235925",
+  "room_code": "398642",
+  "device": "V1-4",
+  "purpose": "Keep a baseline seat moving through the exact first-turn compact stack when the opening-guide hand sits outside the rightmost tile and one upper slot remains ambiguous, without inferring either unresolved tile or lowering global confidence gates",
+  "fixtures": {
+    "room398642-v1-4-opening-guide-event1.png": {
+      "sha256": "DE7D81F34AA21E967219E56893BE4148346DDC07466B44CCBEA3A8CEFA46B4E6",
+      "expected": {
+        "actionable_discard_guide": true,
+        "public_progress": false,
+        "physical_hand_slots": 15,
+        "ambiguous_top_position_key": "top:449:1",
+        "rightmost_low_confidence_position_key": "bottom:891",
+        "rightmost_pointer_skin_ratio_below_legacy_threshold": true,
+        "confirmation_frames": 12,
+        "unresolved_tiles_are_not_clickable": true,
+        "global_strategy_threshold_unchanged": 0.65
+      },
+      "human_review_status": "visually_confirmed"
+    }
+  }
+}

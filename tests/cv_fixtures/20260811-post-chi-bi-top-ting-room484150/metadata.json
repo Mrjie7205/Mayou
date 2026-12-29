@@ -1,0 +1,17 @@
+{
+  "schema": "mayou.cv-fixture-metadata.v1",
+  "context": "post_chi_mandatory_bi_top_ting_badge",
+  "root_cause": "the baseline claim journal retained only the first chi support pair and did not bind the following mandatory bi choice, so a stable badge-obscured upper U8 could not use the existing event-bound temporal recovery",
+  "source": "formal room 484150 diagnostic incident frozen-20260811-054333",
+  "files": {
+    "room484150-v1-7-post-chi-bi-top-ting-event1042.png": {
+      "device": "V1-7",
+      "room_code": "484150",
+      "action_event_id": 1042,
+      "expected_unknown_position": "top:575:1",
+      "expected_masked_identity": "U8",
+      "expected_selected_discard": "U8",
+      "required_distinct_frames": 3
+    }
+  }
+}

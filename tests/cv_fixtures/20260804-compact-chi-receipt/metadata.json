@@ -1,0 +1,38 @@
+{
+  "schema": "mayou.cv-fixture-set.v1",
+  "captured_at": "2026-08-04T09:20:20+08:00",
+  "run_dir": "runtime/manual_observe_batch2_20260804_090234",
+  "room_code": "814838",
+  "device": "V1-4",
+  "controller_epoch": "8304-1785774317360822900",
+  "claim_event_id": 225,
+  "discard_event_id": 227,
+  "claim": {
+    "action": "chi",
+    "offered_code": "L7",
+    "support_tiles": ["L7", "U7"],
+    "strict_hand_codes": ["L7", "U10", "U7", "U8", "L10"],
+    "planned_post_claim_discard": "U8"
+  },
+  "expected_post_claim_hand": {
+    "top": ["U10"],
+    "bottom": ["U8", "L10"]
+  },
+  "incident": {
+    "visual_hand_codes": ["U10", "U8", "?"],
+    "unknown_count": 1,
+    "minimum_confidence": 0.32,
+    "target_visual_confidence": 0.44,
+    "target_visual_margin": 0.0954,
+    "watchdog_incident": "runtime/watchdog/incidents/20260804-091210"
+  },
+  "files": {
+    "room814838-v1-4-chi-event225.png": "783FED9546075CC7BC8C4A36DF95DE03E068DDEC7C46BE93991986EC7FF75A1E",
+    "room814838-v1-4-discard-event227-frame-01.png": "7D0CE7A7FF570D9879AE7749FE6FAFFB7F6ABD88CBA3D45C2A13C7A26AB4EC8A",
+    "room814838-v1-4-discard-event227-frame-02.png": "899EAE19F923C40E720CAE5E2FD1C3A7BBDC108E9255CBE46F2BE1BA024ADBAB",
+    "room814838-v1-4-discard-event227-frame-03.png": "8EBF70D839B1E3DDC071955D0EB6D3EC48C033A16BC914BA22C8CB1DB0A663F5",
+    "room814838-v1-4-discard-event227-frame-04.png": "CCAA091B345E7F86882A8ED4B1997275F797F23FC69A01A223DE5CF242671DC1",
+    "room814838-v1-4-discard-event227-frame-05.png": "D4C13B220A5547B26DB88DAAECA04848FC234F3632D85EBE018B8F297B64D728",
+    "room814838-v1-4-discard-event227.png": "96762F0FE811436F1F3A088C81C8BAB61E7F4E7BEF847A601144D879EFEC6848"
+  }
+}

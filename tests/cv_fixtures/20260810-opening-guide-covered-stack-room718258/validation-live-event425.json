@@ -1,0 +1,2002 @@
+{
+  "schema": "mayou.validation-state.v1",
+  "created_at": "2026-08-10 02:30:30",
+  "target_device": "V1-5",
+  "provenance": {
+    "mode": "production_single_view",
+    "target_device": "V1-5",
+    "strategy_input_devices": [
+      "V1-5"
+    ],
+    "audit_only_devices": [
+      "V1-4",
+      "V1-6",
+      "V1-7"
+    ],
+    "strategy_eligible": true,
+    "controller_mode": "production_single_view"
+  },
+  "input": {
+    "frames": {
+      "V1-5": "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\runtime\\frames\\V1-5.1786300229025.png"
+    },
+    "frames_frozen": true,
+    "offered_code": null,
+    "source_mode": "production_single_view",
+    "controller_epoch": "11916-1786290015078430700",
+    "controller_sequence": 1786300230135,
+    "controller_event_id": 1226,
+    "target_action_event_id": 425,
+    "target_frame_id": 1786300229025,
+    "offered_code_source": null,
+    "display_frame": "C:\\Users\\liuyi\\Desktop\\AI Project\\Mayou\\Mayou\\runtime\\manual_observe_batch20_20260810_014022\\display\\V1-5.1786300229025.png",
+    "display_frame_fresh": true,
+    "display_frame_revision": "1786300229025"
+  },
+  "perception": {
+    "screen": "in_game",
+    "actions": {
+      "action_bar": false,
+      "chi_button": false,
+      "peng_button": false,
+      "hu_button": false,
+      "pass_button": false,
+      "confirm_button": false,
+      "center_popup_confirm": false,
+      "submit_selected": false,
+      "ready": false,
+      "discard_guide": true,
+      "system_settings": false,
+      "permission_dialog": false,
+      "round_settlement": false,
+      "final_score": false,
+      "welfare_popup": false,
+      "invite_popup": false,
+      "player_info_popup": false,
+      "lobby": false,
+      "room_number_input": false,
+      "create_room_success": false,
+      "dealing": false,
+      "round_reveal_confirm": false,
+      "claim_animation": false,
+      "beans_popup": false,
+      "game_table": true,
+      "room_released": false,
+      "update_prompt": false,
+      "login_page": false,
+      "android_home": false,
+      "permission_guidance": false,
+      "announcement_popup": false,
+      "promotion_popup": false,
+      "friend_room_page": false,
+      "game_selector_page": false,
+      "room_settings_page": false,
+      "pregame_room": false,
+      "room_not_found_popup": false,
+      "chi_choice_popup": false,
+      "bi_choice_popup": false
+    },
+    "chi_choice": {
+      "visible": false,
+      "option_count": 0,
+      "offered_code": null,
+      "options": []
+    },
+    "bi_choice": {
+      "visible": false,
+      "option_count": 0,
+      "offered_code": null,
+      "options": []
+    },
+    "response_offered_tile": {
+      "visible": false,
+      "code": null,
+      "confidence": 0.0,
+      "border_pixels": 0
+    },
+    "hand": {
+      "tiles": [
+        {
+          "code": "U1",
+          "confidence": 0.8713,
+          "runner_up_code": "L8",
+          "runner_up_confidence": 0.6821,
+          "margin": 0.1892,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:207:1"
+        },
+        {
+          "code": "L3",
+          "confidence": 0.9189,
+          "runner_up_code": "L5",
+          "runner_up_confidence": 0.814,
+          "margin": 0.105,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:368:1"
+        },
+        {
+          "code": "L10",
+          "confidence": 0.7808,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.7217,
+          "margin": 0.0591,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:931:2"
+        },
+        {
+          "code": "L1",
+          "confidence": 0.7643,
+          "runner_up_code": "L4",
+          "runner_up_confidence": 0.25,
+          "margin": 0.5143,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:167"
+        },
+        {
+          "code": "L2",
+          "confidence": 0.9059,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.4504,
+          "margin": 0.4555,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:247"
+        },
+        {
+          "code": "L3",
+          "confidence": 0.9122,
+          "runner_up_code": "L2",
+          "runner_up_confidence": 0.4409,
+          "margin": 0.4713,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:328"
+        },
+        {
+          "code": "U3",
+          "confidence": 0.666,
+          "runner_up_code": "U1",
+          "runner_up_confidence": 0.4494,
+          "margin": 0.2166,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:409"
+        },
+        {
+          "code": "U4",
+          "confidence": 0.812,
+          "runner_up_code": "U9",
+          "runner_up_confidence": 0.4128,
+          "margin": 0.3992,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:489"
+        },
+        {
+          "code": "L5",
+          "confidence": 0.938,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.4567,
+          "margin": 0.4813,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:569"
+        },
+        {
+          "code": "L6",
+          "confidence": 0.9669,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.5048,
+          "margin": 0.4621,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:650"
+        },
+        {
+          "code": "U8",
+          "confidence": 0.9588,
+          "runner_up_code": "U6",
+          "runner_up_confidence": 0.4184,
+          "margin": 0.5404,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:731"
+        },
+        {
+          "code": "L9",
+          "confidence": 0.9353,
+          "runner_up_code": "L8",
+          "runner_up_confidence": 0.4187,
+          "margin": 0.5166,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:811"
+        },
+        {
+          "code": "U10",
+          "confidence": 0.7028,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.3414,
+          "margin": 0.3614,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:891"
+        }
+      ],
+      "top": [
+        {
+          "code": "U1",
+          "confidence": 0.8713,
+          "runner_up_code": "L8",
+          "runner_up_confidence": 0.6821,
+          "margin": 0.1892,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:207:1"
+        },
+        {
+          "code": "L3",
+          "confidence": 0.9189,
+          "runner_up_code": "L5",
+          "runner_up_confidence": 0.814,
+          "margin": 0.105,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:368:1"
+        },
+        {
+          "code": "L10",
+          "confidence": 0.7808,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.7217,
+          "margin": 0.0591,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "top:931:2"
+        }
+      ],
+      "bottom": [
+        {
+          "code": "L1",
+          "confidence": 0.7643,
+          "runner_up_code": "L4",
+          "runner_up_confidence": 0.25,
+          "margin": 0.5143,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:167"
+        },
+        {
+          "code": "L2",
+          "confidence": 0.9059,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.4504,
+          "margin": 0.4555,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:247"
+        },
+        {
+          "code": "L3",
+          "confidence": 0.9122,
+          "runner_up_code": "L2",
+          "runner_up_confidence": 0.4409,
+          "margin": 0.4713,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:328"
+        },
+        {
+          "code": "U3",
+          "confidence": 0.666,
+          "runner_up_code": "U1",
+          "runner_up_confidence": 0.4494,
+          "margin": 0.2166,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:409"
+        },
+        {
+          "code": "U4",
+          "confidence": 0.812,
+          "runner_up_code": "U9",
+          "runner_up_confidence": 0.4128,
+          "margin": 0.3992,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:489"
+        },
+        {
+          "code": "L5",
+          "confidence": 0.938,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.4567,
+          "margin": 0.4813,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:569"
+        },
+        {
+          "code": "L6",
+          "confidence": 0.9669,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.5048,
+          "margin": 0.4621,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:650"
+        },
+        {
+          "code": "U8",
+          "confidence": 0.9588,
+          "runner_up_code": "U6",
+          "runner_up_confidence": 0.4184,
+          "margin": 0.5404,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:731"
+        },
+        {
+          "code": "L9",
+          "confidence": 0.9353,
+          "runner_up_code": "L8",
+          "runner_up_confidence": 0.4187,
+          "margin": 0.5166,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:811"
+        },
+        {
+          "code": "U10",
+          "confidence": 0.7028,
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.3414,
+          "margin": 0.3614,
+          "ambiguous": false,
+          "recognition_context": "hand",
+          "position_key": "bottom:891"
+        }
+      ],
+      "count": 15,
+      "recognized_count": 13,
+      "unknown_count": 2,
+      "count_is_lower_bound": true,
+      "positions": {
+        "top": [
+          {
+            "x": 171,
+            "y": 540,
+            "w": 72,
+            "h": 78,
+            "level": 1,
+            "position_key": "top:207:1",
+            "recognition": {
+              "code": "U1",
+              "best_code": "U1",
+              "confidence": 0.8713,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.6821,
+              "margin": 0.1892,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "U1",
+                  "confidence": 0.8713
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.6821
+                },
+                {
+                  "code": "L1",
+                  "confidence": 0.6814
+                }
+              ]
+            }
+          },
+          {
+            "x": 332,
+            "y": 540,
+            "w": 72,
+            "h": 78,
+            "level": 1,
+            "position_key": "top:368:1",
+            "recognition": {
+              "code": "L3",
+              "best_code": "L3",
+              "confidence": 0.9189,
+              "runner_up_code": "L5",
+              "runner_up_confidence": 0.814,
+              "margin": 0.105,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L3",
+                  "confidence": 0.9189
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.814
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.7534
+                }
+              ]
+            }
+          },
+          {
+            "x": 413,
+            "y": 540,
+            "w": 72,
+            "h": 78,
+            "level": 1,
+            "position_key": "top:449:1",
+            "recognition": {
+              "code": "?",
+              "best_code": "L3",
+              "confidence": 0.7212,
+              "runner_up_code": "U3",
+              "runner_up_confidence": 0.7119,
+              "margin": 0.0093,
+              "ambiguous": true,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L3",
+                  "confidence": 0.7212
+                },
+                {
+                  "code": "U3",
+                  "confidence": 0.7119
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.6816
+                }
+              ]
+            }
+          },
+          {
+            "x": 895,
+            "y": 540,
+            "w": 72,
+            "h": 78,
+            "level": 1,
+            "position_key": "top:931:1",
+            "recognition": {
+              "code": "?",
+              "best_code": "?",
+              "confidence": 0.0,
+              "runner_up_code": null,
+              "runner_up_confidence": 0.0,
+              "margin": 0.0,
+              "ambiguous": true,
+              "context": "hand",
+              "candidates": []
+            }
+          },
+          {
+            "x": 895,
+            "y": 461,
+            "w": 72,
+            "h": 78,
+            "level": 2,
+            "position_key": "top:931:2",
+            "recognition": {
+              "code": "L10",
+              "best_code": "L10",
+              "confidence": 0.7808,
+              "runner_up_code": "L7",
+              "runner_up_confidence": 0.7217,
+              "margin": 0.0591,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L10",
+                  "confidence": 0.7808
+                },
+                {
+                  "code": "L7",
+                  "confidence": 0.7217
+                },
+                {
+                  "code": "L2",
+                  "confidence": 0.6926
+                }
+              ]
+            }
+          }
+        ],
+        "bottom": [
+          {
+            "x": 167,
+            "y": 619,
+            "w": 80,
+            "h": 93,
+            "position_key": "bottom:167",
+            "recognition": {
+              "code": "L1",
+              "best_code": "L1",
+              "confidence": 0.7643,
+              "runner_up_code": "L4",
+              "runner_up_confidence": 0.25,
+              "margin": 0.5143,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L1",
+                  "confidence": 0.7643
+                },
+                {
+                  "code": "L4",
+                  "confidence": 0.25
+                },
+                {
+                  "code": "U2",
+                  "confidence": 0.2382
+                }
+              ]
+            }
+          },
+          {
+            "x": 247,
+            "y": 619,
+            "w": 81,
+            "h": 93,
+            "position_key": "bottom:247",
+            "recognition": {
+              "code": "L2",
+              "best_code": "L2",
+              "confidence": 0.9059,
+              "runner_up_code": "L7",
+              "runner_up_confidence": 0.4504,
+              "margin": 0.4555,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L2",
+                  "confidence": 0.9059
+                },
+                {
+                  "code": "L7",
+                  "confidence": 0.4504
+                },
+                {
+                  "code": "U7",
+                  "confidence": 0.421
+                }
+              ]
+            }
+          },
+          {
+            "x": 328,
+            "y": 619,
+            "w": 81,
+            "h": 93,
+            "position_key": "bottom:328",
+            "recognition": {
+              "code": "L3",
+              "best_code": "L3",
+              "confidence": 0.9122,
+              "runner_up_code": "L2",
+              "runner_up_confidence": 0.4409,
+              "margin": 0.4713,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L3",
+                  "confidence": 0.9122
+                },
+                {
+                  "code": "L2",
+                  "confidence": 0.4409
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.4271
+                }
+              ]
+            }
+          },
+          {
+            "x": 409,
+            "y": 619,
+            "w": 80,
+            "h": 93,
+            "position_key": "bottom:409",
+            "recognition": {
+              "code": "U3",
+              "best_code": "U3",
+              "confidence": 0.666,
+              "runner_up_code": "U1",
+              "runner_up_confidence": 0.4494,
+              "margin": 0.2166,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "U3",
+                  "confidence": 0.666
+                },
+                {
+                  "code": "U1",
+                  "confidence": 0.4494
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.392
+                }
+              ]
+            }
+          },
+          {
+            "x": 489,
+            "y": 619,
+            "w": 80,
+            "h": 93,
+            "position_key": "bottom:489",
+            "recognition": {
+              "code": "U4",
+              "best_code": "U4",
+              "confidence": 0.812,
+              "runner_up_code": "U9",
+              "runner_up_confidence": 0.4128,
+              "margin": 0.3992,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "U4",
+                  "confidence": 0.812
+                },
+                {
+                  "code": "U9",
+                  "confidence": 0.4128
+                },
+                {
+                  "code": "L4",
+                  "confidence": 0.404
+                }
+              ]
+            }
+          },
+          {
+            "x": 569,
+            "y": 619,
+            "w": 81,
+            "h": 93,
+            "position_key": "bottom:569",
+            "recognition": {
+              "code": "L5",
+              "best_code": "L5",
+              "confidence": 0.938,
+              "runner_up_code": "L7",
+              "runner_up_confidence": 0.4567,
+              "margin": 0.4813,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L5",
+                  "confidence": 0.938
+                },
+                {
+                  "code": "L7",
+                  "confidence": 0.4567
+                },
+                {
+                  "code": "U9",
+                  "confidence": 0.4538
+                }
+              ]
+            }
+          },
+          {
+            "x": 650,
+            "y": 619,
+            "w": 81,
+            "h": 93,
+            "position_key": "bottom:650",
+            "recognition": {
+              "code": "L6",
+              "best_code": "L6",
+              "confidence": 0.9669,
+              "runner_up_code": "L7",
+              "runner_up_confidence": 0.5048,
+              "margin": 0.4621,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L6",
+                  "confidence": 0.9669
+                },
+                {
+                  "code": "L7",
+                  "confidence": 0.5048
+                },
+                {
+                  "code": "L2",
+                  "confidence": 0.3782
+                }
+              ]
+            }
+          },
+          {
+            "x": 731,
+            "y": 619,
+            "w": 80,
+            "h": 93,
+            "position_key": "bottom:731",
+            "recognition": {
+              "code": "U8",
+              "best_code": "U8",
+              "confidence": 0.9588,
+              "runner_up_code": "U6",
+              "runner_up_confidence": 0.4184,
+              "margin": 0.5404,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "U8",
+                  "confidence": 0.9588
+                },
+                {
+                  "code": "U6",
+                  "confidence": 0.4184
+                },
+                {
+                  "code": "U10",
+                  "confidence": 0.4088
+                }
+              ]
+            }
+          },
+          {
+            "x": 811,
+            "y": 619,
+            "w": 80,
+            "h": 93,
+            "position_key": "bottom:811",
+            "recognition": {
+              "code": "L9",
+              "best_code": "L9",
+              "confidence": 0.9353,
+              "runner_up_code": "L8",
+              "runner_up_confidence": 0.4187,
+              "margin": 0.5166,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "L9",
+                  "confidence": 0.9353
+                },
+                {
+                  "code": "L8",
+                  "confidence": 0.4187
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.4076
+                }
+              ]
+            }
+          },
+          {
+            "x": 891,
+            "y": 619,
+            "w": 81,
+            "h": 93,
+            "position_key": "bottom:891",
+            "recognition": {
+              "code": "U10",
+              "best_code": "U10",
+              "confidence": 0.7028,
+              "runner_up_code": "L7",
+              "runner_up_confidence": 0.3414,
+              "margin": 0.3614,
+              "ambiguous": false,
+              "context": "hand",
+              "candidates": [
+                {
+                  "code": "U10",
+                  "confidence": 0.7028
+                },
+                {
+                  "code": "L7",
+                  "confidence": 0.3414
+                },
+                {
+                  "code": "L5",
+                  "confidence": 0.3319
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "row": "top",
+          "position_key": "top:207:1",
+          "code": "U1",
+          "confidence": 0.8713,
+          "best_code": "U1",
+          "runner_up_code": "L8",
+          "runner_up_confidence": 0.6821,
+          "margin": 0.1892,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "U1",
+              "confidence": 0.8713
+            },
+            {
+              "code": "L8",
+              "confidence": 0.6821
+            },
+            {
+              "code": "L1",
+              "confidence": 0.6814
+            }
+          ]
+        },
+        {
+          "row": "top",
+          "position_key": "top:368:1",
+          "code": "L3",
+          "confidence": 0.9189,
+          "best_code": "L3",
+          "runner_up_code": "L5",
+          "runner_up_confidence": 0.814,
+          "margin": 0.105,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L3",
+              "confidence": 0.9189
+            },
+            {
+              "code": "L5",
+              "confidence": 0.814
+            },
+            {
+              "code": "L8",
+              "confidence": 0.7534
+            }
+          ]
+        },
+        {
+          "row": "top",
+          "position_key": "top:449:1",
+          "code": "?",
+          "confidence": 0.7212,
+          "best_code": "L3",
+          "runner_up_code": "U3",
+          "runner_up_confidence": 0.7119,
+          "margin": 0.0093,
+          "ambiguous": true,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L3",
+              "confidence": 0.7212
+            },
+            {
+              "code": "U3",
+              "confidence": 0.7119
+            },
+            {
+              "code": "L5",
+              "confidence": 0.6816
+            }
+          ]
+        },
+        {
+          "row": "top",
+          "position_key": "top:931:1",
+          "code": "?",
+          "confidence": 0.0,
+          "best_code": "?",
+          "runner_up_code": null,
+          "runner_up_confidence": 0.0,
+          "margin": 0.0,
+          "ambiguous": true,
+          "context": "hand",
+          "candidates": []
+        },
+        {
+          "row": "top",
+          "position_key": "top:931:2",
+          "code": "L10",
+          "confidence": 0.7808,
+          "best_code": "L10",
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.7217,
+          "margin": 0.0591,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L10",
+              "confidence": 0.7808
+            },
+            {
+              "code": "L7",
+              "confidence": 0.7217
+            },
+            {
+              "code": "L2",
+              "confidence": 0.6926
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:167",
+          "code": "L1",
+          "confidence": 0.7643,
+          "best_code": "L1",
+          "runner_up_code": "L4",
+          "runner_up_confidence": 0.25,
+          "margin": 0.5143,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L1",
+              "confidence": 0.7643
+            },
+            {
+              "code": "L4",
+              "confidence": 0.25
+            },
+            {
+              "code": "U2",
+              "confidence": 0.2382
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:247",
+          "code": "L2",
+          "confidence": 0.9059,
+          "best_code": "L2",
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.4504,
+          "margin": 0.4555,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L2",
+              "confidence": 0.9059
+            },
+            {
+              "code": "L7",
+              "confidence": 0.4504
+            },
+            {
+              "code": "U7",
+              "confidence": 0.421
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:328",
+          "code": "L3",
+          "confidence": 0.9122,
+          "best_code": "L3",
+          "runner_up_code": "L2",
+          "runner_up_confidence": 0.4409,
+          "margin": 0.4713,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L3",
+              "confidence": 0.9122
+            },
+            {
+              "code": "L2",
+              "confidence": 0.4409
+            },
+            {
+              "code": "L5",
+              "confidence": 0.4271
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:409",
+          "code": "U3",
+          "confidence": 0.666,
+          "best_code": "U3",
+          "runner_up_code": "U1",
+          "runner_up_confidence": 0.4494,
+          "margin": 0.2166,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "U3",
+              "confidence": 0.666
+            },
+            {
+              "code": "U1",
+              "confidence": 0.4494
+            },
+            {
+              "code": "L5",
+              "confidence": 0.392
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:489",
+          "code": "U4",
+          "confidence": 0.812,
+          "best_code": "U4",
+          "runner_up_code": "U9",
+          "runner_up_confidence": 0.4128,
+          "margin": 0.3992,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "U4",
+              "confidence": 0.812
+            },
+            {
+              "code": "U9",
+              "confidence": 0.4128
+            },
+            {
+              "code": "L4",
+              "confidence": 0.404
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:569",
+          "code": "L5",
+          "confidence": 0.938,
+          "best_code": "L5",
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.4567,
+          "margin": 0.4813,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L5",
+              "confidence": 0.938
+            },
+            {
+              "code": "L7",
+              "confidence": 0.4567
+            },
+            {
+              "code": "U9",
+              "confidence": 0.4538
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:650",
+          "code": "L6",
+          "confidence": 0.9669,
+          "best_code": "L6",
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.5048,
+          "margin": 0.4621,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L6",
+              "confidence": 0.9669
+            },
+            {
+              "code": "L7",
+              "confidence": 0.5048
+            },
+            {
+              "code": "L2",
+              "confidence": 0.3782
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:731",
+          "code": "U8",
+          "confidence": 0.9588,
+          "best_code": "U8",
+          "runner_up_code": "U6",
+          "runner_up_confidence": 0.4184,
+          "margin": 0.5404,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "U8",
+              "confidence": 0.9588
+            },
+            {
+              "code": "U6",
+              "confidence": 0.4184
+            },
+            {
+              "code": "U10",
+              "confidence": 0.4088
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:811",
+          "code": "L9",
+          "confidence": 0.9353,
+          "best_code": "L9",
+          "runner_up_code": "L8",
+          "runner_up_confidence": 0.4187,
+          "margin": 0.5166,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "L9",
+              "confidence": 0.9353
+            },
+            {
+              "code": "L8",
+              "confidence": 0.4187
+            },
+            {
+              "code": "L5",
+              "confidence": 0.4076
+            }
+          ]
+        },
+        {
+          "row": "bottom",
+          "position_key": "bottom:891",
+          "code": "U10",
+          "confidence": 0.7028,
+          "best_code": "U10",
+          "runner_up_code": "L7",
+          "runner_up_confidence": 0.3414,
+          "margin": 0.3614,
+          "ambiguous": false,
+          "context": "hand",
+          "candidates": [
+            {
+              "code": "U10",
+              "confidence": 0.7028
+            },
+            {
+              "code": "L7",
+              "confidence": 0.3414
+            },
+            {
+              "code": "L5",
+              "confidence": 0.3319
+            }
+          ]
+        }
+      ]
+    },
+    "meld_pile_layouts": {
+      "self": {
+        "bbox": {
+          "x": 980,
+          "y": 490,
+          "w": 145,
+          "h": 140
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      },
+      "left": {
+        "bbox": {
+          "x": 140,
+          "y": 300,
+          "w": 110,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      },
+      "top": {
+        "bbox": {
+          "x": 790,
+          "y": 20,
+          "w": 145,
+          "h": 145
+        },
+        "column_count": 1,
+        "columns": [
+          {
+            "key": "810",
+            "group_axis": "x",
+            "x": 810,
+            "y": 74,
+            "visible_slots": 3,
+            "face_count": 0,
+            "back_count": 3,
+            "type_hint": "kan",
+            "same_tile_group": false,
+            "group_size": 3,
+            "visible_tiles": [],
+            "identity_candidates": [],
+            "identity_resolution": null,
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 810,
+                "y": 22,
+                "state": "empty",
+                "light_ratio": 0.0,
+                "edge_ratio": 0.0
+              },
+              {
+                "x": 810,
+                "y": 57,
+                "state": "back",
+                "light_ratio": 0.463,
+                "edge_ratio": 0.299
+              },
+              {
+                "x": 810,
+                "y": 92,
+                "state": "back",
+                "light_ratio": 0.455,
+                "edge_ratio": 0.295
+              },
+              {
+                "x": 810,
+                "y": 127,
+                "state": "back",
+                "light_ratio": 0.468,
+                "edge_ratio": 0.285
+              }
+            ]
+          }
+        ],
+        "tile_identity_pending": true
+      },
+      "right": {
+        "bbox": {
+          "x": 1040,
+          "y": 180,
+          "w": 130,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      }
+    },
+    "discard_piles": {
+      "self": {
+        "bbox": {
+          "x": 970,
+          "y": 640,
+          "w": 280,
+          "h": 80
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      },
+      "left": {
+        "bbox": {
+          "x": 45,
+          "y": 285,
+          "w": 80,
+          "h": 185
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      },
+      "top": {
+        "bbox": {
+          "x": 260,
+          "y": 0,
+          "w": 490,
+          "h": 75
+        },
+        "detected_count": 2,
+        "recognized_count": 0,
+        "unknown_count": 2,
+        "tiles": []
+      },
+      "right": {
+        "bbox": {
+          "x": 1225,
+          "y": 90,
+          "w": 45,
+          "h": 190
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      }
+    },
+    "strategy_signals": {
+      "opponent_group_counts": {
+        "left": 0,
+        "top": 1,
+        "right": 0
+      },
+      "max_opponent_group_count": 1,
+      "high_threat_seats": [],
+      "opponent_peng_counts": {
+        "left": 0,
+        "top": 0,
+        "right": 0
+      },
+      "baojing_watch_seats": [],
+      "pao_danger_tiles": [],
+      "visible_discard_counts": {},
+      "visible_meld_counts": {},
+      "visual_public_counts": {},
+      "physical_public_lower_bounds": {},
+      "visible_public_counts": {},
+      "overlap_ambiguities": [],
+      "public_groups": [
+        {
+          "key": "top:810",
+          "seat": "top",
+          "x": 810,
+          "y": 74,
+          "size": 3,
+          "type_hint": "kan",
+          "same_tile": false,
+          "identity": null,
+          "identity_source": null,
+          "identity_candidates": []
+        }
+      ],
+      "unknown_public_groups": [],
+      "recognized_discard_count": 0
+    },
+    "quality": {
+      "template_kinds": 20,
+      "hand_min_confidence": 0.666,
+      "hand_avg_confidence": 0.8564,
+      "hand_low_confidence": false,
+      "hand_recognition_coverage": 0.8667,
+      "hand_top_occluded": true,
+      "pending_regions": []
+    }
+  },
+  "multiview": {
+    "schema": "mayou.multiview.v1",
+    "device_order": [
+      "V1-4",
+      "V1-6",
+      "V1-7",
+      "V1-5"
+    ],
+    "players": {
+      "V1-5": {
+        "self_groups": []
+      }
+    },
+    "viewers": {
+      "V1-5": {
+        "seat_devices": {
+          "self": "V1-5",
+          "left": "V1-4",
+          "top": "V1-6",
+          "right": "V1-7"
+        },
+        "opponents": {
+          "left": {
+            "device": "V1-4",
+            "group_count": 0,
+            "groups": []
+          },
+          "top": {
+            "device": "V1-6",
+            "group_count": 1,
+            "groups": [
+              {
+                "index": 0,
+                "type_hint": "kan",
+                "visible_slots": 3,
+                "code": null,
+                "confidence": 0.0,
+                "identity_source": "unknown"
+              }
+            ]
+          },
+          "right": {
+            "device": "V1-7",
+            "group_count": 0,
+            "groups": []
+          }
+        },
+        "pao_danger_tiles": [],
+        "high_threat_seats": []
+      }
+    }
+  },
+  "decision": {
+    "action": null,
+    "point": null,
+    "code": null,
+    "confidence": 0.0,
+    "strategy_ready": false,
+    "status": "needs_review",
+    "trusted_codes": [],
+    "ranked_options": [],
+    "reason": "2 hand tile(s) are unknown; minimum tile confidence 0.00 is below 0.65",
+    "hand_codes": [
+      "U1",
+      "L3",
+      "L10",
+      "?",
+      "?",
+      "L1",
+      "L2",
+      "L3",
+      "U3",
+      "U4",
+      "L5",
+      "L6",
+      "U8",
+      "L9",
+      "U10"
+    ],
+    "detected_count": 15,
+    "unknown_count": 2,
+    "hand_quality": {
+      "strategy_ready": false,
+      "visible_total": 15,
+      "closed_tile_count": 15,
+      "meld_tile_count": 0,
+      "unknown_count": 2,
+      "min_confidence": 0.0,
+      "duplicate_supported_low_confidence_count": 0,
+      "threshold": 0.65,
+      "reasons": [
+        "2 hand tile(s) are unknown",
+        "minimum tile confidence 0.00 is below 0.65"
+      ],
+      "proven_visible_quad_count": 0,
+      "proven_quad_turn": false,
+      "ambiguous_quad_count": 0,
+      "inferred_occluded_quad_count": 0
+    },
+    "meld_pile_layouts": {
+      "self": {
+        "bbox": {
+          "x": 980,
+          "y": 490,
+          "w": 145,
+          "h": 140
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      },
+      "left": {
+        "bbox": {
+          "x": 140,
+          "y": 300,
+          "w": 110,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      },
+      "top": {
+        "bbox": {
+          "x": 790,
+          "y": 20,
+          "w": 145,
+          "h": 145
+        },
+        "column_count": 1,
+        "columns": [
+          {
+            "key": "810",
+            "group_axis": "x",
+            "x": 810,
+            "y": 74,
+            "visible_slots": 3,
+            "face_count": 0,
+            "back_count": 3,
+            "type_hint": "kan",
+            "same_tile_group": false,
+            "group_size": 3,
+            "visible_tiles": [],
+            "identity_candidates": [],
+            "identity_resolution": null,
+            "identity_resolution_candidate": null,
+            "slots": [
+              {
+                "x": 810,
+                "y": 22,
+                "state": "empty",
+                "light_ratio": 0.0,
+                "edge_ratio": 0.0
+              },
+              {
+                "x": 810,
+                "y": 57,
+                "state": "back",
+                "light_ratio": 0.463,
+                "edge_ratio": 0.299
+              },
+              {
+                "x": 810,
+                "y": 92,
+                "state": "back",
+                "light_ratio": 0.455,
+                "edge_ratio": 0.295
+              },
+              {
+                "x": 810,
+                "y": 127,
+                "state": "back",
+                "light_ratio": 0.468,
+                "edge_ratio": 0.285
+              }
+            ]
+          }
+        ],
+        "tile_identity_pending": true
+      },
+      "right": {
+        "bbox": {
+          "x": 1040,
+          "y": 180,
+          "w": 130,
+          "h": 145
+        },
+        "column_count": 0,
+        "columns": [],
+        "tile_identity_pending": false
+      }
+    },
+    "discard_piles": {
+      "self": {
+        "bbox": {
+          "x": 970,
+          "y": 640,
+          "w": 280,
+          "h": 80
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      },
+      "left": {
+        "bbox": {
+          "x": 45,
+          "y": 285,
+          "w": 80,
+          "h": 185
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      },
+      "top": {
+        "bbox": {
+          "x": 260,
+          "y": 0,
+          "w": 490,
+          "h": 75
+        },
+        "detected_count": 2,
+        "recognized_count": 0,
+        "unknown_count": 2,
+        "tiles": []
+      },
+      "right": {
+        "bbox": {
+          "x": 1225,
+          "y": 90,
+          "w": 45,
+          "h": 190
+        },
+        "detected_count": 0,
+        "recognized_count": 0,
+        "unknown_count": 0,
+        "tiles": []
+      }
+    },
+    "strategy_signals": {
+      "opponent_group_counts": {
+        "left": 0,
+        "top": 1,
+        "right": 0
+      },
+      "max_opponent_group_count": 1,
+      "high_threat_seats": [],
+      "opponent_peng_counts": {
+        "left": 0,
+        "top": 0,
+        "right": 0
+      },
+      "baojing_watch_seats": [],
+      "pao_danger_tiles": [],
+      "visible_discard_counts": {},
+      "visible_meld_counts": {},
+      "visual_public_counts": {},
+      "physical_public_lower_bounds": {},
+      "visible_public_counts": {},
+      "overlap_ambiguities": [],
+      "public_groups": [
+        {
+          "key": "top:810",
+          "seat": "top",
+          "x": 810,
+          "y": 74,
+          "size": 3,
+          "type_hint": "kan",
+          "same_tile": false,
+          "identity": null,
+          "identity_source": null,
+          "identity_candidates": []
+        }
+      ],
+      "unknown_public_groups": [],
+      "recognized_discard_count": 0,
+      "frame_visible_public_counts": {},
+      "public_count_source": "round_ledger",
+      "local_pao_danger_tiles": []
+    },
+    "state_revision": "1786300229025:42",
+    "ledger_revision": 42
+  },
+  "latency_ms": {
+    "perception": 775.01,
+    "fusion": 0.06,
+    "strategy": 29.07,
+    "total": 804.14
+  },
+  "bridge": {
+    "schema": "mayou.validation-bridge.v1",
+    "controller_epoch": "11916-1786290015078430700",
+    "controller_captured_at": "2026-08-10 02:30:30",
+    "controller_sequence": 1786300230135,
+    "decision_sequence": 1786300230135,
+    "controller_event_id": 1226,
+    "target_action_event_id": 425,
+    "target_urgency": "discard",
+    "target_active_actions": [
+      "discard_guide"
+    ],
+    "target_frame_source": "persistent_h264_pyav",
+    "target_capture_health": {
+      "role": "production",
+      "stale": false,
+      "backend": "persistent_h264_pyav",
+      "available": true,
+      "decoded_frames": 270123,
+      "published_frames": 71854,
+      "rejected_frames": 1,
+      "reconnects": 91,
+      "manual_restarts": 8,
+      "clean_exits": 83,
+      "short_clean_exits": 0,
+      "remote_stop_waits": 91,
+      "remote_stop_timeouts": 0,
+      "local_stop_waits": 8,
+      "local_stop_timeouts": 0,
+      "process_failures": 0,
+      "backlog_overflows": 0,
+      "encoded_bytes": 1512355977,
+      "max_queued_bytes": 0,
+      "last_backlog_wall_time": null,
+      "byte_age_seconds": 0.062,
+      "last_byte_wall_time": 1786300230.0656219,
+      "last_process_duration_seconds": 120.578,
+      "last_process_return_code": 0,
+      "last_process_stderr": null,
+      "last_remote_stop_wait_ms": 468.0,
+      "last_local_stop_wait_ms": 1781.0,
+      "effective_fps_10s": 7.51,
+      "p95_gap_ms": 187.0,
+      "max_gap_ms": 1782.0,
+      "frame_age_seconds": 0.14,
+      "last_frame_wall_time": 1786300229.9989474,
+      "last_error": null,
+      "last_quality": {
+        "accepted": true,
+        "reason": "ok",
+        "mean_luma": 91.91,
+        "luma_stddev": 59.55,
+        "sharpness": 3542.04,
+        "block_edge_ratio": 1.031
+      },
+      "device": "V1-5",
+      "serial": "127.0.0.1:60766",
+      "publish_fps": 8.0,
+      "bit_rate": 4000000,
+      "read_queue_chunks": 16,
+      "ring_frames": 20,
+      "thread_alive": true,
+      "analysis_fps": 2.0,
+      "fallback_active": false
+    },
+    "read_only": true
+  },
+  "room_context": {
+    "room_code": "718258",
+    "stage": "monitoring",
+    "completed_rooms": 2,
+    "updated_at": "2026-08-10 02:30:30"
+  },
+  "account_context": {
+    "schema": "mayou.account-context.v1",
+    "product": "Mayou",
+    "target_device": "V1-5",
+    "account": "MAX",
+    "role": "strategy",
+    "production_strategy_account": "MAX",
+    "production_strategy_device": "V1-5",
+    "identity_verified": true
+  },
+  "ledger": {
+    "schema": "mayou.round-ledger.v1",
+    "source_mode": "production_single_view",
+    "target_device": "V1-5",
+    "room_code": "718258",
+    "room_stage": "monitoring",
+    "round_id": null,
+    "phase": "waiting",
+    "awaiting_next_round": false,
+    "revision": 42,
+    "source_revision": "1786300230135",
+    "updated_at": "2026-08-10 02:30:31",
+    "self_hand": {
+      "confirmed": false,
+      "codes": [],
+      "count": 0,
+      "confidence": null
+    },
+    "public_counts": {},
+    "visual_public_counts": {},
+    "public_count_ranges": {
+      "L4": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "public_overlap_slots": 0,
+    "public_groups": {
+      "top:810": {
+        "key": "top:810",
+        "seat": "top",
+        "x": 810,
+        "size": 3,
+        "type_hint": "kan",
+        "same_tile": false,
+        "identity": null,
+        "identity_source": null,
+        "candidate_codes": []
+      }
+    },
+    "rejected_public_counts": {},
+    "observed_public_slots": 5,
+    "remaining_counts": {
+      "L1": 4,
+      "L2": 4,
+      "L3": 4,
+      "L4": 4,
+      "L5": 4,
+      "L6": 4,
+      "L7": 4,
+      "L8": 4,
+      "L9": 4,
+      "L10": 4,
+      "U1": 4,
+      "U2": 4,
+      "U3": 4,
+      "U4": 4,
+      "U5": 4,
+      "U6": 4,
+      "U7": 4,
+      "U8": 4,
+      "U9": 4,
+      "U10": 4
+    },
+    "remaining_ranges": {
+      "L1": {
+        "min": 0,
+        "max": 4
+      },
+      "L2": {
+        "min": 0,
+        "max": 4
+      },
+      "L3": {
+        "min": 0,
+        "max": 4
+      },
+      "L4": {
+        "min": 0,
+        "max": 4
+      },
+      "L5": {
+        "min": 0,
+        "max": 4
+      },
+      "L6": {
+        "min": 0,
+        "max": 4
+      },
+      "L7": {
+        "min": 0,
+        "max": 4
+      },
+      "L8": {
+        "min": 0,
+        "max": 4
+      },
+      "L9": {
+        "min": 0,
+        "max": 4
+      },
+      "L10": {
+        "min": 0,
+        "max": 4
+      },
+      "U1": {
+        "min": 0,
+        "max": 4
+      },
+      "U2": {
+        "min": 0,
+        "max": 4
+      },
+      "U3": {
+        "min": 0,
+        "max": 4
+      },
+      "U4": {
+        "min": 0,
+        "max": 4
+      },
+      "U5": {
+        "min": 0,
+        "max": 4
+      },
+      "U6": {
+        "min": 0,
+        "max": 4
+      },
+      "U7": {
+        "min": 0,
+        "max": 4
+      },
+      "U8": {
+        "min": 0,
+        "max": 4
+      },
+      "U9": {
+        "min": 0,
+        "max": 4
+      },
+      "U10": {
+        "min": 0,
+        "max": 4
+      }
+    },
+    "unknown_public_slots": 5,
+    "visual_identity_unknown_slots": 5,
+    "public_overlap_ambiguity_slots": 0,
+    "conservation_conflict_unknown_slots": 0,
+    "events": [
+      {
+        "index": 0,
+        "type": "room_changed",
+        "source_revision": "1786300151270",
+        "observed_at": "2026-08-10 02:29:11",
+        "previous_room_code": "113167",
+        "room_code": "718258"
+      },
+      {
+        "index": 1,
+        "type": "video_gap",
+        "source_revision": "1786300151270",
+        "observed_at": "2026-08-10 02:29:11",
+        "reason": "perception is temporarily unavailable"
+      },
+      {
+        "index": 2,
+        "type": "video_gap",
+        "source_revision": "1786300157508",
+        "observed_at": "2026-08-10 02:29:17",
+        "reason": "perception is temporarily unavailable"
+      }
+    ],
+    "health": {
+      "status": "reconciling",
+      "strategy_safe": false,
+      "counter_exact": false,
+      "reasons": [
+        "waiting for two matching complete hand readings"
+      ],
+      "counter_mode": "known-information-upper-bound"
+    },
+    "invariants": {
+      "conservation_ok": true,
+      "conflicts": {},
+      "known_self_tiles": 0,
+      "known_public_tiles": 0
+    }
+  },
+  "state_revision": "1786300229025:42",
+  "continuity": {
+    "schema": "mayou.round-continuity.v1",
+    "round_epoch": 17,
+    "active": true,
+    "public_counts": {},
+    "current_public_counts": {},
+    "public_counts_carried": false,
+    "confirmation_hits_required": 2,
+    "source": "round_monotonic_visible",
+    "strategy_safe": false
+  },
+  "execution": {
+    "schema": "mayou.execution-state.v1",
+    "target_device": "V1-5",
+    "stage": "idle",
+    "updated_at_epoch": 1786300231.0366278
+  },
+  "snapshot": {
+    "schema": "mayou.atomic-panel-snapshot.v1",
+    "revision": "1786300229025:42",
+    "target_frame_id": 1786300229025,
+    "ledger_revision": 42,
+    "ledger_round_id": null,
+    "display_frame_revision": "1786300229025",
+    "module_revisions": {
+      "capture": "1786300229025:42",
+      "situation": "1786300229025:42",
+      "counter": "1786300229025:42",
+      "suggestion": "1786300229025:42",
+      "analysis": "1786300229025:42"
+    },
+    "coherent": true,
+    "published_at_epoch": 1786300231.0566225
+  }
+}

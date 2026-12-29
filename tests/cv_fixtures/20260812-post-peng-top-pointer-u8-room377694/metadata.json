@@ -1,0 +1,44 @@
+{
+  "schema": "mayou.cv-fixture.v1",
+  "captured_at": "2026-08-12T08:38:36+08:00",
+  "room_code": "377694",
+  "device": "V1-7",
+  "account": "ZOE",
+  "controller_epoch": "1916-1786467069606283000",
+  "claim_event_id": 1481,
+  "discard_event_id": 1483,
+  "claim_action": "peng",
+  "claim_code": "L9",
+  "claim_support_tiles": ["L9", "L9"],
+  "pre_claim_hand_codes": [
+    "L4", "L6", "L8", "U8", "L9", "L1", "U2",
+    "L4", "L5", "L6", "U7", "L8", "U8", "L9"
+  ],
+  "expected_post_claim_hand_codes": [
+    "L4", "L6", "L8", "U8", "L1", "U2",
+    "L4", "L5", "L6", "U7", "L8", "U8"
+  ],
+  "planned_post_claim_discard": "L1",
+  "expected_unknown_identity": "U8",
+  "expected_unknown_position_key": "top:861:1",
+  "selected_position_key": "bottom:248",
+  "post_frame_sha256": "2d20583c23b0d94f79567143abc7f50abd2e81cfb523f0c970f3d642f28929e4",
+  "pre_claim_frame_sha256": "a3dbffe0f1e63211db801186bfae2c6619bcfca27ddf5dac54eff4f9571d5fee",
+  "files": {
+    "room377694-v1-7-pre-peng-l9-event1481.png": {
+      "sha256": "A3DBFFE0F1E63211DB801186BFAE2C6619BCFCA27DDF5DAC54EFF4F9571D5FEE",
+      "phase": "pre_claim",
+      "tile_codes": ["L9", "U8"],
+      "human_review_status": "verified_from_incident"
+    },
+    "room377694-v1-7-post-peng-pointer-u8-event1483.png": {
+      "sha256": "2D20583C23B0D94F79567143ABC7F50ABD2E81CFB523F0C970F3D642F28929E4",
+      "phase": "post_claim_discard",
+      "tile_codes": ["U8", "L1"],
+      "positions": ["top:861:1", "bottom:248"],
+      "human_review_status": "verified_from_incident"
+    }
+  },
+  "source_incident": "runtime/manual_drain_room377694_recovery_20260812_082500/incidents/frozen-20260812-083836",
+  "diagnostic_only": true
+}
