@@ -9,8 +9,9 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Literal
+from math import comb
 
-from src.engine.tiles import ALL_KINDS, DECK_COUNT_PER_KIND, Tile
+from src.engine.tiles import DECK_COUNT_PER_KIND, Tile
 
 
 SeatPosition = Literal["left", "across", "right"]
@@ -97,6 +98,32 @@ def is_bi(tile: Tile, all_visible: Counter) -> bool:
     return all_visible.get(tile, 0) >= DECK_COUNT_PER_KIND
 
 
+def peng_exposure(tile: Tile, opp: OpponentInfo, unseen: int, copies: int) -> float:
+    """Points exposed if a possible pair is always claimed.
+
+    Uniform allocation among unseen slots is a prior, not a known hand.
+    Only an observed pass removes a claim right. It never removes a win.
+    """
+    slots = 14 - sum(len(ts) or (4 if k in ("ti", "pao", "ti_or_pao") else 3)
+                     for k, ts in opp.melds)
+    if (tile in opp.passed_tiles or copies < 2 or slots < 2
+            or unseen < slots or unseen < copies):
+        return 0.0
+    # With one copy in our hand at most one seat can hold the pair.
+    pair = comb(slots, 2) * comb(unseen - slots, copies - 2) / comb(unseen, copies)
+    previous = sum(k in ("peng", "wei") for k, _ in opp.melds)
+    cost = 120 if previous >= 4 else 15 if previous >= 2 else 3
+    return cost * pair
+
+
+def feeds_run(tile: Tile, opp: OpponentInfo) -> bool:
+    """An opponent's exposed wei can run on our discard. A peng needs a draw."""
+    return any(
+        kind in ("wei", "an_ke", "kan", "kan_or_wei") and tiles == (tile,) * 3
+        for kind, tiles in opp.melds
+    )
+
+
 def evaluate_defense_for_seat(
     tile: Tile,
     opp: OpponentInfo,
@@ -113,6 +140,8 @@ def evaluate_defense_for_seat(
 
     （Gemini 2026-05 评审建议：过张追踪、报警重写、绝张判定 三项重写）
     """
+    if feeds_run(tile, opp):
+        return 0.0
     if is_genbutsu(tile, opp):
         return 1.0
 

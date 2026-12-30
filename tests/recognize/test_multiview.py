@@ -65,3 +65,13 @@ def test_hidden_opponent_group_uses_identity_from_player_self_view():
     assert group["code"] == "L5"
     assert group["identity_source"] == "player_self_view"
     assert fused["viewers"]["V1-4"]["pao_danger_tiles"] == ["L5"]
+
+
+def test_single_phone_outside_audit_rig_only_uses_public_seats():
+    snapshot = {"meld_pile_layouts": {"left": {"columns": [{
+        "type_hint": "peng", "visible_tiles": [{"code": "L4", "confidence": .98}],
+    }]}}}
+    public = fuse_multiview_snapshots({"V1-9": snapshot})
+    assert public["device_order"] == ["V1-9"]
+    assert public["viewers"]["V1-9"]["pao_danger_tiles"] == ["L4"]
+    assert public["viewers"]["V1-9"]["seat_devices"]["left"] == "left"

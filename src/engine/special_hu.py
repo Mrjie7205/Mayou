@@ -29,6 +29,7 @@ from src.engine.win_check import (
 
 
 class WinKind(str, Enum):
+    PAO_HU = "pao_hu"
     NORMAL = "normal"          # 普通 5 门子胡
     TIAN_HU = "tian_hu"        # 天胡
     DI_HU = "di_hu"            # 地胡
@@ -57,9 +58,10 @@ def classify_win(
     1. 不属 5 门子的特殊起手胡（小七对/双龙）
     2. 5 门子胡 → 按 context 进一步分天胡/地胡/五福/普通
     """
-    if check_xiao_qi_dui(hand, win_tile):
+    opening = win_tile is None and (context is None or context.turn_number == 0)
+    if opening and check_xiao_qi_dui(hand):
         return WinKind.XIAO_QI_DUI
-    if check_shuang_long(hand, win_tile):
+    if opening and check_shuang_long(hand):
         return WinKind.SHUANG_LONG
 
     if not standard_can_win(hand, win_tile):
@@ -75,14 +77,23 @@ def classify_win(
     if not context.is_dealer and context.is_dealer_first_discard:
         # 闲家胡庄家首打 → 地胡
         return WinKind.DI_HU
-    if context.is_baojing and _is_wu_fu_structure(hand):
-        # 报警 + 5 碰全 → 五福
-        return WinKind.WU_FU
+    if context.is_baojing:
+        if _is_wu_fu_structure(hand, win_tile):
+            return WinKind.WU_FU
+        if win_tile is not None and (
+            hand.closed[win_tile] == 3
+            or any(m.type in ("wei", "peng", "an_ke")
+                   and m.tiles == (win_tile,) * 3 for m in hand.melds)
+        ):
+            return WinKind.PAO_HU
+        return None
 
     return WinKind.NORMAL
 
 
-def _is_wu_fu_structure(hand: Hand) -> bool:
+def _is_wu_fu_structure(hand: Hand, win_tile: Tile | None) -> bool:
     """五福 = 副露全是碰（5 个 peng meld）。"""
     pengs = sum(1 for m in hand.melds if m.type == "peng")
-    return pengs >= 5
+    return pengs == 5 or (
+        pengs == 4 and win_tile is not None and hand.closed[win_tile] == 2
+    )

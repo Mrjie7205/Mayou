@@ -151,6 +151,37 @@ def test_audit_replays_recorded_hand_and_safe_candidates(monkeypatch):
     assert report["discard_audit"]["disagreement_count"] == 0
 
 
+def test_current_audit_respects_variant_and_seed_and_rejects_changed_budget():
+    from src.engine.live_strategy import recommend_live_discard
+    from tools.analyze_validation_history import _discard_audit
+
+    state = _state()
+    codes = "L1 L2 L3 L4 L5 L6 L7 L8 U1 U2 U3 U4 U5 U6 U10".split()
+    s = state["perception"]
+    s["hand"]["tiles"] = [{"code": c, "confidence": .9} for c in codes]
+    s["hand"]["bottom"] = s["hand"]["tiles"][-2:]
+    viewer = state["multiview"]["viewers"]["V1-4"]
+    viewer["opponents"] = {seat: {"groups": []} for seat in ("left","top","right")}
+    full = recommend_live_discard(s, viewer, simulations=30, seed=93,
+                                   strategy_variant="legacy_v1", score_position="leading")
+    state["decision"].update(code=full["best_code"],hand_codes=codes,
+                             strategy=dict(full=full,full_code=full["best_code"]))
+    import json
+    restored = json.loads(json.dumps(state))
+    assert _discard_audit(restored, simulations=30)["exact_replay"]
+    exact = _discard_audit(state, simulations=30)
+    assert exact["exact_replay"] and exact["replay_seed"] == 93
+    assert exact["replay_variant"] == "legacy_v1"
+    changed = _discard_audit(state, simulations=1)
+    assert not changed["exact_replay"]
+    assert changed["recorded_full_agrees"] is None
+    viewer["opponents"]["left"]["passed_tiles"] = ["U10"]
+    assert not _discard_audit(state, simulations=30)["exact_replay"]
+    viewer["opponents"]["left"].pop("passed_tiles")
+    s["hand"]["bottom"].reverse()
+    assert not _discard_audit(state, simulations=30)["exact_replay"]
+
+
 def test_response_pass_with_claim_candidate_is_counted():
     state = _state(action="pass", code=None)
     state["decision"]["response_candidates"] = [["peng", {"take": False}]]

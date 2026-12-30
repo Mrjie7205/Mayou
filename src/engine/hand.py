@@ -26,10 +26,11 @@ class Meld:
     """
     type: str
     tiles: tuple[Tile, ...]
+    unknown_size: int = 0  # Occupied slots with unresolved identity.
 
     @property
     def size(self) -> int:
-        return len(self.tiles)
+        return len(self.tiles) or self.unknown_size
 
     @property
     def represents_triplet(self) -> bool:

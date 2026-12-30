@@ -63,14 +63,14 @@ def test_live_strategy_only_ranks_clickable_bottom_tiles():
     assert result["strategy_context"]["score_position"] == "unknown"
     assert result["decision_confidence"] == "single_candidate"
     assert result["advantage_over_second"] is None
-    assert result["strategy_variant"] == "legacy_v1"
-    assert result["win_value_model"] == "unbound_normal_win"
+    assert result["strategy_variant"] == "rules_v1"
+    assert result["win_value_model"] == "two_draw_visible_v1"
 
 
 def test_value_aware_strategy_is_explicit_and_cache_isolated():
     clear_strategy_cache()
     legacy = recommend_live_discard(
-        _snapshot(), _viewer(), simulations=1, seed=71,
+        _snapshot(), _viewer(), simulations=1, seed=71, strategy_variant="legacy_v1",
     )
     experimental = recommend_live_discard(
         _snapshot(),
@@ -394,6 +394,7 @@ def test_live_strategy_prefilters_worse_shanten_and_reduces_single_budget():
         _viewer(),
         simulations=120,
         seed=23,
+        strategy_variant="legacy_v1",
     )
 
     assert result["candidate_shanten"] == {"U6": 2, "U10": 0}

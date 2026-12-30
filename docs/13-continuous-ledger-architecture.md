@@ -17,15 +17,12 @@
 ## 数据流
 
 ```text
-Persistent H.264 streams
-        │
-        ├─ V1-5: production, 8fps
-        └─ others: development audit, 2fps
+One H.264 stream (12 fps target)
         ▼
 FrameQualityGate + FrameRingBuffer
         ▼
 controller live-state.v2
-        ▼ only latest V1-5 frame
+        ▼ latest valid target frame
 perception
         ▼
 RoundLedger ── durable JSON/JSONL
@@ -33,8 +30,8 @@ RoundLedger ── durable JSON/JSONL
 action_policy + live_strategy
         ▼
 validation live.json
-        ▼ same state_revision
-Mayou UI
+        ├── Mayou UI (same state_revision)
+        └── SingleControl → guarded ADB input → visual check → RoundLedger
 ```
 
 ## 来源契约
@@ -46,7 +43,7 @@ Mayou UI
   "mode": "production_single_view",
   "target_device": "V1-5",
   "strategy_input_devices": ["V1-5"],
-  "audit_only_devices": ["V1-4", "V1-6", "V1-7"],
+  "audit_only_devices": [],
   "strategy_eligible": true
 }
 ```
@@ -73,7 +70,7 @@ Mayou UI
 ### 环形缓冲
 
 目标账号保留约 3 秒帧历史，用于短断诊断与证据保存。策略只读取最新质量合格帧，不逐帧
-追赶。三台审计设备使用更低帧率和更短历史，降低 CPU 与内存负担。
+追赶。单账号入口不会启动审计设备或读取其他账号的操作记录。
 
 ### 性能指标
 
@@ -91,7 +88,7 @@ Mayou UI
 
 | 指标 | 正式目标 |
 |---|---:|
-| 目标有效帧率 | ≥ 4fps，配置目标为 8fps |
+| 目标有效帧率 | ≥ 4fps，单账号配置目标为 12fps |
 | 最新帧年龄 | ≤ 1.5s |
 | P95 帧间隔 | ≤ 750ms |
 | 控制状态年龄 | ≤ 3s |
@@ -228,33 +225,11 @@ state_revision = <target_frame_id>:<ledger_revision>
 
 ## 运行与验收
 
-启动：
+单账号入口为 `tools/adb/start_single.bat`。采集、桥接、执行、操作授权、回执和本局账本都使用同一个独立会话目录。观察、逐步确认、自动模式的行为及验收命令见[单账号指南](../tools/adb/README.md)。
 
-```powershell
-.\start_controller.bat
-.\start_validation_bridge.bat
-.\start_validation_panel.bat
-```
+## 旧版开发房间
 
-人工监督验证期间，`auto_player.py` 与 `panel_follower.py` 必须停止。
-
-自动健康检查：
-
-```powershell
-python tools/check_live_pipeline.py --root . --target V1-5
-```
-
-返回：
-
-- `healthy` / 退出码 0：所有硬门禁通过
-- `degraded` / 退出码 2：处于启动或账本核对期，推荐已阻断
-- `unhealthy` / 退出码 2：来源、视频、版本或守恒失败
-
-回归：
-
-```powershell
-python -m pytest -q
-```
+以下房间管理与批次回放信息供多设备测试环境参考。
 
 ## Room and replay identity
 

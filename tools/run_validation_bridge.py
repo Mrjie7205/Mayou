@@ -25,7 +25,7 @@ from src.engine.action_policy import (
     evaluate_chi_choice_options,
 )
 from src.engine.live_strategy import (
-    LEGACY_STRATEGY_VARIANT,
+    RULES_STRATEGY_VARIANT,
     SUPPORTED_STRATEGY_VARIANTS,
     configure_default_strategy_variant,
     recommend_live_discard,
@@ -34,6 +34,7 @@ from src.engine.tiles import DECK_COUNT_PER_KIND, parse
 from src.recognize import hand_reader
 from src.recognize.hand_reader import load_templates, rank_cell, rank_glyph
 from src.recognize.multiview import DEVICE_ORDER
+from tools.adb.device_config import SINGLE_DEVICE_NAMES
 from src.recognize.perception import action_snapshot, detect_actions
 from src.runtime_identity import account_context
 from src.state.round_ledger import RoundLedger
@@ -219,8 +220,9 @@ def save_claim_memory(
 
 def frame_paths(live_state: dict[str, Any]) -> dict[str, Path]:
     frames = {}
-    for device in DEVICE_ORDER:
-        raw = live_state.get("devices", {}).get(device, {}).get("frame")
+    devices = live_state.get("devices", {})
+    for device in (SINGLE_DEVICE_NAMES if len(devices) == 1 else DEVICE_ORDER):
+        raw = devices.get(device, {}).get("frame")
         if raw:
             frames[device] = Path(raw)
     return frames
@@ -1070,6 +1072,37 @@ def apply_confirmed_claims_for_event(
     return applied
 
 
+def _observed_discard(receipt: dict, state: dict) -> bool:
+    """A closing action bar alone cannot prove which tile was played."""
+    captured = (state.get("bridge") or {}).get("frame_captured_at_epoch")
+    if not isinstance(captured, (float, int)) or not (
+        0 < captured - receipt.get("executed_at_epoch", 0) <= 8
+    ):
+        return False
+    perception = state.get("perception") or {}
+    hand = perception.get("hand") or {}
+    tiles = hand.get("tiles") or []
+    code = receipt.get("code")
+    before = Counter(receipt.get("hand_codes") or [])
+    if before[code] < 1:
+        return False
+    if (
+        tiles and not hand.get("temporal_carried")
+        and not hand.get("count_is_lower_bound")
+        and not hand.get("unknown_count")
+        and all(t.get("confidence", 0) >= MIN_STRATEGY_TILE_CONFIDENCE
+                and not t.get("ambiguous") for t in tiles)
+        and Counter(t.get("code") for t in tiles) == before - Counter([code])
+    ):
+        return True
+    count = receipt.get("own_discard_count_before")
+    pile = (perception.get("discard_piles") or {}).get("self") or {}
+    return isinstance(count, int) and sum(
+        t.get("code") == code and t.get("confidence", 0) >= MIN_STRATEGY_TILE_CONFIDENCE
+        for t in pile.get("tiles", [])
+    ) > count
+
+
 def apply_confirmed_discard_receipts(
     ledger: RoundLedger,
     receipt_dir: Path,
@@ -1106,6 +1139,10 @@ def apply_confirmed_discard_receipts(
         if (
             receipt.get("schema") != "mayou.execution-receipt.v2"
             or receipt.get("target_device") != ledger.target
+            or (
+                receipt.get("controller_epoch") not in (None, "legacy")
+                and receipt.get("controller_epoch") != (state.get("bridge") or {}).get("controller_epoch")
+            )
             or receipt.get("action") != "discard"
             or receipt.get("ledger_round_id") != round_id
             or not isinstance(event_id, int)
@@ -1122,6 +1159,9 @@ def apply_confirmed_discard_receipts(
         code = receipt.get("code")
         if not isinstance(code, str):
             continue
+        observed = receipt.get("require_observation")
+        if observed and not _observed_discard(receipt, state):
+            continue
         if ledger.apply_confirmed_discard(
             code,
             source_key=(
@@ -1130,7 +1170,10 @@ def apply_confirmed_discard_receipts(
             ),
             discard_key=path.stem,
             controller_event_id=event_id,
-            evidence="execution_receipt_action_window_closed",
+            evidence=(
+                "execution_receipt_visible_tile_change" if observed else
+                "execution_receipt_action_window_closed"
+            ),
             public_count_before=receipt.get("public_count_before"),
         ):
             applied += 1
@@ -3373,7 +3416,7 @@ def process_live_state(
         "target_device": target,
         "strategy_input_devices": [target],
         "audit_only_devices": [
-            device for device in DEVICE_ORDER if device != target
+            device for device in live_state.get("devices", {}) if device != target
         ],
         "strategy_eligible": source_eligible and not target_missing,
         "controller_mode": controller_mode,
@@ -3393,6 +3436,7 @@ def process_live_state(
         "target_urgency": urgency,
         "target_active_actions": target_state.get("active_actions", []),
         "target_frame_source": target_source,
+        "frame_captured_at_epoch": target_state.get("frame_captured_at_epoch"),
         "target_capture_health": copy.deepcopy(
             target_state.get("capture") or {},
         ),
@@ -6005,11 +6049,11 @@ def update_metrics(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--target", choices=DEVICE_ORDER, default="V1-5")
+    parser.add_argument("--target", choices=SINGLE_DEVICE_NAMES, default="V1-5")
     parser.add_argument(
         "--strategy-variant",
         choices=SUPPORTED_STRATEGY_VARIANTS,
-        default=LEGACY_STRATEGY_VARIANT,
+        default=RULES_STRATEGY_VARIANT,
     )
     parser.add_argument("--live-state", default="runtime/live_state.json")
     parser.add_argument("--out", default="runtime/validation/live.json")

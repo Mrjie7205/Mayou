@@ -26,8 +26,8 @@ from src.engine.components import (
     subtract,
 )
 from src.engine.hand import Hand, Meld
-from src.engine.tiles import ALL_KINDS, Tile
-from src.engine.win_check import can_win, is_tenpai
+from src.engine.tiles import ALL_KINDS
+from src.engine.win_check import standard_can_win, is_tenpai, upgrade_tiles
 
 
 SHANTEN_CACHE_SIZE = 131072
@@ -51,15 +51,20 @@ def _cached_shanten(
         for tile, count in zip(ALL_KINDS, closed_counts)
         if count
     })
-    dummy = ALL_KINDS[0]
     melds = [
-        Meld(meld_type, (dummy,) * size)
+        Meld(meld_type, (), size)
         for meld_type, size in meld_shapes
     ]
     return _compute_shanten(Hand(closed=closed, melds=melds))
 
 
 def shanten(hand: Hand) -> int:
+    # The shape cache deliberately excludes meld identities. Only a known
+    # upgrade can add a finishing draw not represented by that shape.
+    if hand.total_size() == 14 and any(
+        standard_can_win(hand, tile) for tile in upgrade_tiles(hand)
+    ):
+        return 0
     return _cached_shanten(*_shanten_key(hand))
 
 
@@ -77,7 +82,7 @@ def decomposition_cache_info():
 
 
 def _compute_shanten(hand: Hand) -> int:
-    if can_win(hand):
+    if standard_can_win(hand):
         return 0
     if is_tenpai(hand):
         return 0
@@ -86,15 +91,22 @@ def _compute_shanten(hand: Hand) -> int:
     if n_menzi_needed < 0:
         return 99
 
-    closed = Counter(hand.closed)
+    counts = tuple(hand.closed[t] for t in ALL_KINDS)
+    return decomposition_distance(
+        counts, n_menzi_needed, sum(m.size == 4 for m in hand.melds),
+    )
 
-    # Gemini 评审：限制对子作完整门子的次数 ≤ 理论最大提数
-    # k=m 全局约束 → k ≤ M_max（M_max = 已有提 + 暗手 4 张牌组数）
-    meld_ti = sum(1 for m in hand.melds if m.type in ("ti", "an_ti"))
-    closed_4tile_groups = sum(1 for c in closed.values() if c >= 4)
-    max_pair_as_full = meld_ti + closed_4tile_groups
 
-    counts = tuple(int(closed.get(tile, 0)) for tile in ALL_KINDS)
+def decomposition_distance(
+    counts: tuple[int, ...], n_menzi_needed: int, max_pair_as_full: int,
+) -> int:
+    """Shape estimate for non-winning draws, excluding locked groups."""
+    if max(counts) >= 3:
+        n_menzi_needed -= sum(c >= 3 for c in counts)
+        max_pair_as_full += counts.count(4)
+        counts = tuple(c if c < 3 else 0 for c in counts)
+    if n_menzi_needed < 0:
+        return 99
     c, d = _cached_max_decomposition_counts(
         counts, n_menzi_needed, max_pair_as_full, 0,
     )

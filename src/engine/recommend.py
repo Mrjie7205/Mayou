@@ -20,6 +20,8 @@ from typing import Optional
 
 from src.engine.defense import (
     DefenseScore,
+    feeds_run,
+    peng_exposure,
     OpponentInfo,
     estimate_opponent_shanten,
     evaluate_all as eval_defense,
@@ -29,8 +31,10 @@ from src.engine.monte_carlo import (
     AttackScore,
     DEFAULT_SIMULATIONS,
     evaluate_all_discards,
+    remaining_tile_pool,
 )
 from src.engine.shanten import shanten
+from src.engine.rule_search import evaluate_rule_discards
 from src.engine.tiles import Tile
 
 
@@ -58,6 +62,8 @@ class Recommendation:
     deal_in_risk: float = 0.0
     threat_seat: str | None = None
     rank: int = 0
+    pao_loss: float = 0.0
+    peng_exposure_by_seat: dict[str, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -225,25 +231,29 @@ def recommend(
     context: StrategyContext | None = None,
     value_aware: bool = False,
     risk_aggregation: str = "max",
+    rule_search: bool = False,
+    alerted: bool = False,
 ) -> list[Recommendation]:
     if risk_aggregation not in {"max", "sum_capped"}:
         raise ValueError(
             f"unsupported risk aggregation: {risk_aggregation}"
         )
     rng = rng or random.Random()
-    candidates = list(dict.fromkeys(candidate_tiles or hand.closed.keys()))
-    candidates = [tile for tile in candidates if hand.closed.get(tile, 0) > 0]
+    candidates = list(dict.fromkeys(hand.closed if candidate_tiles is None else candidate_tiles))
+    candidates = [tile for tile in candidates if 0 < hand.closed[tile] < 3]
 
-    attack_kwargs = {
-        "candidate_tiles": candidates,
-        "simulations": simulations,
-        "rng": rng,
-    }
-    if value_aware:
-        attack_kwargs["value_aware"] = True
-    attack_scores = evaluate_all_discards(
-        hand, all_visible, **attack_kwargs,
-    )
+    if rule_search:
+        pool = remaining_tile_pool(hand, all_visible)
+        unsafe = {t for opp in opponents.values() for _, tiles in opp.melds
+                  for t in tiles if feeds_run(t, opp)}
+        attack_scores = evaluate_rule_discards(
+            hand, pool, candidates, unsafe, alerted=alerted,
+        )
+    else:
+        attack_scores = evaluate_all_discards(
+            hand, all_visible, candidate_tiles=candidates, simulations=simulations,
+            rng=rng, value_aware=value_aware,
+        )
     attack_by_tile = {a.tile: a for a in attack_scores}
 
     defense_scores = eval_defense(candidates, opponents, all_visible)
@@ -292,7 +302,22 @@ def recommend(
                 threat for _seat, threat, _loss in seat_threats
             )
 
-        wait_bonus = min(a.live_wait_count, 4) * LIVE_WAIT_BONUS
+        # A confirmed wei runs on this discard even without winning.
+        # Price the larger consequence once, never stack mutually exclusive losses.
+        pao_loss = 12.0 if any(feeds_run(tile, opp) for opp in opponents.values()) else 0.0
+        exposures = {}
+        if rule_search:
+            copies = pool[tile]
+            exposures = {
+                seat: peng_exposure(tile, opp, a.unseen_count, copies)
+                for seat, opp in opponents.items()
+            }
+        ev_loss = max(ev_loss, pao_loss, sum(exposures.values()))
+        # A progress bonus is a ranking heuristic, separate from earned points.
+        wait_bonus = (
+            a.improving_count / max(1, a.unseen_count)
+            if rule_search else min(a.live_wait_count, 4) * LIVE_WAIT_BONUS
+        )
         raw_ev = ev_my - ev_loss + wait_bonus
         contextual_ev = (
             ev_my * context.attack_multiplier
@@ -308,7 +333,8 @@ def recommend(
         recs.append(Recommendation(
             tile=tile, attack=a, defense=d,
             ev_my=ev_my, ev_loss=ev_loss, ev=ev,
-            combined=combined, wait_bonus=wait_bonus,
+            combined=combined, wait_bonus=wait_bonus, pao_loss=pao_loss,
+            peng_exposure_by_seat=exposures,
             raw_ev=raw_ev,
             context_adjustment=context_adjustment,
             deal_in_risk=max(0.0, min(1.0, 1.0 - d.safety)),

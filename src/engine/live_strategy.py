@@ -7,8 +7,11 @@ import threading
 from collections import Counter, OrderedDict
 from typing import Any
 
-from src.engine.defense import OpponentInfo
+from src.engine.components import is_jiao, is_jvhua
+from src.engine.defense import OpponentInfo, feeds_run
 from src.engine.hand import Hand, Meld
+from src.engine.monte_carlo import remaining_tile_pool
+from src.engine.rule_search import alarm_win_points
 from src.engine.recommend import (
     Recommendation,
     derive_strategy_context,
@@ -16,21 +19,24 @@ from src.engine.recommend import (
 )
 from src.engine.shanten import shanten
 from src.engine.tiles import Tile, parse
+from src.engine.win_check import waiting_tiles
 
 
 MIN_VISIBLE_CONFIDENCE = 0.65
 LIVE_STRATEGY_SIMULATIONS = 120
+RULES_STRATEGY_VARIANT = "rules_v1"
 LEGACY_STRATEGY_VARIANT = "legacy_v1"
 VALUE_AWARE_STRATEGY_VARIANT = "value_aware_v1"
 VALUE_AWARE_V2_STRATEGY_VARIANT = "value_aware_v2"
 VALUE_AWARE_V2_1_STRATEGY_VARIANT = "value_aware_v2_1"
 SUPPORTED_STRATEGY_VARIANTS = (
+    RULES_STRATEGY_VARIANT,
     LEGACY_STRATEGY_VARIANT,
     VALUE_AWARE_STRATEGY_VARIANT,
     VALUE_AWARE_V2_STRATEGY_VARIANT,
     VALUE_AWARE_V2_1_STRATEGY_VARIANT,
 )
-_DEFAULT_STRATEGY_VARIANT = LEGACY_STRATEGY_VARIANT
+_DEFAULT_STRATEGY_VARIANT = RULES_STRATEGY_VARIANT
 SINGLE_CANDIDATE_SIMULATIONS = 40
 TWO_CANDIDATE_SIMULATIONS = 80
 BALANCED_MULTI_CANDIDATE_SIMULATIONS = 100
@@ -42,7 +48,7 @@ VALUE_AWARE_V2_1_RESAMPLE_MARGIN = 0.3
 VALUE_AWARE_V2_1_FLIP_MARGIN = 0.15
 VALUE_AWARE_V2_RESAMPLE_SIMULATIONS = 240
 QUAD_HINTS = {"pao", "ti", "ti_or_pao", "quad_unknown"}
-EXPOSED_TRIPLET_HINTS = {"peng", "pao", "ti", "ti_or_pao"}
+TRIPLET_HINTS = {"peng", "pao", "ti", "ti_or_pao", "wei", "kan", "kan_or_wei", "an_ke"}
 STRATEGY_CACHE_SIZE = 128
 _STRATEGY_CACHE: OrderedDict[tuple, dict[str, Any]] = OrderedDict()
 _STRATEGY_CACHE_LOCK = threading.Lock()
@@ -93,11 +99,19 @@ def _self_group_tile(column: dict[str, Any]) -> Tile | None:
 def _self_melds(snapshot: dict[str, Any]) -> list[Meld]:
     columns = snapshot["meld_pile_layouts"]["self"].get("columns", [])
     melds = []
-    dummy = Tile("L", 1)
     for column in columns:
-        tile = _self_group_tile(column) or dummy
         size = _group_size(column)
-        melds.append(Meld("ti" if size == 4 else "wei", (tile,) * size))
+        hint = column.get("type_hint", "unknown")
+        same = _self_group_tile(column)
+        if same is not None and hint in {"peng", "wei", "kan", "an_ke", "ti", "pao", "ti_or_pao"}:
+            melds.append(Meld(hint, (same,) * size))
+            continue
+        faces = tuple(_known_tile(item) for item in column.get("visible_tiles", []))
+        if size == len(faces) == 3 and all(faces) and not column.get("back_count"):
+            if is_jvhua(faces) or is_jiao(faces):
+                melds.append(Meld("chi_jvhua" if is_jvhua(faces) else "chi_jiao", faces))
+                continue
+        melds.append(Meld(hint, (), size))
     return melds
 
 
@@ -116,16 +130,21 @@ def _opponents(
         ]
         groups = viewer["opponents"][seat].get("groups", [])
         peng_count = sum(
-            group.get("type_hint") in EXPOSED_TRIPLET_HINTS
+            group.get("type_hint") == "peng"
             for group in groups
         )
         melds = []
         for group in groups:
             tile = _group_tile(group)
-            tiles = (tile,) * _group_size(group) if tile else ()
+            same = group.get("type_hint") in TRIPLET_HINTS
+            tiles = (tile,) * _group_size(group) if tile and same else ()
             melds.append((group.get("type_hint", "unknown"), tiles))
         opponents[seat] = OpponentInfo(
             discards=discards,
+            passed_tiles=[
+                parse(code) for code in viewer["opponents"][seat].get("passed_tiles", [])
+                if code and code != "?"
+            ],
             melds=melds,
             peng_count=peng_count,
             is_baojing=bool(
@@ -147,27 +166,26 @@ def _visible_tiles(
             if tile is not None:
                 visible[tile] += 1
 
-    self_columns = snapshot["meld_pile_layouts"]["self"].get("columns", [])
-    for column in self_columns:
-        occupied_states = [
-            slot.get("state")
-            for slot in column.get("slots", [])
-            if slot.get("state") != "empty"
-        ]
-        if occupied_states and all(
-            state == "face" for state in occupied_states
-        ):
-            for item in column.get("visible_tiles", []):
-                tile = _known_tile(item)
-                if tile is not None:
-                    visible[tile] += 1
-
+    # An accepted discard remains painted on the table. Use the physical
+    # lower bound just like RoundLedger, not the sum of the two displays.
+    melds = Counter()
+    for seat, layout in snapshot["meld_pile_layouts"].items():
+        for column in layout.get("columns", []):
+            if seat != "self" and column.get("type_hint") != "chi":
+                continue
+            states = [s.get("state") for s in column.get("slots", [])
+                      if s.get("state") != "empty"]
+            if states and all(state == "face" for state in states):
+                for item in column.get("visible_tiles", []):
+                    tile = _known_tile(item)
+                    if tile is not None:
+                        melds[tile] += 1
     for opponent in viewer["opponents"].values():
         for group in opponent.get("groups", []):
             tile = _group_tile(group)
-            if tile is not None:
-                visible[tile] += _group_size(group)
-
+            if tile is not None and group.get("type_hint") in TRIPLET_HINTS:
+                melds[tile] += _group_size(group)
+    visible |= melds
     for tile in list(visible):
         visible[tile] = min(4, visible[tile])
     return visible
@@ -187,6 +205,10 @@ def _serialize_recommendation(
             "live_wait_count": item.attack.live_wait_count,
             "live_wait_kinds": item.attack.live_wait_kinds,
             "waits": [tile.code for tile in item.attack.waits],
+            "improving_count": item.attack.improving_count,
+            "improving_codes": [t.code for t in item.attack.improving_tiles],
+            "forced_gain": round(item.attack.forced_gain, 4),
+            "unseen_count": item.attack.unseen_count,
         },
         "defense": {
             "safety": round(item.defense.safety, 4),
@@ -205,6 +227,11 @@ def _serialize_recommendation(
         },
         "risk": {
             "deal_in": round(item.deal_in_risk, 4),
+            "pao_loss": item.pao_loss,
+            "peng_exposure_by_seat": {
+                seat: round(cost, 4)
+                for seat, cost in (item.peng_exposure_by_seat or {}).items()
+            },
             "threat_seat": item.threat_seat,
         },
     }
@@ -337,7 +364,7 @@ def _strategy_cache_key(
     return (
         tuple(sorted((tile.code, count) for tile, count in hand.closed.items())),
         tuple(
-            (meld.type, tuple(tile.code for tile in meld.tiles))
+            (meld.type, meld.size, tuple(tile.code for tile in meld.tiles))
             for meld in hand.melds
         ),
         tuple(
@@ -350,6 +377,7 @@ def _strategy_cache_key(
                 ),
                 opponent.peng_count,
                 opponent.is_baojing,
+                tuple(tile.code for tile in opponent.passed_tiles),
             )
             for seat, opponent in sorted(opponents.items())
         ),
@@ -369,7 +397,7 @@ def clear_strategy_cache() -> None:
 
 
 def configure_default_strategy_variant(strategy_variant: str) -> None:
-    """Set the process-local live strategy, leaving legacy as the default."""
+    """Set the process-local live strategy."""
     if strategy_variant not in SUPPORTED_STRATEGY_VARIANTS:
         raise ValueError(f"unsupported strategy variant: {strategy_variant}")
     global _DEFAULT_STRATEGY_VARIANT
@@ -426,10 +454,9 @@ def recommend_live_discard(
     )
     bottom_codes = [
         code for code in all_bottom_codes
-        if allowed_candidates is None or code in allowed_candidates
+        if (allowed_candidates is None or code in allowed_candidates)
+        and 0 < hand.closed[parse(code)] < 3
     ]
-    if not bottom_codes:
-        bottom_codes = list(all_bottom_codes)
     actionable_codes = set(bottom_codes)
     opponents = _opponents(snapshot, viewer)
     visible = (
@@ -453,9 +480,13 @@ def recommend_live_discard(
         opponents,
         score_position=score_position,
     )
+    alerted = "self" in snapshot.get("strategy_signals", {}).get("baojing_seats", [])
     candidate_shanten = {}
     for code in all_unique_candidates:
         candidate = parse(code)
+        if not hand.closed[candidate]:
+            candidate_shanten[code] = None
+            continue
         after = hand.copy()
         after.remove(candidate)
         candidate_shanten[code] = shanten(after)
@@ -463,23 +494,46 @@ def recommend_live_discard(
         code: candidate_shanten[code]
         for code in candidates_before_shanten
     }
-    if eligible_shanten:
-        minimum_shanten = min(eligible_shanten.values())
-        unique_candidates = [
-            code for code in unique_candidates
-            if candidate_shanten[code] == minimum_shanten
-        ]
-        bottom_codes = [
-            code for code in bottom_codes
-            if candidate_shanten.get(code) == minimum_shanten
-        ]
-    else:
-        minimum_shanten = None
+    minimum_shanten = min(eligible_shanten.values(), default=None)
+    frontier = {c for c in unique_candidates if candidate_shanten[c] == minimum_shanten}
+    # Expand a dominated frontier before paying for the deeper search.
+    exposed_run = {c for c in unique_candidates if any(
+        feeds_run(parse(c), opp) for opp in opponents.values()
+    )}
+    pool = remaining_tile_pool(hand, visible)
+    exhausted = set()
+    for code in frontier:
+        if candidate_shanten[code] == 0:
+            after = hand.copy()
+            after.remove(parse(code))
+            if not any(
+                pool[w] and (not alerted or alarm_win_points(after, w))
+                for w in waiting_tiles(after)
+            ):
+                exhausted.add(code)
+    avoid = exposed_run | exhausted
+    alternatives = [c for c in unique_candidates if c not in avoid]
+    expanded = bool(alternatives) and frontier <= avoid
+    if expanded:
+        next_best = min(candidate_shanten[c] for c in alternatives)
+        frontier.update(c for c in alternatives if candidate_shanten[c] == next_best)
+    unique_candidates = [code for code in unique_candidates if code in frontier]
+    bottom_codes = [code for code in bottom_codes if code in frontier]
+    unsupported = hand.total_size() == 16 and any(m.size == 4 for m in hand.melds)
+    if unsupported:
+        unique_candidates = []
+        bottom_codes = []
     candidate_frontier = []
     for code in all_unique_candidates:
-        if code not in candidates_before_shanten:
+        if unsupported:
+            exclusion_reason = "unverified_quad_turn"
+        elif not hand.closed[parse(code)]:
+            exclusion_reason = "not_held"
+        elif hand.closed[parse(code)] >= 3:
+            exclusion_reason = "locked_group"
+        elif code not in candidates_before_shanten:
             exclusion_reason = "not_requested"
-        elif candidate_shanten[code] != minimum_shanten:
+        elif code not in frontier:
             exclusion_reason = "higher_shanten"
         else:
             exclusion_reason = None
@@ -494,13 +548,16 @@ def recommend_live_discard(
         len(unique_candidates),
         strategy_context.risk_mode,
     )
+    rule_search = strategy_variant == RULES_STRATEGY_VARIANT
+    if rule_search:
+        effective_simulations, simulation_rule = 0, "enumerate_two_draws"
     simulation_policy = {
         "requested": int(simulations),
         "effective": effective_simulations,
         "candidate_count": len(unique_candidates),
         "risk_mode": strategy_context.risk_mode,
         "rule": simulation_rule,
-        "capped": effective_simulations < int(simulations),
+        "capped": not rule_search and effective_simulations < int(simulations),
     }
     cache_key = _strategy_cache_key(
         hand,
@@ -513,6 +570,7 @@ def recommend_live_discard(
         strategy_context.score_position,
         strategy_variant,
     )
+    cache_key += (tuple(hand_codes), None if candidate_codes is None else tuple(candidate_codes), alerted)
     with _STRATEGY_CACHE_LOCK:
         cached = _STRATEGY_CACHE.get(cache_key)
         if cached is not None:
@@ -549,6 +607,8 @@ def recommend_live_discard(
         context=strategy_context,
         value_aware=value_aware,
         risk_aggregation=risk_aggregation,
+        rule_search=rule_search,
+        alerted=alerted,
     )
     serialized = [
         _serialize_recommendation(item, actionable_codes) for item in ranked
@@ -694,11 +754,18 @@ def recommend_live_discard(
                     actionable[0]["code"] if actionable else None
                 ),
             })
-    best_code, raw_best_code, shanten_guard_applied = (
-        _shanten_guarded_best_code(actionable)
+    # Keep raw scores for diagnostics. Both tie-breaks use the same eligible
+    # options so a later safety adjustment cannot reinstate a dead wait.
+    eligible = (
+        [item for item in actionable if item["code"] not in avoid]
+        or [item for item in actionable if item["code"] not in exposed_run]
+        or actionable
     )
+    best_code, _, shanten_guard_applied = _shanten_guarded_best_code(eligible)
+    raw_best_code = actionable[0]["code"] if actionable else None
+    rule_guard_applied = best_code != raw_best_code and raw_best_code in avoid
     best_code, close_ev_risk_guard = _close_ev_risk_guarded_best_code(
-        actionable,
+        eligible,
         best_code,
         phase=strategy_context.phase,
         risk_mode=strategy_context.risk_mode,
@@ -714,7 +781,7 @@ def recommend_live_discard(
         actionable[0] if actionable else None,
     )
     alternatives = [
-        item for item in actionable if item.get("code") != best_code
+        item for item in eligible if item.get("code") != best_code
     ]
     advantage = (
         float((selected.get("ev") or {}).get("net", 0.0))
@@ -735,7 +802,10 @@ def recommend_live_discard(
     result = {
         "schema": "mayou.live-strategy.v1",
         "strategy_variant": strategy_variant,
+        "evaluation_version": "single_view_2",
         "win_value_model": (
+            "alert_next_draw_v1" if rule_search and alerted else
+            "two_draw_visible_v1" if rule_search else
             "transaction_visible_self_draw_v1"
             if value_aware
             else "unbound_normal_win"
@@ -747,6 +817,14 @@ def recommend_live_discard(
         "meld_count": len(hand.melds),
         "known_visible_tile_count": sum(visible.values()),
         "best_code": best_code,
+        "unavailable_reason": (
+            "unverified_quad_turn" if unsupported else
+            "no_legal_candidates" if not unique_candidates else None
+        ),
+        "frontier_expanded": expanded,
+        "rule_guard_applied": rule_guard_applied,
+        "exhausted_wait_codes": sorted(exhausted),
+        "run_danger_codes": sorted(exposed_run),
         "raw_best_code": raw_best_code,
         "shanten_guard_applied": shanten_guard_applied,
         "close_ev_risk_guard": close_ev_risk_guard,
@@ -766,6 +844,21 @@ def recommend_live_discard(
         "shanten_prefilter_applied": (
             len(unique_candidates) < len(set(all_bottom_codes))
         ),
+        "public_evidence": {
+            "self_alerted": alerted,
+            "self_melds": [
+                [m.type, m.size, [t.code for t in m.tiles]] for m in hand.melds
+            ],
+            "opponents": {
+                seat: {
+                    "discards": [t.code for t in opp.discards],
+                    "passed": [t.code for t in opp.passed_tiles],
+                    "baojing": opp.is_baojing,
+                    "melds": [[kind, [t.code for t in tiles]] for kind, tiles in opp.melds],
+                }
+                for seat, opp in opponents.items()
+            },
+        },
         "input_contract": {
             "hand_codes": list(hand_codes),
             "bottom_codes": list(all_bottom_codes),

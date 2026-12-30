@@ -273,10 +273,17 @@ def _discard_audit(
     )
     if not isinstance(replay_candidate_codes, list):
         replay_candidate_codes = None
-    exact_replay = bool(input_contract)
+    replay_variant = recorded_full.get("strategy_variant") or (
+        "legacy_v1" if recorded_full else None
+    )
+    replay_seed = int(input_contract.get("seed", 20260714))
+    position = (recorded_full.get("strategy_context") or {}).get("score_position")
+    exact_replay = bool(input_contract) and (
+        input_contract.get("requested_simulations", simulations) == simulations
+    )
     replay_public_counts = (
         input_contract.get("visible_public_counts")
-        if exact_replay
+        if input_contract
         else ledger_public_counts
     )
     replay_started = time.perf_counter()
@@ -286,7 +293,20 @@ def _discard_audit(
         simulations=simulations,
         visible_public_counts=replay_public_counts,
         candidate_codes=replay_candidate_codes,
+        strategy_variant=replay_variant,
+        seed=replay_seed,
+        score_position=position,
     )
+    if full.get("evaluation_version"):
+        exact_replay &= (
+            recorded_full.get("evaluation_version") == full["evaluation_version"]
+            and recorded_full.get("strategy_variant") == full["strategy_variant"]
+            and input_contract == full["input_contract"]
+            and recorded_full.get("public_evidence") == full["public_evidence"]
+            # The in-memory context has tuples. Archived JSON has lists.
+            and json.dumps(recorded_full.get("strategy_context"), sort_keys=True)
+            == json.dumps(full["strategy_context"], sort_keys=True)
+        )
     replay_latency_ms = (
         time.perf_counter() - replay_started
     ) * 1000.0
@@ -365,6 +385,8 @@ def _discard_audit(
             and fast_code != recorded_reference_code
         ),
         "exact_replay": exact_replay,
+        "replay_seed": replay_seed,
+        "replay_variant": full.get("strategy_variant"),
         "replay_disagrees": (
             bool(full_code and executed_code != full_code)
             if exact_replay else None

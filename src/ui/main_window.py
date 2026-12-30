@@ -471,17 +471,16 @@ def live_reason_text(reason: str) -> str:
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, game_state: GameState, demo_driver=None) -> None:
+    def __init__(self, game_state: GameState, demo_driver=None, *,
+                 runtime_dir: Path | None = None, target: str = "V1-5") -> None:
         super().__init__()
         self.setWindowTitle("Mayou - 株洲碰胡辅助")
         self.resize(1200, 850)
         self.setMinimumSize(960, 640)
         self.gs = game_state
         self.demo = demo_driver
-        self._operation_mode_path = (
-            Path(__file__).resolve().parents[2]
-            / "runtime" / "operation-mode.json"
-        )
+        runtime_dir = runtime_dir or Path(__file__).resolve().parents[2] / "runtime"
+        self._operation_mode_path = runtime_dir / "operation-mode.json"
         operation_state = read_operation_mode(self._operation_mode_path)
         self._paused = bool(operation_state["actions_frozen"])
         self._operation_mode = str(operation_state["mode"])
@@ -489,14 +488,13 @@ class MainWindow(QMainWindow):
             self._paused = False
         self._rng = random.Random(20260512)
         self._last_event_idx = 0
-        self._live_state_path = (
-            Path(__file__).resolve().parents[2]
-            / "runtime" / "validation" / "live.json"
-        )
-        self._preview_dir = Path(__file__).resolve().parents[2] / "runtime" / "preview"
+        self._live_state_path = runtime_dir / "validation" / "live.json"
+        self._preview_dir = runtime_dir / "preview"
+        self._target = target
         self._last_live_mtime_ns = 0
         self._last_preview_mtime_ns = 0
         self._live_state_cache: dict | None = None
+        self._displayed_live_state: dict | None = None
         self._last_live_event_sequence = None
         self._stable_live_hand: dict | None = None
         self._stable_live_hand_at = 0.0
@@ -510,7 +508,7 @@ class MainWindow(QMainWindow):
             self._on_state_changed()
         else:
             self.situation_panel.show_live_unavailable(
-                "V1-5", "等待首次有效决策帧",
+                target, "等待首次有效决策帧",
             )
             self.counter_panel.show_unavailable("等待首次有效决策帧")
             self.analysis_panel.show_unavailable()
@@ -574,7 +572,7 @@ class MainWindow(QMainWindow):
         rows.setSpacing(2)
 
         primary = QHBoxLayout()
-        self._identity_label = QLabel("Mayou · MAX · V1-5")
+        self._identity_label = QLabel(f"Mayou · {self._target}")
         self._identity_label.setMinimumWidth(210)
         self._identity_label.setStyleSheet(
             "color: #9ccc65; font-size: 16px; font-weight: 700;"
@@ -604,7 +602,7 @@ class MainWindow(QMainWindow):
         root.addWidget(frame)
 
     def _update_operational_header(self, state: dict) -> None:
-        target = str(state.get("target_device") or "V1-5")
+        target = str(state.get("target_device") or self._target)
         identity = state.get("account_context") or account_context(target)
         account = str(identity.get("account") or "unknown")
         verified = bool(identity.get("identity_verified"))
@@ -730,6 +728,7 @@ class MainWindow(QMainWindow):
             actor="main_window",
             reason="operator freeze toggle",
             path=self._operation_mode_path,
+            commands_dir=self._operation_mode_path.parent / "commands",
         )
         self._paused = bool(result["actions_frozen"])
         self._sync_operation_controls()
@@ -745,6 +744,7 @@ class MainWindow(QMainWindow):
             actor="main_window",
             reason="operator mode selection",
             path=self._operation_mode_path,
+            commands_dir=self._operation_mode_path.parent / "commands",
         )
         self._paused = bool(result["actions_frozen"])
         self._sync_operation_controls()
@@ -811,6 +811,7 @@ class MainWindow(QMainWindow):
 
         self._update_operational_header(state)
         self.suggestion_panel.update_live_state(state)
+        self._displayed_live_state = state
         input_state = state.get("input") or {}
         frame = (
             input_state.get("display_frame")

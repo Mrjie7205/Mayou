@@ -43,6 +43,10 @@ class AttackScore:
     live_wait_count: int = 0
     live_wait_kinds: int = 0
     waits: tuple[Tile, ...] = ()
+    improving_count: int = 0
+    improving_tiles: tuple[Tile, ...] = ()
+    forced_gain: float = 0.0
+    unseen_count: int = 0
 
     @property
     def composite(self) -> float:
@@ -62,7 +66,10 @@ def remaining_tile_pool(
     pool = Counter({k: DECK_COUNT_PER_KIND for k in ALL_KINDS})
     for t, c in hand.closed.items():
         pool[t] -= c
-    for t, c in visible_tiles.items():
+    # The ledger usually includes our melds. Take the larger known count
+    # per kind so a missing column never puts real tiles back into the pool.
+    fixed = Counter(t for meld in hand.melds for t in meld.tiles)
+    for t, c in (visible_tiles | fixed).items():
         pool[t] -= c
     for t in list(pool.keys()):
         if pool[t] <= 0:
@@ -102,9 +109,7 @@ def _fast_eval_discard_reference(
 
     复杂度 O(n_kinds)，单次调用 < 0.1ms。
     """
-    candidates = [t for t in hand_closed if t != forbidden]
-    if not candidates:
-        candidates = list(hand_closed.keys())
+    candidates = [t for t, n in hand_closed.items() if t != forbidden and 0 < n < 3]
     if not candidates:
         return None
 
@@ -122,10 +127,7 @@ def _fast_eval_discard_reference(
                     return True
         # 同 num 异 case (绞牌搭子)
         other_case = "U" if t.case == "L" else "L"
-        if t.num not in (2, 7, 10):
-            if hand_closed.get(Tile(other_case, t.num), 0) > 0:
-                return True
-        return False
+        return hand_closed.get(Tile(other_case, t.num), 0) > 0
 
     def discard_priority(t: Tile) -> float:
         count = hand_closed[t]
@@ -157,10 +159,8 @@ def _fast_discard_top_indices(
         counts[index] = count
     candidates = [
         index for index, _count in ordered_counts
-        if index != forbidden_index
+        if index != forbidden_index and 0 < _count < 3
     ]
-    if not candidates:
-        candidates = [index for index, _count in ordered_counts]
     if not candidates:
         return ()
 
@@ -178,11 +178,8 @@ def _fast_discard_top_indices(
                 if partner != rank_index
             ):
                 return True
-        if rank_index not in (1, 6, 9):
-            other_case = index + 10 if index < 10 else index - 10
-            if counts[other_case] > 0:
-                return True
-        return False
+        other_case = index + 10 if index < 10 else index - 10
+        return counts[other_case] > 0
 
     def discard_priority(index: int) -> float:
         count = counts[index]
@@ -246,7 +243,7 @@ def evaluate_attack(
     # 听牌时直接算等待张概率，不需要模拟
     if sh == 0:
         waits = waiting_tiles(after_hand)
-        pool = remaining_tile_pool(after_hand, visible_tiles)
+        pool = remaining_tile_pool(hand, visible_tiles)
         n_wait = sum(pool[w] for w in waits)
         n_total = sum(pool.values())
         win_prob = n_wait / n_total if n_total else 0.0
@@ -277,13 +274,12 @@ def evaluate_attack(
         )
 
     # 多向听做轻量蒙特卡洛
-    pool = remaining_tile_pool(after_hand, visible_tiles)
+    pool = remaining_tile_pool(hand, visible_tiles)
     wins = 0
     total_score = 0.0
     for _ in range(simulations):
         sim_hand = after_hand.copy()
         sim_pool = Counter(pool)
-        won = False
         for _step in range(lookahead):
             drawn = _draw_random(sim_pool, rng)
             if drawn is None:
@@ -300,22 +296,13 @@ def evaluate_attack(
                 total_score += WinScore.for_normal_win(
                     kind, SOURCE_SELF_DRAW
                 ).total_received
-                won = True
                 break
             sim_hand.add(drawn)
-            # 强制规则：摸到自对子（→ 偎）或自坎（→ 提）的牌不能立刻打
-            forbidden_discard = (
-                drawn if sim_hand.closed.get(drawn, 0) >= 2 else None
-            )
-            # Wave 1.3：用启发式替代纯随机，避免自杀式弃高危红牌
-            discard = _fast_eval_discard(
-                sim_hand.closed, rng, forbidden=forbidden_discard,
-            )
+            # Counts of 3/4 are locked in both decomposition and discard.
+            discard = _fast_eval_discard(sim_hand.closed, rng)
             if discard is None:
                 break
             sim_hand.remove(discard)
-        if not won:
-            pass
     win_prob = wins / simulations
     expected = (total_score / wins) if wins else 0.0
     return AttackScore(discard_tile, win_prob, expected * win_prob, sh)
@@ -334,9 +321,9 @@ def evaluate_all_discards(
     rng = rng or random.Random()
     base_rng_state = rng.getstate()
     scores: list[AttackScore] = []
-    candidates = candidate_tiles or list(hand.closed.keys())
+    candidates = list(hand.closed) if candidate_tiles is None else candidate_tiles
     for tile in dict.fromkeys(candidates):
-        if hand.closed.get(tile, 0) <= 0:
+        if not 0 < hand.closed[tile] < 3:
             continue
         # Compare every candidate against the same sampled worlds. This
         # common-random-number design reduces pairwise Monte Carlo noise.

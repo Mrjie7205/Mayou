@@ -995,6 +995,19 @@ def has_final_score_page(img: np.ndarray) -> bool:
 
 
 def has_round_settlement_page(img: np.ndarray) -> bool:
+    if img.shape[:2] == (720, 1280):
+        # Coin games show a score sheet with gold/blue buttons, followed by
+        # the revealed table with a top-left result tab and two gold buttons.
+        if (
+            _cyan_pixels(img[638:690, 744:918]) > 3000
+            and _yellow_pixels(img[638:690, 355:542]) > 3500
+            and _yellow_pixels(img[12:105, 470:810]) > 2300
+        ) or (
+            _yellow_pixels(img[585:635, 710:850]) > 900
+            and _yellow_pixels(img[585:635, 430:570]) > 1100
+            and _light_ratio(img[:50, 130:262]) > 0.5
+        ):
+            return True
     if not has_confirm_button(img) or float(img.mean()) > 75:
         return False
     banner = img[0:130, 300:980]
@@ -1158,7 +1171,21 @@ def has_discard_guide(img: np.ndarray) -> bool:
     # The two cyan dots also exist faintly on idle tables.  The animated hand
     # pointer is the discriminating signal for the local player's turn.
     pointer = img[430:700, 820:1040]
-    return hits == 2 and _skin_pixels(pointer) > 250
+    if hits == 2:
+        return _skin_pixels(pointer) > 250
+    # Coin-table guide dots sit lower and are much dimmer. Require the
+    # downward turn marker, the drag instruction and the animated pointer.
+    if img.shape[:2] != (720, 1280):
+        return False
+    arrow = img[326:369, 604:676]
+    if _yellow_pixels(arrow) < 70 or _light_ratio(arrow, threshold=165) < 0.23:
+        return False
+    text = img[425:446, 546:704, 0]
+    return (
+        0.08 < float((text < 125).mean()) < 0.43
+        and float((text > 145).mean()) > 0.38
+        and _skin_pixels(pointer) > 250
+    )
 
 
 def has_room_number_input(img: np.ndarray) -> bool:
@@ -2508,6 +2535,11 @@ def action_snapshot(frame_path: str | Path) -> dict[str, Any]:
     img = cv2.imread(str(frame_path))
     if img is None:
         raise ValueError(f"Cannot read frame: {frame_path}")
+    return action_snapshot_image(img, frame_path)
+
+
+def action_snapshot_image(img: np.ndarray, frame_path: str | Path = "") -> dict[str, Any]:
+    """Classify an already decoded controller frame without a PNG round trip."""
     actions = detect_actions(img)
     if actions.login_page:
         urgency = "navigation"

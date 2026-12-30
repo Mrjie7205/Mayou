@@ -16,7 +16,6 @@ import argparse
 import hashlib
 import json
 import os
-import re
 import shutil
 import sys
 import time
@@ -31,10 +30,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from src.engine.hand import Hand, Meld
-from src.engine.components import is_jiao, is_jvhua
-from src.engine.shanten import shanten
-from src.engine.tiles import ALL_KINDS, DECK_COUNT_PER_KIND, Tile, parse, parse_many
+from src.engine.hand import Hand
+from src.engine.tiles import DECK_COUNT_PER_KIND, parse, parse_many
 from src.engine.win_check import can_win
 from src.engine import action_policy as _action_policy
 from src.recognize import hand_reader, strip_segment as ss
@@ -73,30 +70,32 @@ DEFAULT_DEVICE_STRATEGY_PROFILES = {
     for device in BASELINE_DEVICES
 }
 
-# The button overlays the right player avatar. Its lower-left green area stays
-# inside the button but lands on empty table if a response disappears between
-# capture and input dispatch.
-PASS_POINT = (1145, 437)
-CHI_POINT = (715, 431)
-PENG_POINT = (860, 431)
-HU_POINT = (1005, 431)
-CONFIRM_POINT = (1185, 675)
-POPUP_CONFIRM_POINT = (640, 445)
-BAOJING_CONFIRM_POINT = (820, 440)
-SUBMIT_SELECTED_POINT = (640, 616)
-READY_POINT = (765, 610)
-PERMISSION_DENY_POINT = (640, 578)
-PERMISSION_GUIDANCE_CONFIRM_POINT = (640, 525)
-ROOM_ERROR_CONFIRM_POINT = (640, 525)
-ANNOUNCEMENT_CLOSE_POINT = (958, 108)
-PROMOTION_CLOSE_POINT = (1220, 85)
-VICTORY_BACK_POINT = (73, 50)
-WELFARE_CLOSE_POINT = (954, 159)
-PLAYER_INFO_CLOSE_POINT = (1183, 105)
-BEANS_POPUP_CLOSE_POINT = (943, 164)
-GAME_LAUNCH_POINT = (270, 530)
-TABLE_KEEPALIVE_POINT = (640, 350)
-DISCARD_TARGET = (640, 350)
+from tools.adb import game_commands
+from tools.adb.game_commands import (
+    PASS_POINT,
+    CHI_POINT,
+    PENG_POINT,
+    HU_POINT,
+    CONFIRM_POINT,
+    POPUP_CONFIRM_POINT,
+    BAOJING_CONFIRM_POINT,
+    SUBMIT_SELECTED_POINT,
+    READY_POINT,
+    PERMISSION_DENY_POINT as PERMISSION_DENY_POINT,
+    PERMISSION_GUIDANCE_CONFIRM_POINT,
+    ROOM_ERROR_CONFIRM_POINT,
+    ANNOUNCEMENT_CLOSE_POINT,
+    PROMOTION_CLOSE_POINT as PROMOTION_CLOSE_POINT,
+    VICTORY_BACK_POINT,
+    WELFARE_CLOSE_POINT as WELFARE_CLOSE_POINT,
+    PLAYER_INFO_CLOSE_POINT,
+    BEANS_POPUP_CLOSE_POINT,
+    GAME_LAUNCH_POINT,
+    TABLE_KEEPALIVE_POINT,
+    DISCARD_TARGET as DISCARD_TARGET,
+    discard_drag_target,
+)
+
 BOTTOM_BAND = (620, 718)
 HAND_X_FRAC = (0.14, 0.86)
 ACTION_COOLDOWN = 1.25
@@ -116,9 +115,6 @@ MIN_PROFILE_SELECTED_REMAP_CONFIDENCE = 0.55
 MIN_PROFILE_SELECTED_REMAP_MARGIN = 0.20
 
 
-def discard_drag_target(point: tuple[int, int] | list[int]) -> tuple[int, int]:
-    """Drag a hand tile vertically above its slot into the discard zone."""
-    return int(point[0]), DISCARD_TARGET[1]
 MIN_DEGRADED_TILE_CONFIDENCE = 0.35
 MIN_BASELINE_PARTIAL_TILE_CONFIDENCE = 0.75
 MIN_BASELINE_DUPLICATE_TOP_CONFIDENCE = 0.60
@@ -2601,525 +2597,6 @@ def choose_bottom_tile(img: np.ndarray) -> tuple[int, int] | None:
     return int(cx), int(cy)
 
 
-def strategy_melds(type_hints: list[str] | tuple[str, ...]) -> list[Meld]:
-    """Build count-correct conservative melds when some tile identities are hidden."""
-    dummy = Tile("L", 1)
-    melds = []
-    for hint in type_hints:
-        is_quad = hint in ("pao", "ti", "ti_or_pao", "quad_unknown")
-        melds.append(Meld("ti" if is_quad else "wei", (dummy,) * (4 if is_quad else 3)))
-    return melds
-
-
-def logical_meld_tile_count(self_layout: dict) -> int:
-    """Count stable physical meld cards without counting the pointer.
-
-    A clear ti/pao contributes four real cards.  A four-slot column containing
-    an occluded slot is temporarily pointer-covered and contributes three
-    until a clear frame proves the fourth card.
-    """
-    total = 0
-    for column in self_layout.get("columns", []):
-        hint = column.get("type_hint")
-        visible = int(column.get("visible_slots", 0))
-        if hint is None:
-            total += visible
-        elif hint in ("pao", "ti", "ti_or_pao", "quad_unknown"):
-            occupied_states = [
-                slot.get("state")
-                for slot in column.get("slots", [])
-                if slot.get("state") != "empty"
-            ]
-            total += 3 if "occluded" in occupied_states else 4
-        elif visible >= 2:
-            total += 3
-        else:
-            total += visible
-    return total
-
-
-def strategy_hand_quality(hand: dict, self_layout: dict) -> dict:
-    """Require a complete, unobscured 15-tile decision state."""
-    recognized = hand["top"] + hand["bottom"]
-    unknown_count = sum(code == "?" for code, _confidence in recognized)
-    min_confidence = min(
-        (confidence for _code, confidence in recognized), default=0.0,
-    )
-    best_confidence_by_code: dict[str, float] = {}
-    for code, confidence in recognized:
-        best_confidence_by_code[code] = max(
-            best_confidence_by_code.get(code, 0.0), confidence,
-        )
-    unresolved_low_confidence = [
-        (code, confidence)
-        for code, confidence in recognized
-        if confidence < MIN_STRATEGY_TILE_CONFIDENCE
-        and best_confidence_by_code.get(code, 0.0)
-        < MIN_STRATEGY_TILE_CONFIDENCE
-    ]
-    meld_tile_count = logical_meld_tile_count(self_layout)
-    visible_total = hand["detected_count"] + meld_tile_count
-    ambiguous_quad_count = sum(
-        int(column.get("visible_slots", 0)) >= 4
-        and any(
-            slot.get("state") == "occluded"
-            for slot in column.get("slots", [])
-        )
-        for column in self_layout.get("columns", [])
-    )
-    inferred_quad_count = 0
-    missing = 15 - visible_total
-    if 0 < missing <= ambiguous_quad_count:
-        # The pointer can cover both a real four-card ti/pao and an ordinary
-        # triplet.  The complete-hand invariant tells us how many ambiguous
-        # columns must contain a real fourth card without guessing which one.
-        inferred_quad_count = missing
-        meld_tile_count += missing
-        visible_total += missing
-    reasons = []
-    if visible_total != 15:
-        reasons.append(f"visible tile total is {visible_total}, expected 15")
-    if unknown_count:
-        reasons.append(f"{unknown_count} hand tile(s) are unknown")
-    if unresolved_low_confidence:
-        effective_min_confidence = min(
-            confidence for _code, confidence in unresolved_low_confidence
-        )
-        reasons.append(
-            f"minimum tile confidence {effective_min_confidence:.2f} is below "
-            f"{MIN_STRATEGY_TILE_CONFIDENCE:.2f}"
-        )
-    return {
-        "strategy_ready": not reasons,
-        "visible_total": visible_total,
-        "closed_tile_count": hand["detected_count"],
-        "meld_tile_count": meld_tile_count,
-        "ambiguous_quad_count": ambiguous_quad_count,
-        "inferred_occluded_quad_count": inferred_quad_count,
-        "unknown_count": unknown_count,
-        "min_confidence": round(float(min_confidence), 2),
-        "duplicate_supported_low_confidence_count": sum(
-            confidence < MIN_STRATEGY_TILE_CONFIDENCE
-            and best_confidence_by_code.get(code, 0.0)
-            >= MIN_STRATEGY_TILE_CONFIDENCE
-            for code, confidence in recognized
-        ),
-        "threshold": MIN_STRATEGY_TILE_CONFIDENCE,
-        "reasons": reasons,
-    }
-
-
-def response_hand_quality(hand: dict, self_layout: dict) -> dict:
-    """Validate the 13/14-tile state visible behind a response bar."""
-    recognized = hand["top"] + hand["bottom"]
-    unknown_count = sum(code == "?" for code, _confidence in recognized)
-    min_confidence = min(
-        (confidence for _code, confidence in recognized), default=0.0,
-    )
-    best_confidence_by_code: dict[str, float] = {}
-    for code, confidence in recognized:
-        best_confidence_by_code[code] = max(
-            best_confidence_by_code.get(code, 0.0), confidence,
-        )
-    unresolved_low_confidence = [
-        (code, confidence)
-        for code, confidence in recognized
-        if confidence < MIN_STRATEGY_TILE_CONFIDENCE
-        and best_confidence_by_code.get(code, 0.0) < MIN_STRATEGY_TILE_CONFIDENCE
-    ]
-    meld_tile_count = logical_meld_tile_count(self_layout)
-    visible_total = hand["detected_count"] + meld_tile_count
-    reasons = []
-    if hand.get("count_is_lower_bound") and visible_total < 14:
-        reasons.append("response hand count is only a lower bound")
-    if visible_total not in (13, 14):
-        reasons.append(
-            f"visible tile total is {visible_total}, expected 13 or 14"
-        )
-    if unknown_count:
-        reasons.append(f"{unknown_count} response tile(s) are unknown")
-    if unresolved_low_confidence:
-        effective_min_confidence = min(
-            confidence for _code, confidence in unresolved_low_confidence
-        )
-        reasons.append(
-            f"minimum tile confidence {effective_min_confidence:.2f} is below "
-            f"{MIN_STRATEGY_TILE_CONFIDENCE:.2f}"
-        )
-    return {
-        "strategy_ready": not reasons,
-        "visible_total": visible_total,
-        "closed_tile_count": hand["detected_count"],
-        "meld_tile_count": meld_tile_count,
-        "unknown_count": unknown_count,
-        "count_is_lower_bound": bool(hand.get("count_is_lower_bound")),
-        "min_confidence": round(float(min_confidence), 2),
-        "duplicate_supported_low_confidence_count": sum(
-            confidence < MIN_STRATEGY_TILE_CONFIDENCE
-            and best_confidence_by_code.get(code, 0.0)
-            >= MIN_STRATEGY_TILE_CONFIDENCE
-            for code, confidence in recognized
-        ),
-        "threshold": MIN_STRATEGY_TILE_CONFIDENCE,
-        "reasons": reasons,
-    }
-
-
-def rank_discard_codes(
-    hand_codes: list[str],
-    bottom_codes: list[str],
-    *,
-    pao_danger_codes: set[str] | None = None,
-    visible_discard_counts: dict[str, int] | None = None,
-    visible_public_counts: dict[str, int] | None = None,
-    meld_types: list[str] | tuple[str, ...] = (),
-) -> list[dict]:
-    """Rank bottom-row discards without running the slower Monte Carlo layer."""
-    pao_danger_codes = pao_danger_codes or set()
-    visible_discard_counts = visible_discard_counts or {}
-    visible_public_counts = visible_public_counts or {}
-    tiles = parse_many([code for code in hand_codes if code != "?"])
-    if len(tiles) < 2:
-        return []
-    hand = Hand.from_tiles(tiles, strategy_melds(meld_types))
-    options = []
-    for code in dict.fromkeys(code for code in bottom_codes if code != "?"):
-        tile = parse(code)
-        if hand.closed[tile] <= 0:
-            continue
-        after = hand.copy()
-        after.remove(tile)
-        neighbors = 0.0
-        for delta, weight in ((-1, 1.5), (1, 1.5), (-2, 0.7), (2, 0.7)):
-            number = tile.num + delta
-            if 1 <= number <= 10:
-                neighbors += hand.closed[Tile(tile.case, number)] * weight
-        other_case = "U" if tile.case == "L" else "L"
-        cross_case = hand.closed[Tile(other_case, tile.num)]
-        structure = (
-            (hand.closed[tile] - 1) * 4.0
-            + neighbors
-            + cross_case
-            + (0.5 if tile.is_red else 0.0)
-        )
-        after_shanten = shanten(after)
-        structural_draw_codes = []
-        remaining_structural_draws = 0
-        closed_tiles = list(after.closed.elements())
-        for draw in ALL_KINDS:
-            public_count = int(visible_public_counts.get(draw.code, 0))
-            if draw == tile:
-                public_count += 1
-            remaining = max(
-                0,
-                DECK_COUNT_PER_KIND - after.closed[draw] - public_count,
-            )
-            if remaining <= 0:
-                continue
-            forms_pair = after.closed[draw] >= 1
-            completes_group = any(
-                first == second == draw
-                or is_jvhua((first, second, draw))
-                or is_jiao((first, second, draw))
-                for first, second in combinations(closed_tiles, 2)
-            )
-            if forms_pair or completes_group:
-                structural_draw_codes.append(draw.code)
-                remaining_structural_draws += remaining
-        discard_cost = (
-            structure - STRUCTURAL_DRAW_WEIGHT * remaining_structural_draws
-        )
-        options.append({
-            "code": code,
-            "shanten_after": after_shanten,
-            "structural_draw_codes": structural_draw_codes,
-            "remaining_structural_draws": remaining_structural_draws,
-            # Compatibility aliases for existing panel/debug consumers.
-            "improving_codes": structural_draw_codes,
-            "remaining_improving_draws": remaining_structural_draws,
-            "structure_strength": round(structure, 2),
-            "discard_cost": round(discard_cost, 2),
-            "pao_danger": code in pao_danger_codes,
-            "visible_discard_count": visible_discard_counts.get(code, 0),
-        })
-    options.sort(key=lambda option: (
-        option["shanten_after"],
-        option["pao_danger"],
-        -option["visible_discard_count"],
-        option["discard_cost"],
-        option["code"],
-    ))
-    return options
-
-
-def evaluate_peng_claim(
-    hand_codes: list[str],
-    offered_code: str | None = None,
-    meld_types: list[str] | tuple[str, ...] = (),
-) -> dict:
-    """Take a peng only when the offered pair strictly improves shanten."""
-    parsed = parse_many([code for code in hand_codes if code != "?"])
-    counts = Counter(parsed)
-    if offered_code:
-        offered_tile = parse(offered_code)
-        pair_tiles = [offered_tile] if counts[offered_tile] == 2 else []
-    else:
-        pair_tiles = [tile for tile, count in counts.items() if count == 2]
-    if len(pair_tiles) != 1:
-        return {
-            "take": False,
-            "tile": None,
-            "reason": "offered peng pair is unavailable or ambiguous",
-        }
-    tile = pair_tiles[0]
-    hand = Hand.from_tiles(parsed, strategy_melds(meld_types))
-    before = shanten(hand)
-    after_hand = hand.copy()
-    after_hand.remove(tile)
-    after_hand.remove(tile)
-    after_hand.melds.append(Meld("peng", (tile,) * 3))
-    after = shanten(after_hand)
-    take = before > 0 and after < before
-    return {
-        "take": take,
-        "tile": tile.code,
-        "shanten_before": before,
-        "shanten_after": after,
-        "reason": (
-            "unique pair and peng strictly improves shanten"
-            if take else "preserve current hand or tenpai"
-        ),
-    }
-
-
-def evaluate_chi_claim(
-    hand_codes: list[str],
-    offered_code: str | None,
-    meld_types: list[str] | tuple[str, ...] = (),
-) -> dict:
-    """Take chi when the best legal support pair strictly improves shanten."""
-    if not offered_code:
-        return {"take": False, "offered_tile": None, "reason": "offered tile unknown"}
-    parsed = parse_many([code for code in hand_codes if code != "?"])
-    offered = parse(offered_code)
-    options = {}
-    for first_index, second_index in combinations(range(len(parsed)), 2):
-        support = (parsed[first_index], parsed[second_index])
-        triple = (offered, *support)
-        if not (is_jvhua(triple) or is_jiao(triple)):
-            continue
-        key = tuple(sorted(tile.code for tile in support))
-        options[key] = support
-    if not options:
-        return {
-            "take": False,
-            "offered_tile": offered_code,
-            "option_count": 0,
-            "reason": "no legal chi support pair is available",
-        }
-    hand = Hand.from_tiles(parsed, strategy_melds(meld_types))
-    before = shanten(hand)
-    ranked = []
-    for support in options.values():
-        after_hand = hand.copy()
-        for tile in support:
-            after_hand.remove(tile)
-        meld_type = (
-            "chi_jvhua"
-            if is_jvhua((offered, *support)) else "chi_jiao"
-        )
-        after_hand.melds.append(Meld(meld_type, (offered, *support)))
-        after = shanten(after_hand)
-        closed_counts = Counter(after_hand.closed)
-        remaining_draws = 0
-        for case in ("L", "U"):
-            for number in range(1, 11):
-                tile = Tile(case, number)
-                drawn = after_hand.copy()
-                drawn.add(tile)
-                if shanten(drawn) < after:
-                    remaining_draws += max(0, 4 - closed_counts[tile])
-        ranked.append({
-            "support_tiles": [tile.code for tile in support],
-            "meld_type": meld_type,
-            "shanten_after": after,
-            "remaining_improving_draws": remaining_draws,
-        })
-    ranked.sort(key=lambda item: (
-        item["shanten_after"],
-        -item["remaining_improving_draws"],
-        item["support_tiles"],
-    ))
-    selected = ranked[0]
-    take = before > 0 and selected["shanten_after"] < before
-    return {
-        "take": take,
-        "offered_tile": offered_code,
-        "support_tiles": selected["support_tiles"],
-        "meld_type": selected["meld_type"],
-        "option_count": len(ranked),
-        "shanten_before": before,
-        "shanten_after": selected["shanten_after"],
-        "option_evaluations": ranked,
-        "reason": (
-            "best legal chi option strictly improves shanten"
-            if take else "preserve current hand or tenpai"
-        ),
-    }
-
-
-def evaluate_chi_choice_options(
-    hand_codes: list[str],
-    options: list[dict],
-    meld_types: list[str] | tuple[str, ...] = (),
-    prior_claim_codes: list[str] | tuple[str, ...] = (),
-) -> dict:
-    """Choose the concrete chi combination after the client expands it."""
-    parsed = parse_many([code for code in hand_codes if code != "?"])
-    hand = Hand.from_tiles(parsed, strategy_melds(meld_types))
-    inherited_claim = None
-    if len(prior_claim_codes) == 3:
-        claimed = parse_many(list(prior_claim_codes))
-        offered, first, second = claimed
-        remaining = list(parsed)
-        try:
-            remaining.remove(first)
-            remaining.remove(second)
-        except ValueError:
-            pass
-        else:
-            triple = (offered, first, second)
-            if is_jvhua(triple) or is_jiao(triple):
-                meld_type = "chi_jvhua" if is_jvhua(triple) else "chi_jiao"
-                hand = Hand.from_tiles(remaining, strategy_melds(meld_types))
-                hand.melds.append(Meld(meld_type, triple))
-                parsed = remaining
-                inherited_claim = {
-                    "codes": [tile.code for tile in claimed],
-                    "support_tiles": [first.code, second.code],
-                    "meld_type": meld_type,
-                }
-    before = shanten(hand)
-    ranked = []
-    for option in options:
-        tiles = option.get("tiles") or []
-        codes = [tile.get("code") for tile in tiles]
-        confidences = [float(tile.get("confidence", 0.0)) for tile in tiles]
-        if len(codes) != 3 or any(not code or code == "?" for code in codes):
-            continue
-        if min(confidences, default=0.0) < 0.65:
-            continue
-        variants = []
-        for mask in range(8):
-            resolved_codes = []
-            for index, code in enumerate(codes):
-                if mask & (1 << index):
-                    code = ("U" if code.startswith("L") else "L") + code[1:]
-                resolved_codes.append(code)
-            try:
-                triple = tuple(parse(code) for code in resolved_codes)
-            except (TypeError, ValueError):
-                continue
-            if is_jvhua(triple) or is_jiao(triple):
-                variants.append((mask.bit_count(), resolved_codes, triple))
-        if not variants:
-            continue
-        _flip_count, codes, triple = min(variants, key=lambda item: item[0])
-        offered, first, second = triple
-        available = Counter(parsed)
-        resolved_support = []
-        for support in (first, second):
-            if available[support] > 0:
-                resolved = support
-            else:
-                alternate = Tile(
-                    "U" if support.case == "L" else "L", support.num,
-                )
-                resolved = alternate if available[alternate] > 0 else None
-            if resolved is None:
-                break
-            available[resolved] -= 1
-            resolved_support.append(resolved)
-        if len(resolved_support) != 2:
-            continue
-        after_hand = hand.copy()
-        after_hand.remove(resolved_support[0])
-        after_hand.remove(resolved_support[1])
-        meld_type = "chi_jvhua" if is_jvhua(triple) else "chi_jiao"
-        after_hand.melds.append(Meld(meld_type, triple))
-        after = shanten(after_hand)
-        improving_codes = []
-        remaining_draws = 0
-        closed_counts = Counter(after_hand.closed)
-        for case in ("L", "U"):
-            for number in range(1, 11):
-                tile = Tile(case, number)
-                drawn = after_hand.copy()
-                drawn.add(tile)
-                if shanten(drawn) < after:
-                    improving_codes.append(tile.code)
-                    remaining_draws += max(0, 4 - closed_counts[tile])
-        ranked.append({
-            "index": int(option.get("index", len(ranked))),
-            "point": option.get("point"),
-            "tiles": codes,
-            "offered_tile": codes[0],
-            "support_tiles": codes[1:],
-            "resolved_hand_support_tiles": [
-                tile.code for tile in resolved_support
-            ],
-            "meld_type": meld_type,
-            "shanten_before": before,
-            "shanten_after": after,
-            "improving_codes": improving_codes,
-            "remaining_improving_draws": remaining_draws,
-            "prior_claim": inherited_claim,
-        })
-    ranked.sort(key=lambda item: (
-        item["shanten_after"],
-        -item["remaining_improving_draws"],
-        item["resolved_hand_support_tiles"],
-        item["index"],
-    ))
-    if not ranked:
-        fallback = (
-            next(
-                (option for option in options if option.get("point")), None,
-            )
-            if len(options) == 1 else None
-        )
-        return {
-            "status": "recommendation" if fallback else "needs_review",
-            "take": bool(fallback),
-            "selected_index": fallback.get("index") if fallback else None,
-            "point": fallback.get("point") if fallback else None,
-            "reason": (
-                "choose the first visible client-validated chi option"
-                if fallback
-                else "multiple chi options are not clear enough to rank"
-                if len(options) > 1
-                else "no readable chi option is available"
-            ),
-            "ranked_options": [],
-        }
-    selected = ranked[0]
-    return {
-        "status": "recommendation",
-        "take": True,
-        "selected_index": selected["index"],
-        "point": selected["point"],
-        "offered_tile": selected["offered_tile"],
-        "support_tiles": selected["support_tiles"],
-        "meld_type": selected["meld_type"],
-        "shanten_before": selected["shanten_before"],
-        "shanten_after": selected["shanten_after"],
-        "remaining_improving_draws": selected["remaining_improving_draws"],
-        "prior_claim": inherited_claim,
-        "reason": "select the chi option with the best shanten and draw capacity",
-        "ranked_options": ranked,
-    }
-
-
 def evaluate_response_interest(
     hand_codes: list[str],
     offered_code: str | None,
@@ -3210,16 +2687,6 @@ def choose_chi_response(
     return decision
 
 
-def choose_chi_response_state(
-    hand: dict,
-    self_layout: dict,
-    offered_code: str | None = None,
-) -> dict:
-    return _action_policy.choose_chi_response_state(
-        hand, self_layout, offered_code,
-    )
-
-
 def choose_peng_response(
     img: np.ndarray,
     offered_code: str | None = None,
@@ -3229,16 +2696,6 @@ def choose_peng_response(
     hand = hand_reader.read_hand_image(img, templates, action_bar=True)
     self_layout = detect_meld_pile_layouts(img, templates)["self"]
     return choose_peng_response_state(hand, self_layout, offered_code)
-
-
-def choose_peng_response_state(
-    hand: dict,
-    self_layout: dict,
-    offered_code: str | None = None,
-) -> dict:
-    return _action_policy.choose_peng_response_state(
-        hand, self_layout, offered_code,
-    )
 
 
 def _column_receipt_summary(column: dict) -> dict:
@@ -3715,125 +3172,6 @@ def choose_strategy_discard(
         additional_pao_danger_codes=additional_pao_danger_codes,
         frame_token=frame_token,
     ))
-
-
-def choose_strategy_discard_state(
-    hand: dict,
-    pile_layouts: dict,
-    discard_piles: dict,
-    *,
-    additional_pao_danger_codes: set[str] | None = None,
-) -> dict:
-    """Choose a discard from already recognized state without re-reading pixels."""
-    strategy_signals = pile_strategy_signals(pile_layouts, discard_piles)
-    combined_pao_danger = set(strategy_signals["pao_danger_tiles"])
-    combined_pao_danger.update(additional_pao_danger_codes or set())
-    strategy_signals["local_pao_danger_tiles"] = list(
-        strategy_signals["pao_danger_tiles"]
-    )
-    strategy_signals["pao_danger_tiles"] = sorted(combined_pao_danger)
-    hand_quality = strategy_hand_quality(hand, pile_layouts["self"])
-    meld_types = [
-        column["type_hint"] for column in pile_layouts["self"]["columns"]
-    ]
-    bottom_codes = [code for code, _confidence in hand["bottom"]]
-    trusted_codes = [code for code, _confidence in hand["top"] + hand["bottom"]]
-    degraded_mode = bool(
-        not hand_quality["strategy_ready"]
-        and hand_quality["visible_total"] in (15, 16)
-        and hand_quality["unknown_count"] == 0
-    )
-    if not hand_quality["strategy_ready"] and not degraded_mode:
-        return {
-            "point": None,
-            "code": None,
-            "confidence": 0.0,
-            "strategy_ready": False,
-            "status": "needs_review",
-            "hand_codes": hand["codes"],
-            "trusted_codes": [],
-            "detected_count": hand["detected_count"],
-            "unknown_count": hand["codes"].count("?"),
-            "ranked_options": [],
-            "hand_quality": hand_quality,
-            "meld_pile_layouts": pile_layouts,
-            "discard_piles": discard_piles,
-            "strategy_signals": strategy_signals,
-            "reason": "; ".join(hand_quality["reasons"]),
-        }
-    ranked = rank_discard_codes(
-        trusted_codes,
-        bottom_codes,
-        pao_danger_codes=combined_pao_danger,
-        visible_discard_counts=strategy_signals["visible_discard_counts"],
-        visible_public_counts=strategy_signals["visible_public_counts"],
-        meld_types=meld_types,
-    )
-    candidate_threshold = (
-        MIN_DEGRADED_TILE_CONFIDENCE
-        if degraded_mode else MIN_STRATEGY_TILE_CONFIDENCE
-    )
-    bottom_rows = list(zip(hand["bottom"], hand["positions"]["bottom"]))
-    for option in ranked:
-        candidates = [
-            (index, confidence, position)
-            for index, ((code, confidence), position) in enumerate(bottom_rows)
-            if code == option["code"]
-            and confidence >= candidate_threshold
-        ]
-        if not candidates:
-            continue
-        index, confidence, position = max(candidates, key=lambda row: row[1])
-        point = (
-            int(position["x"] + position["w"] / 2),
-            int(position["y"] + position["h"] / 2),
-        )
-        return {
-            "point": point,
-            "code": option["code"],
-            "confidence": round(float(confidence), 2),
-            "strategy_ready": True,
-            "status": "recommendation",
-            "decision_mode": (
-                "degraded_quad_turn"
-                if degraded_mode and hand_quality["visible_total"] == 16
-                else "degraded_complete_hand" if degraded_mode else "strict"
-            ),
-            "bottom_index": index,
-            "hand_codes": hand["codes"],
-            "trusted_codes": trusted_codes,
-            "detected_count": hand["detected_count"],
-            "unknown_count": hand["codes"].count("?"),
-            "ranked_options": ranked,
-            "hand_quality": hand_quality,
-            "meld_pile_layouts": pile_layouts,
-            "discard_piles": discard_piles,
-            "strategy_signals": strategy_signals,
-            "reason": (
-                "complete hand with no unknown tiles; use degraded confidence "
-                "fallback and collect for audit"
-                if degraded_mode else
-                "minimize shanten, avoid pao danger, prefer exposed dead tiles, "
-                "then balance weak structure against live public draw capacity"
-            ),
-        }
-    return {
-        "point": None,
-        "code": None,
-        "confidence": 0.0,
-        "strategy_ready": False,
-        "status": "needs_review",
-        "hand_codes": hand["codes"],
-        "trusted_codes": trusted_codes,
-        "detected_count": hand["detected_count"],
-        "unknown_count": hand["codes"].count("?"),
-        "ranked_options": ranked,
-        "hand_quality": hand_quality,
-        "meld_pile_layouts": pile_layouts,
-        "discard_piles": discard_piles,
-        "strategy_signals": strategy_signals,
-        "reason": "no bottom tile reached the strategy confidence threshold",
-    }
 
 
 # Keep the pixel/ADB adapter API stable while making the engine module the
@@ -9686,16 +9024,11 @@ def next_seq() -> int:
 
 
 def write_command(name: str, lines: list[str]) -> Path:
-    COMMANDS.mkdir(parents=True, exist_ok=True)
-    path = COMMANDS / f"{next_seq():04d}-{name}.cmd"
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
-    return path
+    return game_commands.write_command(name, lines, directory=COMMANDS, sequence=next_seq())
 
 
 def command_pending() -> bool:
-    return any(COMMANDS.glob("*.cmd"))
+    return game_commands.command_pending(COMMANDS)
 
 
 def current_action_event_id(

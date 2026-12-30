@@ -60,16 +60,21 @@ def fuse_multiview_snapshots(
     snapshots: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     """Cross-fill hidden opponent group identities from each player's own view."""
+    single = len(snapshots) == 1
+    order = tuple(snapshots) if single else DEVICE_ORDER
     player_groups = {
         device: _self_groups(snapshot)
         for device, snapshot in snapshots.items()
-        if device in DEVICE_ORDER
+        if device in order
     }
     viewers = {}
     for viewer, snapshot in snapshots.items():
-        if viewer not in DEVICE_ORDER:
+        if viewer not in order:
             continue
-        device_map = relative_device_map(viewer)
+        device_map = (
+            {"self": viewer, "left": "left", "top": "top", "right": "right"}
+            if single else relative_device_map(viewer)
+        )
         local_layouts = snapshot.get("meld_pile_layouts", {})
         opponents = {}
         danger_codes = set()
@@ -127,7 +132,7 @@ def fuse_multiview_snapshots(
         }
     return {
         "schema": "mayou.multiview.v1",
-        "device_order": list(DEVICE_ORDER),
+        "device_order": list(order),
         "players": {
             device: {"self_groups": groups}
             for device, groups in player_groups.items()

@@ -1201,6 +1201,20 @@ def _recommend_action(
                         "select the highest deterministic full-EV discard"
                     ),
                 })
+            if full_strategy.get("unavailable_reason") == "unverified_quad_turn":
+                decision["reason"] = "跑提后共 16 张，保留基础建议，暂不估算胡牌收益"
+            elif full_candidates and full_strategy.get("strategy_variant") == "rules_v1":
+                selected = next(
+                    (row for row in full_strategy["ranked_options"] if row["code"] == full_code),
+                    {},
+                )
+                attack = selected.get("attack") or {}
+                detail = (
+                    f"可胡 {attack['live_wait_count']} 张"
+                    if attack.get("live_wait_count")
+                    else f"可改善牌形 {attack.get('improving_count', 0)} 张"
+                )
+                decision["reason"] = f"按公开牌和送跑风险选牌，{detail}"
             decision["strategy"] = {
                 "selection_policy": (
                     "strict_shanten_guarded_full_ev"
@@ -1216,6 +1230,8 @@ def _recommend_action(
                 "disagrees": bool(full_code and full_code != fast_code),
                 "candidate_evaluation": {
                     "mode": (
+                        "expanded_for_dead_wait_or_run"
+                        if full_strategy.get("frontier_expanded") else
                         "minimum_shanten_clickable_candidates"
                         if full_strategy.get("shanten_prefilter_applied")
                         else "all_clickable_candidates"

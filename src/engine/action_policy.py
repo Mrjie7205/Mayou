@@ -11,7 +11,8 @@ from functools import lru_cache
 from itertools import combinations
 from typing import Any
 
-from src.engine.components import is_jiao, is_jvhua
+from src.engine.components import SUPPORT_PAIRS, is_jiao, is_jvhua, structural_draws
+from src.engine.monte_carlo import remaining_tile_pool
 from src.engine.hand import Hand, Meld
 from src.engine.shanten import shanten
 from src.engine.tiles import (
@@ -65,12 +66,11 @@ def _normalize_tile_code(code: str | None) -> str | None:
 def strategy_melds(
     type_hints: list[str] | tuple[str, ...],
 ) -> list[Meld]:
-    dummy = Tile("L", 1)
     result = []
     for hint in type_hints:
         is_quad = hint in ("pao", "ti", "ti_or_pao", "quad_unknown")
         result.append(
-            Meld("ti" if is_quad else "wei", (dummy,) * (4 if is_quad else 3)),
+            Meld(hint, (), 4 if is_quad else 3),
         )
     return result
 
@@ -216,9 +216,9 @@ def _remaining_improving_draws(
     closed_counts = tuple(
         int(hand.closed.get(tile, 0)) for tile in ALL_KINDS
     )
-    meld_shapes = tuple(
-        sorted((meld.type, meld.size) for meld in hand.melds)
-    )
+    # A known peng can win on the fourth copy. Preserve its identity in
+    # the cache so two otherwise identical hands can have different waits.
+    melds = tuple(hand.melds)
     public_counts = tuple(sorted(
         (
             str(code),
@@ -228,7 +228,7 @@ def _remaining_improving_draws(
     ))
     codes, count = _cached_remaining_improving_draws(
         closed_counts,
-        meld_shapes,
+        melds,
         public_counts,
     )
     return list(codes), count
@@ -237,7 +237,7 @@ def _remaining_improving_draws(
 @lru_cache(maxsize=RESPONSE_DRAW_CACHE_SIZE)
 def _cached_remaining_improving_draws(
     closed_counts: tuple[int, ...],
-    meld_shapes: tuple[tuple[str, int], ...],
+    melds: tuple[Meld, ...],
     public_counts: tuple[tuple[str, int], ...],
 ) -> tuple[tuple[str, ...], int]:
     closed = Counter({
@@ -245,13 +245,8 @@ def _cached_remaining_improving_draws(
         for tile, count in zip(ALL_KINDS, closed_counts)
         if count
     })
-    dummy = ALL_KINDS[0]
-    melds = [
-        Meld(meld_type, (dummy,) * size)
-        for meld_type, size in meld_shapes
-    ]
     codes, count = _compute_remaining_improving_draws(
-        Hand(closed=closed, melds=melds),
+        Hand(closed=closed, melds=list(melds)),
         dict(public_counts),
     )
     return tuple(codes), count
@@ -298,15 +293,11 @@ def _compute_remaining_improving_draws(
             drawn.add(tile)
             if shanten(drawn) < current:
                 improving.append(tile)
+    unseen = remaining_tile_pool(hand, Counter({t: public[t.code] for t in ALL_KINDS}))
     live_codes = []
     live_count = 0
     for tile in improving:
-        remaining = max(
-            0,
-            DECK_COUNT_PER_KIND
-            - hand.closed[tile]
-            - int(public.get(tile.code, 0)),
-        )
+        remaining = unseen[tile]
         if remaining:
             live_codes.append(tile.code)
             live_count += remaining
@@ -326,6 +317,8 @@ def _rank_post_claim_discards(
     discard_counts = visible_discard_counts or {}
     options = []
     for discard in sorted(hand.closed, key=lambda tile: tile.code):
+        if hand.closed[discard] >= 3:
+            continue
         after = hand.copy()
         after.remove(discard)
         public_after = public.copy()
@@ -380,10 +373,12 @@ def rank_discard_codes(
     if len(tiles) < 2:
         return []
     hand = Hand.from_tiles(tiles, strategy_melds(meld_types))
+    public = Counter({t: int(visible_public_counts.get(t.code, 0)) for t in ALL_KINDS})
+    unseen = remaining_tile_pool(hand, public)
     options = []
     for code in dict.fromkeys(code for code in bottom_codes if code != "?"):
         tile = parse(code)
-        if hand.closed[tile] <= 0:
+        if not 0 < hand.closed[tile] < 3:
             continue
         after = hand.copy()
         after.remove(tile)
@@ -400,29 +395,14 @@ def rank_discard_codes(
             + (0.5 if tile.is_red else 0.0)
         )
         after_shanten = shanten(after)
-        structural_draw_codes = []
-        remaining_structural_draws = 0
-        closed_tiles = list(after.closed.elements())
-        for draw in ALL_KINDS:
-            public_count = int(visible_public_counts.get(draw.code, 0))
-            if draw == tile:
-                public_count += 1
-            remaining = max(
-                0,
-                DECK_COUNT_PER_KIND - after.closed[draw] - public_count,
-            )
-            if remaining <= 0:
-                continue
-            forms_pair = after.closed[draw] >= 1
-            completes_group = any(
-                first == second == draw
-                or is_jvhua((first, second, draw))
-                or is_jiao((first, second, draw))
-                for first, second in combinations(closed_tiles, 2)
-            )
-            if forms_pair or completes_group:
-                structural_draw_codes.append(draw.code)
-                remaining_structural_draws += remaining
+        structural_draw_codes, remaining_structural_draws = structural_draws(
+            after.closed, unseen,
+        )
+        live_waits = [
+            w for w in waiting_tiles(after) if unseen[w]
+        ] if after_shanten == 0 else []
+        live_count = sum(unseen[w] for w in live_waits)
+        exhausted = after_shanten == 0 and not live_count and after.total_size() == 14
         discard_cost = (
             structure - STRUCTURAL_DRAW_WEIGHT * remaining_structural_draws
         )
@@ -431,8 +411,14 @@ def rank_discard_codes(
             "shanten_after": after_shanten,
             "structural_draw_codes": structural_draw_codes,
             "remaining_structural_draws": remaining_structural_draws,
-            "improving_codes": structural_draw_codes,
-            "remaining_improving_draws": remaining_structural_draws,
+            "live_wait_count": live_count,
+            "exhausted_wait": exhausted,
+            "improving_codes": (
+                [w.code for w in live_waits] if after_shanten == 0 else structural_draw_codes
+            ),
+            "remaining_improving_draws": (
+                live_count if after_shanten == 0 else remaining_structural_draws
+            ),
             "structure_strength": round(structure, 2),
             "discard_cost": round(discard_cost, 2),
             "pao_danger": code in pao_danger_codes,
@@ -449,13 +435,18 @@ def rank_discard_codes(
                 "discard_is_red": bool(tile.is_red),
             })
         options.append(option)
-    baseline_key = lambda option: (
-        option["shanten_after"],
-        option["pao_danger"],
-        -option["visible_discard_count"],
-        option["discard_cost"],
-        option["code"],
-    )
+    if not options:
+        return []
+
+    def baseline_key(option):
+        return (
+            option["shanten_after"],
+            option["pao_danger"],
+            -option["visible_discard_count"],
+            option["discard_cost"],
+            option["code"],
+        )
+
     if strategy_profile == SAFE_STRATEGY_PROFILE:
         options.sort(key=lambda option: (
             option["shanten_after"],
@@ -539,6 +530,8 @@ def rank_discard_codes(
             })
     else:
         options.sort(key=baseline_key)
+    # A zero-copy wait cannot outrank a live alternative on distance alone.
+    options.sort(key=lambda option: option["exhausted_wait"])
     if strategy_profile != BASELINE_STRATEGY_PROFILE:
         for rank, option in enumerate(options, start=1):
             option["rank"] = rank
@@ -588,7 +581,7 @@ def evaluate_peng_claim(
     after_hand.melds.append(Meld("peng", (tile,) * 3))
     after = shanten(after_hand)
     public_after = Counter(visible_public_counts or {})
-    public_after[tile.code] += 2
+    public_after[tile.code] = max(1, public_after[tile.code]) + 2
     improves = before > 0 and after < before
     post_discard_options = []
     selected_post_discard = None
@@ -654,6 +647,12 @@ def evaluate_peng_claim(
     take = (
         improves and (not gate_live_draws or remaining_draws > 0)
     ) or value_take
+    if take and (
+        selected_post_shanten is None or selected_post_shanten > before
+        or selected_post_discard["pao_danger"]
+    ):
+        take = False
+        value_take = False
     result = {
         "take": take,
         "tile": tile.code,
@@ -676,7 +675,8 @@ def evaluate_peng_claim(
             if take
             else "preserve current hand or tenpai"
             if not improves
-            else "peng improves shanten but every follow-up draw is exhausted"
+            else "mandatory discard is unsafe or worsens the hand"
+            if remaining_draws else "peng improves shanten but every follow-up draw is exhausted"
         ),
         "claim_evidence": {
             "shanten_gain": before - after,
@@ -713,6 +713,22 @@ def evaluate_peng_claim(
     return result
 
 
+def _mandatory_groups(remaining: Counter, offered: Tile):
+    """Enumerate every legal way to put down the remaining offered copies."""
+    if not remaining[offered]:
+        yield ()
+        return
+    if remaining[offered] >= 3:
+        return
+    for a, b in SUPPORT_PAIRS[offered]:
+        group = (offered, a, b)
+        required = Counter(group)
+        if not required <= remaining or any(remaining[t] >= 3 for t in required):
+            continue
+        for rest in _mandatory_groups(remaining - required, offered):
+            yield (group, *rest)
+
+
 def evaluate_chi_claim(
     hand_codes: list[str],
     offered_code: str | None,
@@ -734,8 +750,11 @@ def evaluate_chi_claim(
     parsed = parse_many([code for code in hand_codes if code != "?"])
     offered = parse(offered_code)
     options: dict[tuple[str, ...], tuple[Tile, Tile]] = {}
+    held = Counter(parsed)
     for first_index, second_index in combinations(range(len(parsed)), 2):
         support = (parsed[first_index], parsed[second_index])
+        if any(held[t] >= 3 for t in support):
+            continue
         triple = (offered, *support)
         if is_jvhua(triple) or is_jiao(triple):
             options[tuple(sorted(tile.code for tile in support))] = support
@@ -750,7 +769,16 @@ def evaluate_chi_claim(
     before = shanten(hand)
     ranked = []
     pending_draw_analysis = []
-    for support in options.values():
+    plans = [
+        (support, groups) for support in options.values()
+        for groups in _mandatory_groups(held - Counter(support), offered)
+    ]
+    if not plans:
+        return {
+            "take": False, "offered_tile": offered_code, "option_count": 0,
+            "reason": "no legal mandatory group for the remaining offered tile",
+        }
+    for support, groups in plans:
         after_hand = hand.copy()
         for tile in support:
             after_hand.remove(tile)
@@ -761,8 +789,19 @@ def evaluate_chi_claim(
         after_hand.melds.append(Meld(meld_type, (offered, *support)))
         after = shanten(after_hand)
         public_after = Counter(visible_public_counts or {})
+        public_after[offered.code] = max(1, public_after[offered.code])
         public_after.update(tile.code for tile in support)
+        for group in groups:
+            for tile in group:
+                after_hand.remove(tile)
+                public_after[tile.code] += 1
+            after_hand.melds.append(Meld(
+                "chi_jvhua" if is_jvhua(group) else "chi_jiao", group,
+            ))
+        if groups:
+            after = shanten(after_hand)
         item = {
+            "mandatory_groups": [[t.code for t in group] for group in groups],
             "support_tiles": [tile.code for tile in support],
             "meld_type": meld_type,
             "shanten_after": after,
@@ -888,10 +927,15 @@ def evaluate_chi_claim(
         not gate_live_draws
         or selected["remaining_improving_draws"] > 0
     ) or value_take
+    follow = next(iter(selected["post_claim_discard_options"]), None)
+    if take and (not follow or follow["shanten_after"] > before or follow["pao_danger"]):
+        take = False
+        value_take = False
     result = {
         "take": take,
         "offered_tile": offered_code,
         "support_tiles": selected["support_tiles"],
+        "mandatory_groups": selected["mandatory_groups"],
         "meld_type": selected["meld_type"],
         "option_count": len(ranked),
         "shanten_before": before,
@@ -911,6 +955,8 @@ def evaluate_chi_claim(
             if take
             else "preserve current hand or tenpai"
             if not improves
+            else "mandatory discard is unsafe or worsens the hand"
+            if selected["remaining_improving_draws"]
             else "chi improves shanten but every follow-up draw is exhausted"
         ),
         "claim_evidence": {
@@ -1021,13 +1067,15 @@ def evaluate_chi_choice_options(
         available = Counter(parsed)
         resolved_support = []
         for support in (first, second):
+            if hand.closed[support] >= 3:
+                break
             if available[support] > 0:
                 resolved = support
             else:
                 alternate = Tile(
                     "U" if support.case == "L" else "L", support.num,
                 )
-                resolved = alternate if available[alternate] > 0 else None
+                resolved = alternate if 0 < available[alternate] < 3 else None
             if resolved is None:
                 break
             available[resolved] -= 1

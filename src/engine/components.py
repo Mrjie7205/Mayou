@@ -6,9 +6,10 @@
 from __future__ import annotations
 
 from collections import Counter
+from itertools import combinations_with_replacement
 from typing import Iterator
 
-from src.engine.tiles import Tile
+from src.engine.tiles import ALL_KINDS, Tile
 
 
 RED_NUMS = frozenset({2, 7, 10})
@@ -37,6 +38,32 @@ def is_jiao(triple: tuple[Tile, Tile, Tile]) -> bool:
     # 一个 case 出现 2 次，另一个出现 1 次
     case_count = Counter(cases)
     return sorted(case_count.values()) == [1, 2]
+
+
+# Shared by discard ranking and claim legality. A red rank can form a
+# same-rank jiao, but a 2-7-10 phrase must stay in one case.
+SUPPORT_PAIRS = {
+    draw: tuple(
+        (a, b) for a, b in combinations_with_replacement(ALL_KINDS, 2)
+        if is_jvhua((a, b, draw)) or is_jiao((a, b, draw))
+    )
+    for draw in ALL_KINDS
+}
+
+
+def structural_draws(closed: Counter, unseen: Counter) -> tuple[list[str], int]:
+    codes = []
+    total = 0
+    for draw, pairs in SUPPORT_PAIRS.items():
+        if unseen[draw] <= 0:
+            continue
+        if 0 < closed[draw] < 3 or any(
+            0 < closed[a] < 3 and (1 + (a == b)) <= closed[b] < 3
+            for a, b in pairs
+        ):
+            codes.append(draw.code)
+            total += unseen[draw]
+    return codes, total
 
 
 def possible_components_at(anchor: Tile, tiles: Counter) -> Iterator[tuple[Tile, ...]]:

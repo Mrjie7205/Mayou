@@ -342,14 +342,15 @@ def check_pipeline_files(
     *,
     target: str = "V1-5",
     now: float | None = None,
+    session_dir: str | Path | None = None,
     **thresholds: Any,
 ) -> dict[str, Any]:
-    root = Path(root)
+    runtime = Path(session_dir) if session_dir else Path(root) / "runtime"
     now = time.time() if now is None else float(now)
     paths = {
-        "controller": root / "runtime" / "live_state.json",
-        "validation": root / "runtime" / "validation" / "live.json",
-        "ledger": root / "runtime" / "ledger" / target / "live.json",
+        "controller": runtime / "live_state.json",
+        "validation": runtime / "validation" / "live.json",
+        "ledger": runtime / "ledger" / target / "live.json",
     }
     payloads: dict[str, dict[str, Any]] = {}
     read_checks: list[dict[str, str]] = []
@@ -386,6 +387,7 @@ def parse_args() -> argparse.Namespace:
         description="Validate the Mayou live single-view pipeline.",
     )
     parser.add_argument("--root", default=".")
+    parser.add_argument("--session-dir", help="Single-account session directory")
     parser.add_argument("--target", default="V1-5")
     parser.add_argument("--max-controller-age", type=float, default=3.0)
     parser.add_argument("--max-validation-age", type=float, default=5.0)
@@ -399,6 +401,7 @@ def main() -> int:
     args = parse_args()
     report = check_pipeline_files(
         args.root,
+        session_dir=args.session_dir,
         target=args.target,
         max_controller_age=args.max_controller_age,
         max_validation_age=args.max_validation_age,

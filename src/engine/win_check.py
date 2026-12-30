@@ -38,6 +38,8 @@ _PARTITION_CACHE_SIZE = 65536
 def can_win(hand: Hand, win_tile: Tile | None = None) -> bool:
     if standard_can_win(hand, win_tile):
         return True
+    if win_tile is not None:
+        return False  # Opening bonuses are not ordinary draws.
     if check_xiao_qi_dui(hand, win_tile):
         return True
     if check_shuang_long(hand, win_tile):
@@ -61,28 +63,38 @@ def standard_can_win(hand: Hand, win_tile: Tile | None = None) -> bool:
     counts = [0] * len(ALL_KINDS)
     for tile, count in hand.closed.items():
         counts[_TILE_INDEX[tile]] = int(count)
+    pairs = sum(m.size == 4 for m in hand.melds)
     if win_tile is not None:
+        if win_tile in upgrade_tiles(hand):
+            return locked_win(tuple(counts), n_menzi_needed, pairs + 1)
         counts[_TILE_INDEX[win_tile]] += 1
-    count_key = tuple(counts)
+    return locked_win(tuple(counts), n_menzi_needed, pairs)
 
-    # 副露已含的提数（提=4张组件）
-    meld_ti = sum(1 for m in hand.melds if m.type in ("ti", "an_ti"))
 
-    # 全局 k=m 约束：暗手对数 k_an = 暗手提数 m_an + meld_ti
-    # 枚举 k_an ∈ [0, 2]
-    for k_an in range(3):
-        m_an = k_an - meld_ti
-        if m_an < 0:
-            continue
-        j_an = n_menzi_needed - k_an - m_an
-        if j_an < 0:
-            continue
-        # 张数验证：2*k + 4*m + 3*j == target_tiles
-        if 2 * k_an + 4 * m_an + 3 * j_an != target_tiles:
-            continue
-        if _partition_counts(count_key, k_an, m_an, j_an):
-            return True
-    return False
+def upgrade_tiles(hand: Hand) -> frozenset[Tile]:
+    return frozenset(
+        m.tiles[0] for m in hand.melds
+        if m.type in ("wei", "peng", "an_ke", "kan", "kan_or_wei")
+        and len(m.tiles) == 3 and len(set(m.tiles)) == 1
+    )
+
+
+@lru_cache(maxsize=65536)
+def locked_win(counts: tuple[int, ...], groups: int, pairs: int) -> bool:
+    """Strip indivisible triples/quads before any pair, phrase or jiao branch."""
+    if max(counts) >= 3:
+        rest = list(counts)
+        for index, count in enumerate(counts):
+            if count > 4:
+                return False
+            if count >= 3:
+                rest[index] = 0
+                groups -= 1
+                pairs += count == 4
+        counts = tuple(rest)
+    if groups < pairs or 3 * groups - pairs != sum(counts):
+        return False
+    return _partition_counts(counts, pairs, 0, groups - pairs)
 
 
 def _partition_into_reference(
@@ -268,6 +280,8 @@ def check_shuang_long(hand: Hand, win_tile: Tile | None = None) -> bool:
     """
     if hand.melds:
         return False
+    if hand.closed_size() + int(win_tile is not None) not in (14, 15):
+        return False
     fours = sum(
         1
         for tile, count in hand.closed.items()
@@ -278,8 +292,9 @@ def check_shuang_long(hand: Hand, win_tile: Tile | None = None) -> bool:
 
 def waiting_tiles(hand: Hand) -> list[Tile]:
     """听张：能让你胡的所有牌。"""
-    from src.engine.tiles import ALL_KINDS
-    return [k for k in ALL_KINDS if can_win(hand, k)]
+    if hand.total_size() != 14:
+        return []
+    return [k for k in ALL_KINDS if standard_can_win(hand, k)]
 
 
 def is_tenpai(hand: Hand) -> bool:

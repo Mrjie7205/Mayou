@@ -1689,3 +1689,37 @@ def test_in_game_when_hand_tiles_present():
     actions = detect_actions(img)
 
     assert classify_screen(actions, 10) == "in_game"
+
+
+def test_coin_table_discard_needs_down_arrow_text_and_hand_pointer():
+    img = np.full((720, 1280, 3), (170, 120, 65), np.uint8)
+    cv2.fillConvexPoly(img, np.array([[612, 329], [668, 329], [640, 366]]), (105, 192, 231))
+    img[533:555, 911:932] = (100, 160, 220)
+    assert not has_discard_guide(img)
+    img[428:444, 549:702:4] = (93, 70, 32)
+    assert has_discard_guide(img)
+    assert perception.action_snapshot_image(img)["urgency"] == "discard"
+    no_arrow = img.copy()
+    no_arrow[326:369, 604:676] = (170, 120, 65)
+    assert not has_discard_guide(no_arrow)
+    img[533:555, 911:932] = (170, 120, 65)
+    assert not has_discard_guide(img)
+
+
+def test_coin_table_settlement_and_return_are_not_ready_actions():
+    gold = (45, 180, 222)
+    score = np.full((720, 1280, 3), (64, 43, 24), np.uint8)
+    score[30:71, 544:737] = gold
+    score[639:690, 368:528] = gold
+    assert not has_round_settlement_page(score)
+    score[641:691, 748:915] = (219, 150, 48)
+    table = np.full_like(score, (170, 120, 65))
+    table[586:630, 432:568] = gold
+    table[586:630, 713:844] = gold
+    assert not has_round_settlement_page(table)
+    table[:46, 131:259] = (180, 207, 237)
+    for frame in (score, table):
+        assert has_round_settlement_page(frame)
+        snapshot = perception.action_snapshot_image(frame)
+        assert snapshot["urgency"] == "settlement"
+        assert not snapshot["actions"]["ready"]

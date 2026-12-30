@@ -1,77 +1,46 @@
-# ADB 接入（红手指云手机）
+# Mayou 单账号 ADB 控制
 
-红手指 ADB 通道负责视频采集与测试操作。正式推荐只读取 Mayou 目标账号 `V1-5`；
-`V1-4`、`V1-6`、`V1-7` 是开发审计设备，不参与记牌或策略。
+换机环境安装、金币场单局采集脚本和最近一批测试结果见 [Windows 交接](../../docs/14-windows-handoff.md)。日常从单账号面板启动。实测脚本与面板共用控制器，同一时间只开一个。
 
-## 当前采集模型
+## 从这里启动
 
-`controller.py` 默认为每台设备维持一条：
+1. 在红手指里为目标云手机建立一条 ADB 连接，核实本地端口和登录账号。重建连接后，端口可能改变。
+2. 进入 `tools/adb` 目录双击 [start_single.bat](start_single.bat)，或在项目 Python 环境运行 `python -m tools.run_single`。已安装项目依赖时，批处理优先使用仓库内的 `.venv`。ADB 可放在 `tools/platform-tools/adb.exe` 或系统 PATH。
+3. 选择设备标签并输入本次端口。程序只连接指定的 `127.0.0.1` 端口，启动一条 H.264 视频流、一个识别进程和一个执行器。设备标签和界面显示的账号名来自项目配置，无法证明实际登录用户。请在观察画面中核对。
+4. 在云手机内自行进入娱乐桌并准备。面板默认保持观察，选择自动模式后仍需点击「解除动作冻结」。切换模式会重新冻结。自动模式可用「冻结动作」或面板快捷键 Ctrl+Space 暂停，关闭面板会停止本次会话。已交给设备的手势无法撤回。
 
-```text
-adb exec-out screenrecord --output-format=h264 --time-limit 120 -
-```
+每次启动都会创建独立的 `runtime/single/<会话目录>`。无需编辑 JSON、启动其他脚本或连接第二台设备。旧版公共命令目录中的文件不会在这个入口执行。仅支持项目已标定的 1280×720 横屏布局。
 
-`stream_capture.py` 使用 PyAV 增量解码，并在流结束后自动重连。目标账号默认发布 8fps，
-审计设备默认发布 2fps。每台设备独立更新，不再等待四台画面同步。
+## 三种模式
 
-环境变量：
+| 模式 | 行为 |
+|---|---|
+| 观察 | 识别、记牌、评分和展示，全程禁止发送操作 |
+| 逐步确认 | 点「确认本次动作」后，只授权当前展示的动作一次。授权最长 3 秒，牌局事件或动作变化时失效 |
+| 自动 | 解除冻结后执行受支持的桌内动作。再次冻结后继续核对已发出的动作 |
 
-| 变量 | 默认值 | 用途 |
-|---|---:|---|
-| `MAYOU_STREAM_CAPTURE` | `1` | `0` 时使用旧完整截图回退 |
-| `MAYOU_STREAM_TARGET` | `V1-5` | 正式目标账号 |
-| `MAYOU_STREAM_TARGET_FPS` | `8` | 目标发布帧率 |
-| `MAYOU_STREAM_AUDIT_FPS` | `2` | 审计发布帧率 |
-| `MAYOU_STREAM_STALE_SECONDS` | `1.5` | 超时后撤销策略资格 |
+当前支持拖牌、吃、碰、胡、过、吃牌组合、落牌组合和五福报警确认。登录、选房、准备、结算翻页、额外的选牌提交和未知弹窗留给用户。遇到需要接管的界面请先冻结动作。自动模式仅用于明确允许自动操作的娱乐测试环境。
 
-每帧必须通过尺寸、解码、亮度和宏块连续性检查。采集状态写入
-`runtime/live_state.json` 的 `capture` 和设备 `capture` 字段。
+## 识别和执行
 
-## 准备 adb 可执行文件（二选一）
+- 单台视频流默认目标每秒 12 帧。大厅和结束界面每秒最多分析 2 帧，等待阶段 4 帧，出牌阶段 10 帧，响应和确认期间 12 帧。实际值受设备、网络和计算负载影响。
+- 识别桥接使用 `rules_v1`。控制器与桥接必须同源，采集时间相距当前不得超过 1.5 秒。设备事件、牌局版本和账本必须对应。一般动作要有两张独立画面支持，吃牌和落牌二次选择采用已有的短窗口校验。
+- 发送前再次检查最新视频帧中的按钮或牌位。只使用绑定事件的点击和拖动，单次最多一条指令在途。动作被拒绝时不会生成成功回执。
+- 出牌后的新画面须显示手牌恰好少了目标牌，或己方弃牌堆中该牌数量增加。账本随后核对事件和手牌。吃碰等待账本确认、被更高优先级动作替代或进入后续选择。
+- ADB 输入超时为 4 秒，动作确认超时为 8 秒。遇到拒绝、确认超时或控制器重启，会停止发送新指令。先核对牌桌，再关闭面板重新连接。不会自动补发上一手。
 
-1. **优先**：在红手指 ADB 调试对话框点「启动命令行工具」，在弹出的命令行里输入 `adb version`。
-   如果有输出，说明红手指已自带 adb，**无需安装**。
-2. 若没有：下载 Google 官方 platform-tools（Windows），解压，把整个 `platform-tools` 文件夹
-   放到 `D:\AI Projects\Mayou\tools\platform-tools\`（即让 `tools\platform-tools\adb.exe` 存在）。
-   官方下载：https://dl.google.com/android/repository/platform-tools-latest-windows.zip
+## 诊断与离线复测
 
-## 建立连接 + 验证
-
-1. 红手指客户端依次为四台设备建立 ADB 连接，记下前四个已连接设备的本地端口，并更新
-   `controller.py` 的 `DEVICES`。不要点击“全部建立”，该入口在当前客户端可能闪退。
-2. 运行验证脚本（命令行里）：
-
-   ```
-   D:\AI Projects\Mayou\tools\adb\connect_test.bat 端口号
-   ```
-
-   或直接双击 `connect_test.bat`，按提示输入端口号。
-
-3. 脚本会：显示 adb 版本 → 连接 → 列设备 → 打印分辨率 → 截图到 `assets\adb_test.png`。
-   四台都显示 `device` 后，运行 `start_controller.bat`。实时状态见
-   `runtime/status.json` 和 `runtime/live_state.json`。
-
-ADB 断线时，只对对应设备逐台点击“建立ADB连接”，每台等待约 10 秒后验证。
-
-## 安全
-
-- 红手指给的 **SSH Key / 连接密码 不要发给任何人/不要写进仓库**。客户端"建立ADB连接"会自动管理隧道，
-  本脚本只用到不敏感的本地端口号 `127.0.0.1:xxxxx`。
-
-## 辅助面板验证
-
-控制层已运行并持续生成 `runtime/live_state.json` 后，双击
-`start_validation_panel.bat`。它会以 `V1-5`（MAX）为目标账号启动只读识别桥接和辅助面板；关闭面板时桥接也会自动停止。
-
-面板状态写入 `runtime/validation/live.json`，累计指标写入
-`runtime/validation/live-metrics.json`，去重后的关键动作保存在
-`runtime/validation/live-history/`。桥接本身不会向 ADB 写入点击命令。
-
-运行硬门禁：
+会话目录内的 `bridge.log` 记录识别进程输出，`validation/live.json` 保存当前推荐，`validation/execution-state.json` 保存动作状态，`validation/execution-trace.ndjson` 保存已受理指令。取最近一次会话做检查时，应将下方目标标签改成该会话选择的设备。
 
 ```powershell
-python tools/check_live_pipeline.py --root . --target V1-5
+$session = Get-ChildItem runtime/single -Directory | Sort-Object Name -Descending | Select-Object -First 1
+python -m tools.check_live_pipeline --session-dir $session.FullName --target V1-5
+python -m pytest -q tests/test_single_control.py tests/test_single_session.py
 ```
 
-只有持续流、单视角来源、目标帧新鲜度、账本守恒和前后端版本全部一致时才返回
-`status=healthy` 和退出码 `0`。
+两组测试使用仓库截图、模拟视频和模拟 ADB，运行时无需设备。健康检查依赖正在运行的会话。
+
+## 旧版开发工具
+
+`python -m tools.adb.controller --target V1-5 --port <端口>` 单独启动只读采集，用于诊断。旧版四机文件桥只在显式指定 `--development-multi` 时启用。开发用的 `auto_player.py`、房间管理和批次监督脚本与正式入口分开运行。

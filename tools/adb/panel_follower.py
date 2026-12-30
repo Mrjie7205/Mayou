@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tools.adb.auto_player import (
+from tools.adb.game_commands import (
     ANNOUNCEMENT_CLOSE_POINT,
     BAOJING_CONFIRM_POINT,
     CHI_POINT,
@@ -726,6 +726,7 @@ def write_execution_receipt(
     action: str,
     command: str,
     now: float,
+    require_observation: bool = False,
 ) -> Path | None:
     """Persist an event-bound discard receipt for later visual confirmation."""
     if action != "discard":
@@ -747,6 +748,12 @@ def write_execution_receipt(
     ):
         return None
     directory.mkdir(parents=True, exist_ok=True)
+    if require_observation:
+        record["require_observation"] = True
+        pile = ((state.get("perception") or {}).get("discard_piles") or {}).get("self") or {}
+        record["own_discard_count_before"] = sum(
+            t.get("code") == code for t in pile.get("tiles", [])
+        ) if pile and not pile.get("unknown_count") else None
     path = directory / f"{round_id}-{event_id}-{code}.json"
     write_metrics(path, {
         **record,

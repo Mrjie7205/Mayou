@@ -2,7 +2,10 @@ import threading
 import json
 from types import SimpleNamespace
 
+import pytest
+
 import tools.adb.controller as controller
+from tools.adb.device_config import DEFAULT_DEVICES
 from tools.adb.controller import (
     ActionSignatureTracker,
     DeviceActionEventTracker,
@@ -14,6 +17,13 @@ from tools.adb.controller import (
     exec_line,
     protected_tap_reason,
 )
+
+
+@pytest.fixture(autouse=True)
+def development_rig(monkeypatch):
+    # Legacy multi-device diagnostics opt in. Imports have no live endpoints.
+    monkeypatch.setattr(controller, "DEVICES", dict(DEFAULT_DEVICES))
+    monkeypatch.setattr(controller, "STREAM_DEVICES", tuple(DEFAULT_DEVICES))
 
 
 def test_unknown_device_is_rejected_before_adb_call():

@@ -1,29 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Mayou ADB 控制器（文件桥）。
-跑在 Windows 本机，连四台红手指云手机，做两件事：
-  1) 持续把每台的画面截图到 runtime/frames/<name>.png（原子写）
-  2) 轮询 runtime/commands/*.cmd，执行里面的 tap/swipe 等指令
+Mayou ADB capture and event-guarded input.
 
-Claude（在沙箱里）通过读 frames/ + 往 commands/ 写文件来驱动，不需要 computer-use。
-
-启动：双击 start_controller.bat，或  python controller.py
-停止：在 runtime/commands/ 放一个名为 STOP 的文件，或直接关窗口。
-
-命令文件格式（每个 .cmd 文件可含多行；按文件名排序、逐行执行）：
-  tap    <name> <x> <y>
-  tapfast <name> <x> <y>      # no immediate capture; controller loop keeps capturing
-  swipe  <name> <x> <y> <x2> <y2> [dur_ms]
-  swipefast <name> <x> <y> <x2> <y2> [dur_ms]
-  swipeactionfast <name> <action> <event_id> <x> <y> <x2> <y2> [dur_ms]
-  drag    <name> <x> <y> <x2> <y2> [dur_ms]  # Android input draganddrop
-  text   <name> <string...>
-  key    <name> <KEYCODE_or_int>
-  wmsize <name>
-  cap    <name>            # 立即重新截一帧
-其中 <name> ∈ V1-4 V1-5 V1-6 V1-7，或 all
+Use start_single.bat for the one-device panel. Direct invocation is read-only
+unless --development-multi is explicitly requested for the legacy test rig.
 """
+import argparse
 import ctypes
 import os, sys, time, json, re, subprocess, glob, shutil, traceback, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -35,24 +18,18 @@ ADB = os.path.join(HERE, "..", "platform-tools", "adb.exe")
 if not os.path.exists(ADB):
     ADB = "adb"  # 退回 PATH
 
-# 端口来自红手指 ADB调试-全部建立；每次重建会变，由 Claude 维护这里。
-DEVICES = {
-    "V1-4": "127.0.0.1:56556",
-    "V1-5": "127.0.0.1:56559",
-    "V1-6": "127.0.0.1:56558",
-    "V1-7": "127.0.0.1:56557",
-}
-
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))   # D:\AI Projects\Mayou
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from src.recognize.perception import action_snapshot
-from tools.adb.device_config import load_devices
+from src.recognize.perception import action_snapshot, action_snapshot_image
+from tools.adb import game_commands
+from tools.adb.device_config import SINGLE_DEVICE_NAMES, load_devices, load_target
 from tools.adb.process_flags import NO_WINDOW
 from tools.adb.stream_capture import StreamCaptureManager
 
-DEVICES = load_devices()
+DEVICES = {}
+SINGLE_MODE = False
 
 RUNTIME = os.path.join(ROOT, "runtime")
 FRAMES = os.path.join(RUNTIME, "frames")
@@ -132,23 +109,46 @@ PROTECTED_POINT_ALLOWLIST = {
     (1220, 85),   # close promotion popup
 }
 ACTION_TAP_POINTS = {
-    "chi_button": (715, 431),
-    "peng_button": (860, 431),
-    "hu_button": (1005, 431),
-    "pass_button": (1145, 437),
-    "confirm_button": (1185, 675),
-    "center_popup_confirm": (640, 445),
-    "baojing_confirm": (820, 440),
-    "round_reveal_confirm": (640, 616),
-    "ready": (765, 610),
+    "chi_button": game_commands.CHI_POINT,
+    "peng_button": game_commands.PENG_POINT,
+    "hu_button": game_commands.HU_POINT,
+    "pass_button": game_commands.PASS_POINT,
+    "confirm_button": game_commands.CONFIRM_POINT,
+    "center_popup_confirm": game_commands.POPUP_CONFIRM_POINT,
+    "baojing_confirm": game_commands.BAOJING_CONFIRM_POINT,
+    "round_reveal_confirm": game_commands.SUBMIT_SELECTED_POINT,
+    "ready": game_commands.READY_POINT,
 }
 ACTION_DYNAMIC_TAP_ZONES = {
     "chi_choice_popup": (260, 145, 1020, 620),
     "bi_choice_popup": (260, 145, 1020, 620),
 }
 ACTION_SWIPE_NAMES = {"discard_guide"}
-for d in (RUNTIME, FRAMES, CMDS, DONE):
-    os.makedirs(d, exist_ok=True)
+def configure_single(target, endpoint, root):
+    """Bind capture and input before starting any threads. Ignore legacy queues."""
+    global DEVICES, SINGLE_MODE, STREAM_TARGET, STREAM_DEVICES, STREAM_TARGET_FPS
+    global RUNTIME, FRAMES, STATUS, LIVE_STATE, STREAM_REMOTE_PNG_FALLBACK
+    DEVICES = load_target(target, endpoint)
+    SINGLE_MODE = True
+    STREAM_TARGET = target
+    STREAM_DEVICES = (target,)
+    STREAM_TARGET_FPS = float(os.environ.get("MAYOU_TARGET_FPS", "12"))
+    if not 1 <= STREAM_TARGET_FPS <= 30:
+        raise ValueError("MAYOU_TARGET_FPS must be between 1 and 30")
+    STREAM_REMOTE_PNG_FALLBACK = False
+    RUNTIME = os.fspath(root)
+    FRAMES = os.path.join(RUNTIME, "frames")
+    STATUS = os.path.join(RUNTIME, "status.json")
+    LIVE_STATE = os.path.join(RUNTIME, "live_state.json")
+    os.makedirs(FRAMES, exist_ok=True)
+
+
+def analysis_rate(urgency, *, pending=False):
+    if pending or urgency in {"response", "claim_choice", "bi_choice"}:
+        return 12
+    if urgency in {"discard", "discard_confirm"}:
+        return 10
+    return 2 if urgency in {"navigation", "terminal"} else 4
 
 
 def run(args, timeout=30, binary=False):
@@ -168,6 +168,8 @@ def run(args, timeout=30, binary=False):
 
 def adb_dev(name, args, **kw):
     serial = DEVICES[name]
+    if SINGLE_MODE and args[:2] == ["shell", "input"]:
+        kw.setdefault("timeout", 4)
     return run(["-s", serial] + args, **kw)
 
 
@@ -204,6 +206,13 @@ def current_action_visible(
         with open(LIVE_STATE, "r", encoding="utf-8") as stream:
             state = json.load(stream)
         device_state = state.get("devices", {}).get(name, {})
+        if SINGLE_MODE and (
+            state.get("controller_epoch") != CONTROLLER_EPOCH
+            or not device_state.get("strategy_eligible")
+            or (device_state.get("capture") or {}).get("stale", True)
+            or not 0 <= time.time() - float(device_state.get("frame_captured_at_epoch", 0)) <= 1.5
+        ):
+            return False
         if (
             expected_event_id is not None
             and device_state.get(
@@ -397,6 +406,10 @@ def exec_line(line):
     if not parts:
         return "empty"
     op = parts[0].lower()
+    if SINGLE_MODE and op not in {
+        "tapactioneventfast", "tapchoiceeventfast", "swipeactionfast",
+    }:
+        return "blocked: single-device event commands only"
     if op == "wait":
         delay_ms = max(0, int(parts[1])) if len(parts) > 1 else 0
         time.sleep(delay_ms / 1000.0)
@@ -404,6 +417,8 @@ def exec_line(line):
     if op in ("#", "rem"):
         return "comment"
     name = parts[1] if len(parts) > 1 else ""
+    if SINGLE_MODE and name != STREAM_TARGET:
+        return "blocked: single-device event commands only"
     names = list(DEVICES) if name == "all" else [name]
     out_all = []
     for nm in names:
@@ -1294,7 +1309,7 @@ def acquire_controller_mutex():
     return True
 
 
-def run_stream_capture_loop(stop_event, signature_tracker):
+def run_stream_capture_loop(stop_event, signature_tracker, *, pending=None):
     """Publish independent stream frames while commands remain responsive."""
     global _ACTIVE_STREAM_MANAGER
     manager = StreamCaptureManager(
@@ -1339,8 +1354,15 @@ def run_stream_capture_loop(stop_event, signature_tracker):
             loop_now = time.monotonic()
             for name in DEVICES:
                 stream_frame = manager.latest(name)
+                rate = STREAM_ANALYSIS_FPS
+                if SINGLE_MODE:
+                    rate = min(STREAM_TARGET_FPS, analysis_rate(
+                        device_states[name].get("urgency"),
+                        pending=pending is not None and pending(),
+                    ))
                 if not should_analyze_stream_frame(
                     stream_frame,
+                    analysis_fps=rate,
                     last_frame_id=last_frame_ids.get(name),
                     last_analysis_at=last_analysis_at.get(
                         name, float("-inf"),
@@ -1357,7 +1379,7 @@ def run_stream_capture_loop(stop_event, signature_tracker):
                     )
                     if not ok:
                         raise RuntimeError(str(info))
-                    state = action_snapshot(frame_path)
+                    state = action_snapshot_image(stream_frame.image, frame_path)
                     state.update({
                         "frame": frame_path,
                         "stream_frame_id": stream_frame.frame_id,
@@ -1394,7 +1416,7 @@ def run_stream_capture_loop(stop_event, signature_tracker):
                     manager, device_states,
                 )
                 for health in capture_health.values():
-                    health["analysis_fps"] = STREAM_ANALYSIS_FPS
+                    health["analysis_fps"] = rate
                 stale_names = [
                     name for name, health in capture_health.items()
                     if (
@@ -1614,6 +1636,24 @@ def run_uniform_png_capture_loop(stop_event, signature_tracker):
 
 
 def main():
+    global DEVICES, STREAM_DEVICES
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", choices=SINGLE_DEVICE_NAMES, default=STREAM_TARGET)
+    parser.add_argument("--port")
+    parser.add_argument("--development-multi", action="store_true")
+    args = parser.parse_args()
+    if args.development_multi:
+        if args.port:
+            parser.error("--port cannot be combined with --development-multi")
+        DEVICES = load_devices()
+        STREAM_DEVICES = tuple(DEVICES)
+        for directory in (FRAMES, CMDS, DONE):
+            os.makedirs(directory, exist_ok=True)
+    else:
+        try:
+            configure_single(args.target, args.port, RUNTIME)
+        except ValueError as error:
+            parser.error(str(error))
     if not acquire_controller_mutex():
         print("Mayou controller already running; exit.")
         return 2
@@ -1631,7 +1671,8 @@ def main():
         name="mayou-command-loop",
         daemon=True,
     )
-    command_thread.start()
+    if args.development_multi:
+        command_thread.start()
     try:
         if STREAM_ENABLED:
             try:
@@ -1654,7 +1695,8 @@ def main():
         return 0
     finally:
         stop_event.set()
-        command_thread.join(timeout=2)
+        if args.development_multi:
+            command_thread.join(timeout=2)
         if os.path.exists(os.path.join(CMDS, "STOP")):
             write_status({"state": "stopped"})
             print("STOP found, exit.")
